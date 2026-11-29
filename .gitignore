@@ -7,6 +7,7 @@ __pycache__/
 .ruff_cache/
 
 # Local Python environments and packaging output
+/QCS_node_internet/
 .venv/
 venv/
 env/

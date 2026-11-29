@@ -22,11 +22,27 @@ build/
 Thumbs.db
 
 # Local logs, locks, and incomplete writes
+logs/
+/qcs_live_tracking_logs/
+photon_monitor_logs/
 *.log
 *.log.*
 *.lock
 *.part
 *.tmp
+
+# Local tests and their output
+tests/
+test_*.py
+*_test.py
+test_*.npz
+*_tb.v
+*_tb.sv
+.coverage
+.coverage.*
+htmlcov/
+*.vcd
+*.vvp
 
 # Generated acquisition data (keep source code and controller JSON settings)
 *.ptu

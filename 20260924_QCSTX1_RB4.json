@@ -12,12 +12,12 @@
   "PPS_CPL": {
     "chip_id": 1,
     "pin": 9,
-    "voltage": 10.6
+    "voltage": 10.9
   },
   "UMZI": {
     "chip_id": 1,
     "pin": 10,
-    "voltage": 16.0
+    "voltage": 16.2
   },
   "WDMtop": {
     "chip_id": 1,

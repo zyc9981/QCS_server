@@ -34,6 +34,7 @@ from tkinter import (
 )
 from tkinter.font import Font
 from tkinter.scrolledtext import ScrolledText
+from tkinter.ttk import Combobox
 
 from matplotlib.figure import Figure
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
@@ -137,14 +138,13 @@ class App(TxCommandsMixin, RxCommandsMixin):
         self.qutag = None
         self.time_tagger = None
         # self.time_tagger_setting_channels = [1, 2, 3, 4]
-        self.time_tagger_setting_channels = [1, 2, -3, -4]
+        self.time_tagger_setting_channels = [1, 2, -3, 4]
         self.time_tagger_trigger_levels = {
-            1: 0.5,
-            2: 0.5,
+            1: 1.0,
+            2: 1.0,
             # 3: 0.3,
-            -3: -0.15,
-            # 4: 0.3,
-            -4: -0.15
+            -3: -0.12,
+            4: 1.0,
         }
         self.time_tagger_channel_delays_ps = {
             1: 0,
@@ -939,6 +939,59 @@ class App(TxCommandsMixin, RxCommandsMixin):
             self._entry(frame, textvariable=hydraharp_integration_var, width=9).grid(row=hydraharp_settings_row + 2, column=8, padx=6, pady=4)
             dialog_button_row = hydraharp_settings_row + 3
 
+        pulse_panel = self._surface(frame)
+        pulse_panel.grid(row=dialog_button_row, column=0, columnspan=10,
+                         sticky="ew", padx=6, pady=(12, 4))
+        self._label(pulse_panel, "Server FPGA pulse output · J17 pin 15",
+                    size=10, weight="bold").pack(anchor="w", padx=8, pady=(6, 2))
+        pulse_controls = self._frame(pulse_panel)
+        pulse_controls.pack(fill="x", padx=8, pady=(2, 6))
+        self._label(pulse_controls, "Repetition multiplier (×10 MHz)").pack(side=LEFT)
+        pulse_multiplier_var = StringVar(master=dialog, value="5")
+        pulse_multiplier = Combobox(
+            pulse_controls, textvariable=pulse_multiplier_var,
+            values=("1", "2", "3", "4", "5", "6", "8", "10", "12"),
+            state="readonly", width=6)
+        pulse_multiplier.pack(side=LEFT, padx=(8, 10))
+        pulse_status_var = StringVar(master=dialog, value="Reading current output…")
+        self._label(pulse_controls, "", textvariable=pulse_status_var,
+                    fg=UI["muted"]).pack(side=LEFT, fill="x", expand=True)
+        pulse_apply_button = self._button(
+            pulse_controls, text="Apply pulse rate", variant="primary")
+        pulse_apply_button.pack(side="right")
+        dialog_button_row += 2
+
+        pulse_modes = get_qsfp_modes(self)
+
+        def show_pulse_status(ok, result):
+            if not dialog.winfo_exists():
+                return
+            pulse_apply_button.configure(state="normal")
+            if not ok:
+                pulse_status_var.set("Pulse status unavailable: " + str(result).splitlines()[0])
+                return
+            multiplier = result.get("rep_multiplier")
+            if multiplier in (1, 2, 3, 4, 5, 6, 8, 10, 12):
+                pulse_multiplier_var.set(str(multiplier))
+            rate = result.get("nominal_rep_hz")
+            rate_text = "unknown rate" if rate is None else f"{rate/1e6:g} MHz"
+            enabled_text = "enabled" if result.get("enabled") else "disabled"
+            running_text = "running" if result.get("running") else "not running"
+            pulse_status_var.set(f"{rate_text} · {enabled_text} · {running_text}")
+
+        def apply_pulse_rate():
+            try:
+                multiplier = int(pulse_multiplier_var.get())
+            except ValueError:
+                messagebox.showerror("Pulse output", "Choose a supported integer multiplier.", parent=dialog)
+                return
+            pulse_apply_button.configure(state="disabled")
+            pulse_status_var.set("Applying pulse repetition setting…")
+            pulse_modes.set_pulse_multiplier(multiplier, show_pulse_status)
+
+        pulse_apply_button.configure(command=apply_pulse_rate)
+        pulse_modes.read_pulse_status(show_pulse_status)
+
         def on_ok():
             try:
                 new_trigger_levels = {
@@ -1415,7 +1468,7 @@ class App(TxCommandsMixin, RxCommandsMixin):
         #     command=self.tx_toggle_mode_pin,
         # )
         tx_toolbar_button(
-            text="Set_Tagger",
+            text="Settings",
             command=self.open_tagger_settings_dialog,
         )
         tx_toolbar_button(
@@ -1994,7 +2047,7 @@ class App(TxCommandsMixin, RxCommandsMixin):
             self.optical_capture_active = False
         modes = getattr(self, "qsfp_modes", None)
         if modes is not None:
-            if modes.applying:
+            if modes.applying or modes.pulse_busy:
                 self.root.after(100, self._quit_all)
                 return
             try:

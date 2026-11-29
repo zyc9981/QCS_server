@@ -314,9 +314,11 @@ def open_qutag_timestamp_window(app):
     app.qutag_timestamp_stop_monotonic = None
     app.qutag_timestamp_finish_after_id = None
     app.qutag_timestamp_elapsed_s = 0.0
-    app.qutag_timestamp_trigger_repeating = False
+    app.qutag_timestamp_trigger_repeating = getattr(
+        app, "qutag_timestamp_trigger_repeating", False
+    )
     app.qutag_timestamp_trigger_after_id = None
-    app.qutag_timestamp_trigger_stop_after_id = None
+    app.qutag_timestamp_trigger_restore_pending = False
     app.qutag_timestamp_trigger_count = 0
     app.time_tagger_file_writer = None
 
@@ -395,10 +397,18 @@ def open_qutag_timestamp_window(app):
                   "qcs_fine_steps_entry", "qcs_fine_steps_text",
                   str(DEFAULT_QCS_CONFIG['fine_steps']), 2, 3)
 
+    app.qcs_initial_clock_adjustment_var = BooleanVar(
+        value=getattr(app, 'qcs_initial_clock_adjustment_enabled', True))
+    app.qcs_initial_clock_adjustment_checkbox = _checkbutton(
+        app, init_panel, text="Send clock adjustment after global alignment",
+        variable=app.qcs_initial_clock_adjustment_var)
+    app.qcs_initial_clock_adjustment_checkbox.grid(
+        row=3, column=0, columnspan=4, sticky="w", padx=12, pady=(4, 2))
+
     app.qcs_initialization_var = StringVar(value="Waiting for initialization")
     init_label = _label(app, init_panel, textvariable=app.qcs_initialization_var)
     init_label.configure(wraplength=500, justify="left")
-    init_label.grid(row=3, column=0, columnspan=4, sticky="w", padx=12, pady=4)
+    init_label.grid(row=4, column=0, columnspan=4, sticky="w", padx=12, pady=4)
 
     _label(app, tracking_panel, text="QCS live tracking").grid(
         row=0, column=0, sticky="w", padx=12, pady=(8, 4))
@@ -411,7 +421,7 @@ def open_qutag_timestamp_window(app):
     app.qcs_clock_adjustment_var = BooleanVar(
         value=getattr(app, 'qcs_live_clock_adjustment_enabled', True))
     app.qcs_clock_adjustment_checkbox = _checkbutton(
-        app, live_parameters, text="Send clock adjustment",
+        app, live_parameters, text="Send live clock adjustment",
         variable=app.qcs_clock_adjustment_var,
         command=lambda: _toggle_qcs_clock_adjustment(app))
     app.qcs_clock_adjustment_checkbox.grid(
@@ -569,6 +579,7 @@ def open_qutag_timestamp_window(app):
         fg=_ui(app)["muted"],
     )
     app.qutag_timestamp_trigger_label.pack(side="left", padx=(14, 0))
+    _set_timestamp_trigger_indicator(app, app.qutag_timestamp_trigger_repeating)
     info_status_frame = _frame(app, status_frame)
     info_status_frame.pack(anchor="w", fill="x")
     _label(app, info_status_frame, text="Info:", fg=_ui(app)["muted"]).pack(side="left")
@@ -655,7 +666,7 @@ def open_qutag_timestamp_window(app):
         app,
         button_frame,
         text="Stop Writing",
-        command=lambda: _stop_timestamp_writing(app),
+        command=lambda: _request_timestamp_stop(app),
     ).pack(side="left", padx=(0, 8))
     _button(
         app,
@@ -719,6 +730,7 @@ def _start_qcs(app):
         app.qcs_fine_steps_var.set(str(fine_steps))
         app.qcs_init_bin_number_var.set(str(init_bin_number))
         controller = RealtimeG2Controller(app, {'acquisition_interval_s': interval,
+                                                   'initial_clock_adjustment_enabled': bool(app.qcs_initial_clock_adjustment_var.get()),
                                                    'live_clock_adjustment_enabled': bool(app.qcs_clock_adjustment_var.get()),
                                                    'live_correction_gain': float(app.qcs_correction_gain_var.get()),
                                                    'init_interval_s': float(app.qcs_init_interval_var.get()),
@@ -738,6 +750,8 @@ def _start_qcs(app):
         app.qcs_init_interval_text = app.qcs_init_interval_var.get()
         app.qcs_interval_text = app.qcs_interval_var.get()
         app.qcs_correction_gain_text = app.qcs_correction_gain_var.get()
+        app.qcs_initial_clock_adjustment_enabled = bool(
+            app.qcs_initial_clock_adjustment_var.get())
         controller.start()
         app.qcs_controller = controller
         app.qcs_status_var.set(controller.status)
@@ -863,6 +877,8 @@ def _poll_qcs_once(app):
     app.qcs_init_interval_entry.configure(state="disabled" if busy else "normal")
     app.qcs_interval_entry.configure(state="disabled" if busy else "normal")
     app.qcs_correction_gain_entry.configure(state="disabled" if busy else "normal")
+    app.qcs_initial_clock_adjustment_checkbox.configure(
+        state="disabled" if busy else "normal")
     app.qcs_start_button.configure(state="disabled" if busy else "normal")
     app.qcs_stop_button.configure(state="normal" if busy else "disabled")
     app.qutag_timestamp_start_writing_button.configure(
@@ -931,7 +947,7 @@ def _poll_timestamp_internet(app):
                 and getattr(app, "qutag_timestamp_internet_requested", False)
                 and not getattr(app, "qutag_timestamp_internet_stopping", False)
                 and getattr(app, "qutag_timestamp_writing", False)):
-            _stop_timestamp_writing(app)
+            _stop_timestamp_writing(app, reason=state["status"])
     if window.winfo_exists():
         window.after(250, lambda: _poll_timestamp_internet(app))
 
@@ -939,21 +955,22 @@ def _poll_timestamp_internet(app):
 def _trigger_arduino(app, force_on=False):
     """Toggle the Arduino's latched AWG burst gate, or ensure it is on."""
     gate_is_high = getattr(app, "qutag_timestamp_trigger_repeating", False)
-    # The automatic post-start action must never turn a manually enabled
-    # gate back off while the recording is running.
     if force_on and gate_is_high:
-        return
+        return True
 
     try:
         app.tx_trigger()
     except Exception as exc:
         message = f"Arduino trigger failed: {exc}"
         messagebox.showerror("TimeTag Trigger", message, parent=app.qutag_timestamp_win)
-        return
+        return False
 
     next_is_high = not gate_is_high
     app.qutag_timestamp_trigger_repeating = next_is_high
     _set_timestamp_trigger_indicator(app, next_is_high)
+    level = "ON" if next_is_high else "OFF"
+    print(f"[TimeTag] Arduino toggle acknowledged; tracked trigger state: {level}.", flush=True)
+    return True
 
 
 def _trigger_TTX_AUX1(app):
@@ -1002,26 +1019,6 @@ def _trigger_TTX_AUX1(app):
             + ("ON (100 kHz square wave)." if is_enabled else "OFF.")
         )
     return is_enabled
-
-
-def _stop_recording_triggers(app):
-    """Turn off the latched Arduino AWG burst gate when recording stops."""
-    gate_was_high = getattr(app, "qutag_timestamp_trigger_repeating", False)
-    if gate_was_high:
-        try:
-            app.tx_trigger()
-        except Exception as exc:
-            message = f"Could not turn off Arduino trigger gate: {exc}"
-            status_var = getattr(app, "qutag_timestamp_status_var", None)
-            if status_var is not None:
-                status_var.set(message)
-            window = getattr(app, "qutag_timestamp_win", None)
-            if window is not None and window.winfo_exists():
-                messagebox.showerror("TimeTag Trigger", message, parent=window)
-            return
-
-    app.qutag_timestamp_trigger_repeating = False
-    _set_timestamp_trigger_indicator(app, False)
 
 
 def _set_timestamp_trigger_indicator(app, is_running):
@@ -1380,47 +1377,11 @@ def _start_timestamp_recording(app):
     app.qutag_timestamp_elapsed_s = 0.0
     _set_timestamp_recording_indicator(app, True)
     _update_timestamp_elapsed(app)
-    # Let the recorder(s) settle before enabling the AWG gate. ``force_on``
-    # prevents this delayed action from toggling a manually enabled gate off.
-    def enable_recording_trigger():
-        app.qutag_timestamp_trigger_after_id = None
-        if not getattr(app, "qutag_timestamp_writing", False):
-            return
-
-        # A very short timed recording can reach its one-second trigger
-        # lead-out before the normal delayed gate start. In that case, keep
-        # the trigger off for the whole recording.
-        duration_limit_s = getattr(app, "qutag_timestamp_duration_limit_s", None)
-        start_monotonic = getattr(app, "qutag_timestamp_start_monotonic", None)
-        if duration_limit_s is not None and start_monotonic is not None:
-            elapsed_s = time.monotonic() - float(start_monotonic)
-            if elapsed_s >= max(0.0, float(duration_limit_s) - 1.0):
-                return
-
-        _trigger_arduino(app, force_on=True)
-
-    app.qutag_timestamp_trigger_after_id = app.qutag_timestamp_win.after(
-        2000, enable_recording_trigger
-    )
-
-    # For a time-limited acquisition, turn off the gate one second before the
-    # recorder auto-stop deadline while both taggers continue recording.
     duration_limit_s = getattr(app, "qutag_timestamp_duration_limit_s", None)
     if duration_limit_s is not None:
-        def stop_recording_trigger_early():
-            app.qutag_timestamp_trigger_stop_after_id = None
-            if not getattr(app, "qutag_timestamp_writing", False):
-                return
-            _stop_recording_triggers(app)
-            app.qutag_timestamp_status_var.set(
-                "Trigger stopped 1 s before the timed recording end."
-            )
-
-        trigger_stop_delay_ms = max(
-            0, int(round((float(duration_limit_s) - 1.0) * 1000))
-        )
-        app.qutag_timestamp_trigger_stop_after_id = app.qutag_timestamp_win.after(
-            trigger_stop_delay_ms, stop_recording_trigger_early
+        app.qutag_timestamp_trigger_after_id = window.after(
+            max(0, round((duration_limit_s - 1.0) * 1000)),
+            lambda: _mark_timestamp_recording_end(app)
         )
         # Use a dedicated finish timer rather than depending on the 500 ms
         # file-size poll to notice that the recording deadline has passed.
@@ -1481,7 +1442,9 @@ def _poll_qsfp_stream(app):
             )
         app.root.after(200, lambda: _poll_qsfp_stream(app))
     elif getattr(app, "qutag_timestamp_qsfp_active", False):
-        _stop_timestamp_writing(app)
+        result = getattr(app, "qutag_timestamp_qsfp_result", None) or {}
+        detail = result.get("error") or result.get("stop_error") or "capture ended"
+        _stop_timestamp_writing(app, reason=f"QSFP: {detail}")
 
 
 def _resume_hydraharp_trace(app):
@@ -1512,18 +1475,56 @@ def _stop_raw_and_resume_trace(app, hydraharp):
     return True
 
 
+def _mark_timestamp_recording_end(app):
+    app.qutag_timestamp_trigger_after_id = None
+    if not app.qutag_timestamp_writing or app.qutag_timestamp_stop_monotonic is not None:
+        return
+    if not app.qutag_timestamp_trigger_repeating:
+        print("[TimeTag] End marker skipped: trigger is already off.", flush=True)
+        return
+    app.qutag_timestamp_trigger_restore_pending = _trigger_arduino(app)
+    if app.qutag_timestamp_trigger_restore_pending:
+        print("[TimeTag] End marker: trigger off acknowledged.", flush=True)
+
+
+def _request_timestamp_stop(app):
+    if (not getattr(app, "qutag_timestamp_writing", False)
+            or app.qutag_timestamp_stop_monotonic is not None):
+        _stop_timestamp_writing(app)
+        return
+    if app.qutag_timestamp_trigger_restore_pending:
+        return
+    window = app.qutag_timestamp_win
+    for attribute in ("qutag_timestamp_trigger_after_id", "qutag_timestamp_finish_after_id"):
+        timer = getattr(app, attribute, None)
+        if timer is not None:
+            window.after_cancel(timer)
+            setattr(app, attribute, None)
+    _mark_timestamp_recording_end(app)
+    if app.qutag_timestamp_trigger_restore_pending:
+        app.qutag_timestamp_finish_after_id = window.after(
+            1000, lambda: _stop_timestamp_writing(app)
+        )
+    else:
+        _stop_timestamp_writing(app)
+
+
 def _finish_timed_timestamp_recording(app):
     app.qutag_timestamp_finish_after_id = None
     if (getattr(app, "qutag_timestamp_writing", False)
             and getattr(app, "qutag_timestamp_stop_monotonic", None) is None):
-        _stop_timestamp_writing(app)
+        limit_s = app.qutag_timestamp_duration_limit_s
+        _stop_timestamp_writing(app, reason=f"time limit reached ({limit_s:g} s)")
 
 
-def _stop_timestamp_writing(app):
+def _stop_timestamp_writing(app, *, reason=None):
+    if reason and getattr(app, "qutag_timestamp_stop_monotonic", None) is None:
+        print(f"[TimeTag] Automatic stop: {reason}", flush=True)
+        if getattr(app, "qutag_timestamp_trigger_after_id", None) is not None:
+            print("[TimeTag] Acquisition ended before the trigger marker fired.", flush=True)
     window = getattr(app, "qutag_timestamp_win", None)
     for timer_attribute in (
         "qutag_timestamp_trigger_after_id",
-        "qutag_timestamp_trigger_stop_after_id",
         "qutag_timestamp_internet_stop_after_id",
         "qutag_timestamp_finish_after_id",
     ):
@@ -1535,8 +1536,6 @@ def _stop_timestamp_writing(app):
                 pass
         setattr(app, timer_attribute, None)
 
-    # Gate off first, so the AWG stops before either tagger is stopped.
-    _stop_recording_triggers(app)
     time_tagger_writing = getattr(app, "qutag_timestamp_writing", False)
     hydraharp_recording = getattr(app, "qutag_timestamp_hydraharp_recording", False)
     preparing_hydraharp = getattr(app, "qutag_timestamp_preparing_hydraharp", False)
@@ -1644,6 +1643,12 @@ def _stop_timestamp_writing(app):
     app.qutag_timestamp_duration_limit_s = None
     app.qutag_timestamp_stop_errors = []
     _set_timestamp_recording_indicator(app, False)
+    if getattr(app, "qutag_timestamp_trigger_restore_pending", False):
+        app.qutag_timestamp_trigger_restore_pending = False
+        if _trigger_arduino(app, force_on=True):
+            print("[TimeTag] End marker: trigger on acknowledged.", flush=True)
+        else:
+            errors.append("Arduino trigger could not be restored")
     if errors:
         app.qutag_timestamp_status_var.set("Recording stop completed with errors: " + "; ".join(errors))
         app.tx_log_print("[TimeTag] " + "; ".join(errors))
@@ -1959,7 +1964,9 @@ def _poll_timestamp_file_size(app):
         ):
             size_limit = getattr(app, "qutag_timestamp_size_limit_bytes", None)
             if size_limit is not None and byte_count >= size_limit:
-                _stop_timestamp_writing(app)
+                _stop_timestamp_writing(
+                    app, reason=f"file size limit reached ({_format_byte_size(size_limit)})"
+                )
                 app.qutag_timestamp_status_var.set(
                     "Auto-stopped timestamp writing at "
                     f"{_format_byte_size(byte_count)} "
@@ -2361,10 +2368,6 @@ def _close_timestamp_window(app):
         if getattr(app, "qutag_timestamp_qsfp_active", False) or _timestamp_internet_active(app):
             app.qutag_timestamp_close_pending = True
             return
-    else:
-        # A manually enabled gate must not be left running merely because the
-        # TimeTag window is closed without a recording session.
-        _stop_recording_triggers(app)
 
     coordinator = getattr(app, "timestamp_internet", None)
     if coordinator is not None:

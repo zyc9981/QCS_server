@@ -1,0 +1,200 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date              : Sun Nov 15 16:14:02 2026
+| Host              : qchip-1 running 64-bit Ubuntu 20.04.6 LTS
+| Command           : report_clocks -file /home/zyc/QCS/QCS_server/server_fpga/QCS_server_v1/reports/clocks.rpt
+| Design            : hh_qsfp_top
+| Device            : xcvu9p-flgb2104
+| Speed File        : -2  PRODUCTION 1.28 03-30-2022
+| Design State      : Routed
+| Temperature Grade : E
+--------------------------------------------------------------------------------------------------------------------------------------------------
+
+Clock Report
+
+
+Attributes
+  P: Propagated
+  G: Generated
+  A: Auto-derived
+  R: Renamed
+  V: Virtual
+  I: Inverted
+  S: Pin phase-shifted with Latency mode
+
+Clock                                                                                                                                                                                                                                                                                                                                                                                                             Period(ns)  Waveform(ns)     Attributes  Sources
+dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/INTERNAL_TCK                                                                                                                                                                                                                                                                                                               50.000      {0.000 25.000}   P           {dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/INTERNAL_TCK}
+dma/inst/pcie4_ip_i/inst/pcie_dma_pcie4_ip_gt_top_i/diablo_gt.diablo_gt_phy_wrapper/gt_wizard.gtwizard_top_i/pcie_dma_pcie4_ip_gt_i/inst/gen_gtwizard_gtye4_top.pcie_dma_pcie4_ip_gt_gtwizard_gtye4_inst/gen_gtwizard_gtye4.gen_cpll_cal_gtye4.gen_cpll_cal_inst[0].gen_inst_cpll_cal.gtwizard_ultrascale_v1_7_22_gtye4_cpll_cal_inst/gtwizard_ultrascale_v1_7_22_gtye4_cpll_cal_tx_i/bufg_gt_txoutclkmon_inst/O  8.000       {0.000 4.000}    P           {dma/inst/pcie4_ip_i/inst/pcie_dma_pcie4_ip_gt_top_i/diablo_gt.diablo_gt_phy_wrapper/gt_wizard.gtwizard_top_i/pcie_dma_pcie4_ip_gt_i/inst/gen_gtwizard_gtye4_top.pcie_dma_pcie4_ip_gt_gtwizard_gtye4_inst/gen_gtwizard_gtye4.gen_cpll_cal_gtye4.gen_cpll_cal_inst[0].gen_inst_cpll_cal.gtwizard_ultrascale_v1_7_22_gtye4_cpll_cal_inst/gtwizard_ultrascale_v1_7_22_gtye4_cpll_cal_tx_i/bufg_gt_txoutclkmon_inst/O}
+dma/inst/pcie4_ip_i/inst/pcie_dma_pcie4_ip_gt_top_i/diablo_gt.diablo_gt_phy_wrapper/phy_clk_i/bufg_gt_intclk/O                                                                                                                                                                                                                                                                                                    1000.000    {0.000 500.000}  P           {dma/inst/pcie4_ip_i/inst/pcie_dma_pcie4_ip_gt_top_i/diablo_gt.diablo_gt_phy_wrapper/phy_clk_i/bufg_gt_intclk/O}
+init_refclk                                                                                                                                                                                                                                                                                                                                                                                                       5.000       {0.000 2.500}    P           {init_clk_p}
+pcie_refclk                                                                                                                                                                                                                                                                                                                                                                                                       10.000      {0.000 5.000}    P           {sys_clk_p}
+qsfp3_refclk                                                                                                                                                                                                                                                                                                                                                                                                      6.439       {0.000 3.220}    P           {qsfp3_refclk_p}
+qsfp4_refclk                                                                                                                                                                                                                                                                                                                                                                                                      6.439       {0.000 3.220}    P           {qsfp4_refclk_p}
+timing_u24_out9                                                                                                                                                                                                                                                                                                                                                                                                   99.980      {0.000 49.990}   P           {timing_clk_p}
+out9_j17_clock                                                                                                                                                                                                                                                                                                                                                                                                    99.980      {0.000 49.990}   P,G         {j17_clock_out}
+axi_clk                                                                                                                                                                                                                                                                                                                                                                                                           8.000       {0.000 4.000}    P,G,A       {dma/inst/pcie4_ip_i/inst/pcie_dma_pcie4_ip_gt_top_i/diablo_gt.diablo_gt_phy_wrapper/phy_clk_i/bufg_gt_userclk/O}
+fast_raw                                                                                                                                                                                                                                                                                                                                                                                                          1.666       {0.000 0.833}    P,G,A       {pulse_output/pulse_mmcm/CLKOUT0}
+feedback_raw                                                                                                                                                                                                                                                                                                                                                                                                      99.980      {0.000 49.990}   P,G,A       {pulse_output/pulse_mmcm/CLKFBOUT}
+gt_qpllclk_quad1_out                                                                                                                                                                                                                                                                                                                                                                                              0.078       {0.000 0.039}    P,G,A       {optical_rx/inst/ultrascale_gt_common_1/qsfp4_rx_gt_gtye4_common_wrapper_i/common_inst/gtye4_common_gen.GTYE4_COMMON_PRIM_INST/QPLL0OUTCLK}
+gt_qpllclk_quad1_out_1                                                                                                                                                                                                                                                                                                                                                                                            0.078       {0.000 0.039}    P,G,A       {optical_tx/inst/ultrascale_gt_common_1/qsfp3_tx_gt_gtye4_common_wrapper_i/common_inst/gtye4_common_gen.GTYE4_COMMON_PRIM_INST/QPLL0OUTCLK}
+gt_qpllrefclk_quad1_out                                                                                                                                                                                                                                                                                                                                                                                           6.439       {0.000 3.220}    P,G,A       {optical_rx/inst/ultrascale_gt_common_1/qsfp4_rx_gt_gtye4_common_wrapper_i/common_inst/gtye4_common_gen.GTYE4_COMMON_PRIM_INST/QPLL0OUTREFCLK}
+gt_qpllrefclk_quad1_out_1                                                                                                                                                                                                                                                                                                                                                                                         6.439       {0.000 3.220}    P,G,A       {optical_tx/inst/ultrascale_gt_common_1/qsfp3_tx_gt_gtye4_common_wrapper_i/common_inst/gtye4_common_gen.GTYE4_COMMON_PRIM_INST/QPLL0OUTREFCLK}
+pcie_dma_pcie4_ip_gt_top_i_n_15                                                                                                                                                                                                                                                                                                                                                                                   4.000       {0.000 2.000}    P,G,A       {dma/inst/pcie4_ip_i/inst/pcie_dma_pcie4_ip_gt_top_i/diablo_gt.diablo_gt_phy_wrapper/phy_clk_i/bufg_gt_coreclk/O}
+pipe_clk                                                                                                                                                                                                                                                                                                                                                                                                          4.000       {0.000 2.000}    P,G,A       {dma/inst/pcie4_ip_i/inst/pcie_dma_pcie4_ip_gt_top_i/diablo_gt.diablo_gt_phy_wrapper/phy_clk_i/bufg_gt_pclk/O}
+qpll0outclk_out[0]                                                                                                                                                                                                                                                                                                                                                                                                0.200       {0.000 0.100}    P,G,A       {dma/inst/pcie4_ip_i/inst/pcie_dma_pcie4_ip_gt_top_i/diablo_gt.diablo_gt_phy_wrapper/gt_wizard.gtwizard_top_i/pcie_dma_pcie4_ip_gt_i/inst/gen_gtwizard_gtye4_top.pcie_dma_pcie4_ip_gt_gtwizard_gtye4_inst/gen_gtwizard_gtye4.gen_common.gen_common_container[32].gen_enabled_common.gtye4_common_wrapper_inst/common_inst/gtye4_common_gen.GTYE4_COMMON_PRIM_INST/QPLL0OUTCLK}
+qpll0outrefclk_out[0]                                                                                                                                                                                                                                                                                                                                                                                             10.000      {0.000 5.000}    P,G,A       {dma/inst/pcie4_ip_i/inst/pcie_dma_pcie4_ip_gt_top_i/diablo_gt.diablo_gt_phy_wrapper/gt_wizard.gtwizard_top_i/pcie_dma_pcie4_ip_gt_i/inst/gen_gtwizard_gtye4_top.pcie_dma_pcie4_ip_gt_gtwizard_gtye4_inst/gen_gtwizard_gtye4.gen_common.gen_common_container[32].gen_enabled_common.gtye4_common_wrapper_inst/common_inst/gtye4_common_gen.GTYE4_COMMON_PRIM_INST/QPLL0OUTREFCLK}
+qpll1outclk_out[0]                                                                                                                                                                                                                                                                                                                                                                                                0.200       {0.000 0.100}    P,G,A       {dma/inst/pcie4_ip_i/inst/pcie_dma_pcie4_ip_gt_top_i/diablo_gt.diablo_gt_phy_wrapper/gt_wizard.gtwizard_top_i/pcie_dma_pcie4_ip_gt_i/inst/gen_gtwizard_gtye4_top.pcie_dma_pcie4_ip_gt_gtwizard_gtye4_inst/gen_gtwizard_gtye4.gen_common.gen_common_container[32].gen_enabled_common.gtye4_common_wrapper_inst/common_inst/gtye4_common_gen.GTYE4_COMMON_PRIM_INST/QPLL1OUTCLK}
+qpll1outrefclk_out[0]                                                                                                                                                                                                                                                                                                                                                                                             10.000      {0.000 5.000}    P,G,A       {dma/inst/pcie4_ip_i/inst/pcie_dma_pcie4_ip_gt_top_i/diablo_gt.diablo_gt_phy_wrapper/gt_wizard.gtwizard_top_i/pcie_dma_pcie4_ip_gt_i/inst/gen_gtwizard_gtye4_top.pcie_dma_pcie4_ip_gt_gtwizard_gtye4_inst/gen_gtwizard_gtye4.gen_common.gen_common_container[32].gen_enabled_common.gtye4_common_wrapper_inst/common_inst/gtye4_common_gen.GTYE4_COMMON_PRIM_INST/QPLL1OUTREFCLK}
+rxoutclk_out[0]                                                                                                                                                                                                                                                                                                                                                                                                   2.483       {0.000 1.241}    P,G,A       {optical_rx/inst/qsfp4_rx_core_i/qsfp4_rx_wrapper_i/qsfp4_rx_multi_gt_i/qsfp4_rx_gt_i/inst/gen_gtwizard_gtye4_top.qsfp4_rx_gt_gtwizard_gtye4_inst/gen_gtwizard_gtye4.gen_channel_container[38].gen_enabled_channel.gtye4_channel_wrapper_inst/channel_inst/gtye4_channel_gen.gen_gtye4_channel_inst[0].GTYE4_CHANNEL_PRIM_INST/RXOUTCLK}
+txoutclk_out[0]                                                                                                                                                                                                                                                                                                                                                                                                   2.000       {0.000 1.000}    P,G,A       {dma/inst/pcie4_ip_i/inst/pcie_dma_pcie4_ip_gt_top_i/diablo_gt.diablo_gt_phy_wrapper/gt_wizard.gtwizard_top_i/pcie_dma_pcie4_ip_gt_i/inst/gen_gtwizard_gtye4_top.pcie_dma_pcie4_ip_gt_gtwizard_gtye4_inst/gen_gtwizard_gtye4.gen_channel_container[32].gen_enabled_channel.gtye4_channel_wrapper_inst/channel_inst/gtye4_channel_gen.gen_gtye4_channel_inst[0].GTYE4_CHANNEL_PRIM_INST/TXOUTCLK}
+txoutclk_out[0]_1                                                                                                                                                                                                                                                                                                                                                                                                 2.483       {0.000 1.241}    P,G,A       {optical_rx/inst/qsfp4_rx_core_i/qsfp4_rx_wrapper_i/qsfp4_rx_multi_gt_i/qsfp4_rx_gt_i/inst/gen_gtwizard_gtye4_top.qsfp4_rx_gt_gtwizard_gtye4_inst/gen_gtwizard_gtye4.gen_channel_container[38].gen_enabled_channel.gtye4_channel_wrapper_inst/channel_inst/gtye4_channel_gen.gen_gtye4_channel_inst[0].GTYE4_CHANNEL_PRIM_INST/TXOUTCLK}
+txoutclk_out[0]_2                                                                                                                                                                                                                                                                                                                                                                                                 2.483       {0.000 1.241}    P,G,A       {optical_tx/inst/qsfp3_tx_core_i/qsfp3_tx_wrapper_i/qsfp3_tx_multi_gt_i/qsfp3_tx_gt_i/inst/gen_gtwizard_gtye4_top.qsfp3_tx_gt_gtwizard_gtye4_inst/gen_gtwizard_gtye4.gen_channel_container[36].gen_enabled_channel.gtye4_channel_wrapper_inst/channel_inst/gtye4_channel_gen.gen_gtye4_channel_inst[0].GTYE4_CHANNEL_PRIM_INST/TXOUTCLK}
+txoutclkpcs_out[0]                                                                                                                                                                                                                                                                                                                                                                                                2.483       {0.000 1.241}    P,G,A       {optical_rx/inst/qsfp4_rx_core_i/qsfp4_rx_wrapper_i/qsfp4_rx_multi_gt_i/qsfp4_rx_gt_i/inst/gen_gtwizard_gtye4_top.qsfp4_rx_gt_gtwizard_gtye4_inst/gen_gtwizard_gtye4.gen_channel_container[38].gen_enabled_channel.gtye4_channel_wrapper_inst/channel_inst/gtye4_channel_gen.gen_gtye4_channel_inst[0].GTYE4_CHANNEL_PRIM_INST/TXOUTCLKPCS}
+txoutclkpcs_out[0]_1                                                                                                                                                                                                                                                                                                                                                                                              2.483       {0.000 1.241}    P,G,A       {optical_tx/inst/qsfp3_tx_core_i/qsfp3_tx_wrapper_i/qsfp3_tx_multi_gt_i/qsfp3_tx_gt_i/inst/gen_gtwizard_gtye4_top.qsfp3_tx_gt_gtwizard_gtye4_inst/gen_gtwizard_gtye4.gen_channel_container[36].gen_enabled_channel.gtye4_channel_wrapper_inst/channel_inst/gtye4_channel_gen.gen_gtye4_channel_inst[0].GTYE4_CHANNEL_PRIM_INST/TXOUTCLKPCS}
+word_clk                                                                                                                                                                                                                                                                                                                                                                                                          6.665       {0.000 3.333}    P,G,A       {pulse_output/word_clock_buffer/O}
+
+
+====================================================
+Generated Clocks
+====================================================
+
+Generated Clock     : out9_j17_clock
+Master Source       : timing_clk_p
+Master Clock        : timing_u24_out9
+Divide By           : 1
+Generated Sources   : {j17_clock_out}
+
+Generated Clock     : axi_clk
+Master Source       : dma/inst/pcie4_ip_i/inst/pcie_dma_pcie4_ip_gt_top_i/diablo_gt.diablo_gt_phy_wrapper/phy_clk_i/bufg_gt_userclk/I
+Master Clock        : txoutclk_out[0]
+Divide By           : 4
+Generated Sources   : {dma/inst/pcie4_ip_i/inst/pcie_dma_pcie4_ip_gt_top_i/diablo_gt.diablo_gt_phy_wrapper/phy_clk_i/bufg_gt_userclk/O}
+
+Generated Clock     : fast_raw
+Master Source       : pulse_output/pulse_mmcm/CLKIN1
+Master Clock        : timing_u24_out9
+Multiply By         : 60
+Generated Sources   : {pulse_output/pulse_mmcm/CLKOUT0}
+
+Generated Clock     : feedback_raw
+Master Source       : pulse_output/pulse_mmcm/CLKIN1
+Master Clock        : timing_u24_out9
+Multiply By         : 1
+Generated Sources   : {pulse_output/pulse_mmcm/CLKFBOUT}
+
+Generated Clock     : gt_qpllclk_quad1_out
+Master Source       : optical_rx/inst/ultrascale_gt_common_1/qsfp4_rx_gt_gtye4_common_wrapper_i/common_inst/gtye4_common_gen.GTYE4_COMMON_PRIM_INST/GTREFCLK00
+Master Clock        : qsfp4_refclk
+Multiply By         : 83
+Generated Sources   : {optical_rx/inst/ultrascale_gt_common_1/qsfp4_rx_gt_gtye4_common_wrapper_i/common_inst/gtye4_common_gen.GTYE4_COMMON_PRIM_INST/QPLL0OUTCLK}
+
+Generated Clock     : gt_qpllclk_quad1_out_1
+Master Source       : optical_tx/inst/ultrascale_gt_common_1/qsfp3_tx_gt_gtye4_common_wrapper_i/common_inst/gtye4_common_gen.GTYE4_COMMON_PRIM_INST/GTREFCLK00
+Master Clock        : qsfp3_refclk
+Multiply By         : 83
+Generated Sources   : {optical_tx/inst/ultrascale_gt_common_1/qsfp3_tx_gt_gtye4_common_wrapper_i/common_inst/gtye4_common_gen.GTYE4_COMMON_PRIM_INST/QPLL0OUTCLK}
+
+Generated Clock     : gt_qpllrefclk_quad1_out
+Master Source       : optical_rx/inst/ultrascale_gt_common_1/qsfp4_rx_gt_gtye4_common_wrapper_i/common_inst/gtye4_common_gen.GTYE4_COMMON_PRIM_INST/GTREFCLK00
+Master Clock        : qsfp4_refclk
+Multiply By         : 1
+Generated Sources   : {optical_rx/inst/ultrascale_gt_common_1/qsfp4_rx_gt_gtye4_common_wrapper_i/common_inst/gtye4_common_gen.GTYE4_COMMON_PRIM_INST/QPLL0OUTREFCLK}
+
+Generated Clock     : gt_qpllrefclk_quad1_out_1
+Master Source       : optical_tx/inst/ultrascale_gt_common_1/qsfp3_tx_gt_gtye4_common_wrapper_i/common_inst/gtye4_common_gen.GTYE4_COMMON_PRIM_INST/GTREFCLK00
+Master Clock        : qsfp3_refclk
+Multiply By         : 1
+Generated Sources   : {optical_tx/inst/ultrascale_gt_common_1/qsfp3_tx_gt_gtye4_common_wrapper_i/common_inst/gtye4_common_gen.GTYE4_COMMON_PRIM_INST/QPLL0OUTREFCLK}
+
+Generated Clock     : pcie_dma_pcie4_ip_gt_top_i_n_15
+Master Source       : dma/inst/pcie4_ip_i/inst/pcie_dma_pcie4_ip_gt_top_i/diablo_gt.diablo_gt_phy_wrapper/phy_clk_i/bufg_gt_coreclk/I
+Master Clock        : txoutclk_out[0]
+Divide By           : 2
+Generated Sources   : {dma/inst/pcie4_ip_i/inst/pcie_dma_pcie4_ip_gt_top_i/diablo_gt.diablo_gt_phy_wrapper/phy_clk_i/bufg_gt_coreclk/O}
+
+Generated Clock     : pipe_clk
+Master Source       : dma/inst/pcie4_ip_i/inst/pcie_dma_pcie4_ip_gt_top_i/diablo_gt.diablo_gt_phy_wrapper/phy_clk_i/bufg_gt_pclk/I
+Master Clock        : txoutclk_out[0]
+Divide By           : 2
+Generated Sources   : {dma/inst/pcie4_ip_i/inst/pcie_dma_pcie4_ip_gt_top_i/diablo_gt.diablo_gt_phy_wrapper/phy_clk_i/bufg_gt_pclk/O}
+
+Generated Clock     : qpll0outclk_out[0]
+Master Source       : dma/inst/pcie4_ip_i/inst/pcie_dma_pcie4_ip_gt_top_i/diablo_gt.diablo_gt_phy_wrapper/gt_wizard.gtwizard_top_i/pcie_dma_pcie4_ip_gt_i/inst/gen_gtwizard_gtye4_top.pcie_dma_pcie4_ip_gt_gtwizard_gtye4_inst/gen_gtwizard_gtye4.gen_common.gen_common_container[32].gen_enabled_common.gtye4_common_wrapper_inst/common_inst/gtye4_common_gen.GTYE4_COMMON_PRIM_INST/GTREFCLK00
+Master Clock        : pcie_refclk
+Multiply By         : 50
+Generated Sources   : {dma/inst/pcie4_ip_i/inst/pcie_dma_pcie4_ip_gt_top_i/diablo_gt.diablo_gt_phy_wrapper/gt_wizard.gtwizard_top_i/pcie_dma_pcie4_ip_gt_i/inst/gen_gtwizard_gtye4_top.pcie_dma_pcie4_ip_gt_gtwizard_gtye4_inst/gen_gtwizard_gtye4.gen_common.gen_common_container[32].gen_enabled_common.gtye4_common_wrapper_inst/common_inst/gtye4_common_gen.GTYE4_COMMON_PRIM_INST/QPLL0OUTCLK}
+
+Generated Clock     : qpll0outrefclk_out[0]
+Master Source       : dma/inst/pcie4_ip_i/inst/pcie_dma_pcie4_ip_gt_top_i/diablo_gt.diablo_gt_phy_wrapper/gt_wizard.gtwizard_top_i/pcie_dma_pcie4_ip_gt_i/inst/gen_gtwizard_gtye4_top.pcie_dma_pcie4_ip_gt_gtwizard_gtye4_inst/gen_gtwizard_gtye4.gen_common.gen_common_container[32].gen_enabled_common.gtye4_common_wrapper_inst/common_inst/gtye4_common_gen.GTYE4_COMMON_PRIM_INST/GTREFCLK00
+Master Clock        : pcie_refclk
+Multiply By         : 1
+Generated Sources   : {dma/inst/pcie4_ip_i/inst/pcie_dma_pcie4_ip_gt_top_i/diablo_gt.diablo_gt_phy_wrapper/gt_wizard.gtwizard_top_i/pcie_dma_pcie4_ip_gt_i/inst/gen_gtwizard_gtye4_top.pcie_dma_pcie4_ip_gt_gtwizard_gtye4_inst/gen_gtwizard_gtye4.gen_common.gen_common_container[32].gen_enabled_common.gtye4_common_wrapper_inst/common_inst/gtye4_common_gen.GTYE4_COMMON_PRIM_INST/QPLL0OUTREFCLK}
+
+Generated Clock     : qpll1outclk_out[0]
+Master Source       : dma/inst/pcie4_ip_i/inst/pcie_dma_pcie4_ip_gt_top_i/diablo_gt.diablo_gt_phy_wrapper/gt_wizard.gtwizard_top_i/pcie_dma_pcie4_ip_gt_i/inst/gen_gtwizard_gtye4_top.pcie_dma_pcie4_ip_gt_gtwizard_gtye4_inst/gen_gtwizard_gtye4.gen_common.gen_common_container[32].gen_enabled_common.gtye4_common_wrapper_inst/common_inst/gtye4_common_gen.GTYE4_COMMON_PRIM_INST/GTREFCLK01
+Master Clock        : pcie_refclk
+Multiply By         : 50
+Generated Sources   : {dma/inst/pcie4_ip_i/inst/pcie_dma_pcie4_ip_gt_top_i/diablo_gt.diablo_gt_phy_wrapper/gt_wizard.gtwizard_top_i/pcie_dma_pcie4_ip_gt_i/inst/gen_gtwizard_gtye4_top.pcie_dma_pcie4_ip_gt_gtwizard_gtye4_inst/gen_gtwizard_gtye4.gen_common.gen_common_container[32].gen_enabled_common.gtye4_common_wrapper_inst/common_inst/gtye4_common_gen.GTYE4_COMMON_PRIM_INST/QPLL1OUTCLK}
+
+Generated Clock     : qpll1outrefclk_out[0]
+Master Source       : dma/inst/pcie4_ip_i/inst/pcie_dma_pcie4_ip_gt_top_i/diablo_gt.diablo_gt_phy_wrapper/gt_wizard.gtwizard_top_i/pcie_dma_pcie4_ip_gt_i/inst/gen_gtwizard_gtye4_top.pcie_dma_pcie4_ip_gt_gtwizard_gtye4_inst/gen_gtwizard_gtye4.gen_common.gen_common_container[32].gen_enabled_common.gtye4_common_wrapper_inst/common_inst/gtye4_common_gen.GTYE4_COMMON_PRIM_INST/GTREFCLK01
+Master Clock        : pcie_refclk
+Multiply By         : 1
+Generated Sources   : {dma/inst/pcie4_ip_i/inst/pcie_dma_pcie4_ip_gt_top_i/diablo_gt.diablo_gt_phy_wrapper/gt_wizard.gtwizard_top_i/pcie_dma_pcie4_ip_gt_i/inst/gen_gtwizard_gtye4_top.pcie_dma_pcie4_ip_gt_gtwizard_gtye4_inst/gen_gtwizard_gtye4.gen_common.gen_common_container[32].gen_enabled_common.gtye4_common_wrapper_inst/common_inst/gtye4_common_gen.GTYE4_COMMON_PRIM_INST/QPLL1OUTREFCLK}
+
+Generated Clock     : rxoutclk_out[0]
+Master Source       : optical_rx/inst/qsfp4_rx_core_i/qsfp4_rx_wrapper_i/qsfp4_rx_multi_gt_i/qsfp4_rx_gt_i/inst/gen_gtwizard_gtye4_top.qsfp4_rx_gt_gtwizard_gtye4_inst/gen_gtwizard_gtye4.gen_channel_container[38].gen_enabled_channel.gtye4_channel_wrapper_inst/channel_inst/gtye4_channel_gen.gen_gtye4_channel_inst[0].GTYE4_CHANNEL_PRIM_INST/QPLL0CLK
+Master Clock        : gt_qpllclk_quad1_out
+Divide By           : 32
+Generated Sources   : {optical_rx/inst/qsfp4_rx_core_i/qsfp4_rx_wrapper_i/qsfp4_rx_multi_gt_i/qsfp4_rx_gt_i/inst/gen_gtwizard_gtye4_top.qsfp4_rx_gt_gtwizard_gtye4_inst/gen_gtwizard_gtye4.gen_channel_container[38].gen_enabled_channel.gtye4_channel_wrapper_inst/channel_inst/gtye4_channel_gen.gen_gtye4_channel_inst[0].GTYE4_CHANNEL_PRIM_INST/RXOUTCLK}
+
+Generated Clock     : txoutclk_out[0]
+Master Source       : dma/inst/pcie4_ip_i/inst/pcie_dma_pcie4_ip_gt_top_i/diablo_gt.diablo_gt_phy_wrapper/gt_wizard.gtwizard_top_i/pcie_dma_pcie4_ip_gt_i/inst/gen_gtwizard_gtye4_top.pcie_dma_pcie4_ip_gt_gtwizard_gtye4_inst/gen_gtwizard_gtye4.gen_channel_container[32].gen_enabled_channel.gtye4_channel_wrapper_inst/channel_inst/gtye4_channel_gen.gen_gtye4_channel_inst[0].GTYE4_CHANNEL_PRIM_INST/QPLL1CLK
+Master Clock        : qpll1outclk_out[0]
+Divide By           : 10
+Generated Sources   : {dma/inst/pcie4_ip_i/inst/pcie_dma_pcie4_ip_gt_top_i/diablo_gt.diablo_gt_phy_wrapper/gt_wizard.gtwizard_top_i/pcie_dma_pcie4_ip_gt_i/inst/gen_gtwizard_gtye4_top.pcie_dma_pcie4_ip_gt_gtwizard_gtye4_inst/gen_gtwizard_gtye4.gen_channel_container[32].gen_enabled_channel.gtye4_channel_wrapper_inst/channel_inst/gtye4_channel_gen.gen_gtye4_channel_inst[0].GTYE4_CHANNEL_PRIM_INST/TXOUTCLK}
+
+Generated Clock     : txoutclk_out[0]_1
+Master Source       : optical_rx/inst/qsfp4_rx_core_i/qsfp4_rx_wrapper_i/qsfp4_rx_multi_gt_i/qsfp4_rx_gt_i/inst/gen_gtwizard_gtye4_top.qsfp4_rx_gt_gtwizard_gtye4_inst/gen_gtwizard_gtye4.gen_channel_container[38].gen_enabled_channel.gtye4_channel_wrapper_inst/channel_inst/gtye4_channel_gen.gen_gtye4_channel_inst[0].GTYE4_CHANNEL_PRIM_INST/QPLL0CLK
+Master Clock        : gt_qpllclk_quad1_out
+Divide By           : 32
+Generated Sources   : {optical_rx/inst/qsfp4_rx_core_i/qsfp4_rx_wrapper_i/qsfp4_rx_multi_gt_i/qsfp4_rx_gt_i/inst/gen_gtwizard_gtye4_top.qsfp4_rx_gt_gtwizard_gtye4_inst/gen_gtwizard_gtye4.gen_channel_container[38].gen_enabled_channel.gtye4_channel_wrapper_inst/channel_inst/gtye4_channel_gen.gen_gtye4_channel_inst[0].GTYE4_CHANNEL_PRIM_INST/TXOUTCLK}
+
+Generated Clock     : txoutclk_out[0]_2
+Master Source       : optical_tx/inst/qsfp3_tx_core_i/qsfp3_tx_wrapper_i/qsfp3_tx_multi_gt_i/qsfp3_tx_gt_i/inst/gen_gtwizard_gtye4_top.qsfp3_tx_gt_gtwizard_gtye4_inst/gen_gtwizard_gtye4.gen_channel_container[36].gen_enabled_channel.gtye4_channel_wrapper_inst/channel_inst/gtye4_channel_gen.gen_gtye4_channel_inst[0].GTYE4_CHANNEL_PRIM_INST/QPLL0CLK
+Master Clock        : gt_qpllclk_quad1_out_1
+Divide By           : 32
+Generated Sources   : {optical_tx/inst/qsfp3_tx_core_i/qsfp3_tx_wrapper_i/qsfp3_tx_multi_gt_i/qsfp3_tx_gt_i/inst/gen_gtwizard_gtye4_top.qsfp3_tx_gt_gtwizard_gtye4_inst/gen_gtwizard_gtye4.gen_channel_container[36].gen_enabled_channel.gtye4_channel_wrapper_inst/channel_inst/gtye4_channel_gen.gen_gtye4_channel_inst[0].GTYE4_CHANNEL_PRIM_INST/TXOUTCLK}
+
+Generated Clock     : txoutclkpcs_out[0]
+Master Source       : optical_rx/inst/qsfp4_rx_core_i/qsfp4_rx_wrapper_i/qsfp4_rx_multi_gt_i/qsfp4_rx_gt_i/inst/gen_gtwizard_gtye4_top.qsfp4_rx_gt_gtwizard_gtye4_inst/gen_gtwizard_gtye4.gen_channel_container[38].gen_enabled_channel.gtye4_channel_wrapper_inst/channel_inst/gtye4_channel_gen.gen_gtye4_channel_inst[0].GTYE4_CHANNEL_PRIM_INST/QPLL0CLK
+Master Clock        : gt_qpllclk_quad1_out
+Divide By           : 32
+Generated Sources   : {optical_rx/inst/qsfp4_rx_core_i/qsfp4_rx_wrapper_i/qsfp4_rx_multi_gt_i/qsfp4_rx_gt_i/inst/gen_gtwizard_gtye4_top.qsfp4_rx_gt_gtwizard_gtye4_inst/gen_gtwizard_gtye4.gen_channel_container[38].gen_enabled_channel.gtye4_channel_wrapper_inst/channel_inst/gtye4_channel_gen.gen_gtye4_channel_inst[0].GTYE4_CHANNEL_PRIM_INST/TXOUTCLKPCS}
+
+Generated Clock     : txoutclkpcs_out[0]_1
+Master Source       : optical_tx/inst/qsfp3_tx_core_i/qsfp3_tx_wrapper_i/qsfp3_tx_multi_gt_i/qsfp3_tx_gt_i/inst/gen_gtwizard_gtye4_top.qsfp3_tx_gt_gtwizard_gtye4_inst/gen_gtwizard_gtye4.gen_channel_container[36].gen_enabled_channel.gtye4_channel_wrapper_inst/channel_inst/gtye4_channel_gen.gen_gtye4_channel_inst[0].GTYE4_CHANNEL_PRIM_INST/QPLL0CLK
+Master Clock        : gt_qpllclk_quad1_out_1
+Divide By           : 32
+Generated Sources   : {optical_tx/inst/qsfp3_tx_core_i/qsfp3_tx_wrapper_i/qsfp3_tx_multi_gt_i/qsfp3_tx_gt_i/inst/gen_gtwizard_gtye4_top.qsfp3_tx_gt_gtwizard_gtye4_inst/gen_gtwizard_gtye4.gen_channel_container[36].gen_enabled_channel.gtye4_channel_wrapper_inst/channel_inst/gtye4_channel_gen.gen_gtye4_channel_inst[0].GTYE4_CHANNEL_PRIM_INST/TXOUTCLKPCS}
+
+Generated Clock     : word_clk
+Master Source       : pulse_output/word_clock_buffer/I
+Master Clock        : fast_raw
+Divide By           : 4
+Generated Sources   : {pulse_output/word_clock_buffer/O}
+
+
+
+====================================================
+User Uncertainty
+====================================================
+
+
+
+====================================================
+User Jitter
+====================================================
+
+

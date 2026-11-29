@@ -1,0 +1,16 @@
+{
+  "rep_multiplier": 5,
+  "pulse_bits": 1,
+  "period_bits": 24,
+  "nominal_rep_hz": 50000000,
+  "nominal_bit_ns": 0.8333333333333334,
+  "nominal_pulse_ns": 0.8333333333333334,
+  "enabled": true,
+  "running": true,
+  "ready": true,
+  "reference_10mhz_valid": true,
+  "mmcm_locked": true,
+  "request_ack": 1,
+  "error_code": 0,
+  "applied_period_bits": 24
+}

@@ -33,6 +33,8 @@ DEFAULT_QCS_CONFIG = {
     'fine_steps': 20,
     'fine_sweep_range_ps_per_s': 100.0,
 
+    'initial_clock_adjustment_enabled': True,
+
     # Temporary diagnostic gain; restore 1.0 for full live correction.
     'live_correction_gain': 0.1,
 }
@@ -208,6 +210,9 @@ class RealtimeG2Controller:
         self.live_clock_adjustment_enabled = (
             self.config.get('live_clock_adjustment_enabled', True) is True
         )
+        self.initial_clock_adjustment_enabled = (
+            self.config.get('initial_clock_adjustment_enabled', True) is True
+        )
         self.live_correction_gain = float(self.config.get(
             'live_correction_gain', DEFAULT_QCS_CONFIG['live_correction_gain']))
         if not np.isfinite(self.live_correction_gain) or self.live_correction_gain <= 0:
@@ -247,7 +252,7 @@ class RealtimeG2Controller:
         self.timestamp_origins = None
         self.initialization_worker = None
         self.clock_command_id = None
-        self.initial_clock_adjustment_applied = False
+        self.initial_alignment_ready = False
         self.live_discard_through_sequence = None
         self.live_interval_queue = queue.Queue(maxsize=2)
         self.live_analysis_worker = None
@@ -579,7 +584,7 @@ class RealtimeG2Controller:
                 # Skip intervals until the initial clock write is acknowledged,
                 # including the interval that overlaps the write itself.
                 with self.lock:
-                    live_ready = self.initial_clock_adjustment_applied
+                    live_ready = self.initial_alignment_ready
                     discard_through = self.live_discard_through_sequence
                 if live_ready and completed['sequence'] > discard_through:
                     acquired_ns = completed['finished_monotonic_ns']
@@ -1028,6 +1033,9 @@ class RealtimeG2Controller:
             adjustment_applied = False
             if not unique:
                 clock_status = 'skipped: alignment did not identify a unique skew'
+            elif not self.initial_clock_adjustment_enabled:
+                command_summary = 'disabled'
+                clock_status = 'disabled by user'
             elif not self.remote.snapshot().get('clock_adjustment_supported', False):
                 clock_status = 'skipped: remote node has not advertised clock-adjustment support'
             else:
@@ -1086,7 +1094,10 @@ class RealtimeG2Controller:
             with self.lock:
                 self.timestamp_origins = origins
                 self.alignment_result = result
-                if adjustment_applied:
+                alignment_ready = bool(
+                    unique and (not self.initial_clock_adjustment_enabled or adjustment_applied)
+                )
+                if alignment_ready:
                     # The global routine reports the additive residual needed
                     # on the HH-relative timestamps. Express that calibrated
                     # offset as the initial Unix/latency offset minus the
@@ -1098,7 +1109,7 @@ class RealtimeG2Controller:
                     self.live_t20_ps = int(origins[1]) - calibrated_offset_ps
                     self.live_state = dict(DEFAULT_LIVE_STATE)
                     self.live_state_rt = dict(DEFAULT_LIVE_STATE_RT)
-                    self.initial_clock_adjustment_applied = True
+                    self.initial_alignment_ready = True
                     # The active interval can contain events captured before
                     # the remote write completed. Skip it and start on the
                     # following full interval.

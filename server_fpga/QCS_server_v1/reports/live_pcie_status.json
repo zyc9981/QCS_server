@@ -1,0 +1,12 @@
+{
+  "/dev/xdma0_user": {
+    "offset": 0,
+    "value": "0x51434C4B"
+  },
+  "/dev/xdma0_control": {
+    "offset": 0,
+    "value": "0x1FC08006"
+  },
+  "pci_device": "0000:ab:00.0 Serial controller: Xilinx Corporation Device 9031",
+  "driver": "xdma"
+}

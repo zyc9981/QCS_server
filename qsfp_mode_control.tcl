@@ -1,5 +1,8 @@
 # Persistent, local control bridge. No FPGA programming and no timed RX control.
-lassign $argv probes_file ready_file owner_pid
+lassign $argv probes_file ready_file owner_pid pulse_only
+if {$pulse_only eq ""} {set pulse_only 0}
+set pulse_only [expr {!!$pulse_only}]
+source [file join [file dirname [info script]] server_fpga QCS_server_v1 scripts pulse_control_common.tcl]
 open_hw_manager
 connect_hw_server -url TCP:localhost:3121
 set targets [get_hw_targets -quiet *210249AE83E1*]
@@ -19,7 +22,13 @@ set pstatus [probe startup_status]
 set pconfig [probe startup_config]
 set vio [get_hw_vios [get_property HW_VIO $pstatus]]
 set mgmt_in [probe mgmt_status]
-set mgmt_out [probe mgmt_command]
+set mgmt_out [get_hw_probes -quiet mgmt_command]
+if {![llength $mgmt_out]} {
+    set mgmt_out [get_hw_probes -quiet mgmt_vio_command]
+}
+if {[llength $mgmt_out] != 1} {
+    error "Missing management command probe (expected mgmt_vio_command in QCS_server_v1.ltx)"
+}
 set select_out [probe module_select_n]
 set mgmt_vio [get_hw_vios [get_property HW_VIO $mgmt_in]]
 foreach p [list $pstatus $mgmt_in] {set_property INPUT_VALUE_RADIX HEX $p}
@@ -84,23 +93,36 @@ proc wait_flag {mask value timeout_ms} {
     }
     error [format "FPGA state wait timed out: status=%064llX" $s]
 }
-# Check the signature before issuing any output change.
-snapshot
-# Leave the reverse transmitter off. RX state remains entirely receiver-local.
-select_module 4
-i2c 0 86 15
-if {[i2c 1 86 0]!=15} {error "QSFP4 TX_DISABLE readback mismatch"}
-dark
+if {$pulse_only} {
+    # Pulse monitoring/configuration uses only the dedicated pulse VIO. In
+    # particular, do not initialize or write QSFP transceiver controls here.
+    qcs_pulse::status
+} else {
+    # Check the signature before issuing any output change.
+    snapshot
+    # Leave the reverse transmitter off. RX state remains entirely receiver-local.
+    select_module 4
+    i2c 0 86 15
+    if {[i2c 1 86 0]!=15} {error "QSFP4 TX_DISABLE readback mismatch"}
+    dark
+}
 set finished 0
 set client {}
 proc handle {channel} {
-    global mode ticks toggle finished client
+    global mode ticks toggle finished client pulse_only
     if {[eof $channel]} {
-        catch {dark}; catch {close $channel}; set finished 1; return
+        if {!$pulse_only} {catch {dark}}
+        catch {close $channel}; set finished 1; return
     }
     if {[gets $channel line]<0} {return}
+    set op {}
     set failed [catch {
-        if {[llength $line]>3} {error "Invalid control command"}
+        set op [lindex $line 0]
+        if {$pulse_only && $op ni {pulse_status pulse_config quit}} {
+            error "QSFP commands are disabled on the pulse-only control session"
+        }
+        if {[llength $line]>4 ||
+            ([llength $line]>3 && [lindex $line 0] ne "pulse_config")} {error "Invalid control command"}
         lassign $line op arg n
         switch -- $op {
             idle {
@@ -142,18 +164,30 @@ proc handle {channel} {
             }
             status {}
             times {}
-            quit {dark; set finished 1}
+            pulse_status {set pulse_result [qcs_pulse::status]}
+            pulse_config {
+                if {[llength $line] != 4} {error "Expected multiplier, pulse_bits, enable"}
+                set pulse_result [qcs_pulse::configure $arg $n [lindex $line 3]]
+            }
+            quit {if {!$pulse_only} {dark}; set finished 1}
             default {error "Unknown control command"}
         }
-        set value [snapshot]
-        if {$op eq "times"} {set value [number [probe startup_times] INPUT_VALUE]}
+        if {$op in {pulse_status pulse_config}} {
+            set value $pulse_result
+        } else {
+            set value [snapshot]
+            if {$op eq "times"} {set value [number [probe startup_times] INPUT_VALUE]}
+        }
         set response [format "OK %064llX" $value]
     } message]
     if {$failed} {
-        catch {dark}
+        if {!$pulse_only && $op ni {pulse_status pulse_config}} {catch {dark}}
         set response "ERR [binary encode base64 -maxlen 0 [encoding convertto utf-8 $message]]"
     }
-    if {[catch {puts $channel $response; flush $channel}]} {catch {dark}; set finished 1}
+    if {[catch {puts $channel $response; flush $channel}]} {
+        if {!$pulse_only} {catch {dark}}
+        set finished 1
+    }
 }
 proc accept {channel address port} {
     global client
@@ -163,8 +197,12 @@ proc accept {channel address port} {
     fileevent $channel readable [list handle $channel]
 }
 proc owner_watchdog {} {
-    global owner_pid finished
-    if {[catch {exec kill -0 $owner_pid}]} {catch {dark}; set finished 1; return}
+    global owner_pid finished pulse_only
+    if {[catch {exec kill -0 $owner_pid}]} {
+        if {!$pulse_only} {catch {dark}}
+        set finished 1
+        return
+    }
     after 1000 owner_watchdog
 }
 set server [socket -server accept -myaddr 127.0.0.1 0]
@@ -173,7 +211,7 @@ set f [open ${ready_file}.tmp w]; puts $f $port; close $f
 file rename ${ready_file}.tmp $ready_file
 after 1000 owner_watchdog
 vwait finished
-catch {dark}
+if {!$pulse_only} {catch {dark}}
 catch {close $server}
 if {$client ne ""} {catch {close $client}}
 close_hw_manager

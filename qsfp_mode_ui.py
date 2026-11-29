@@ -30,6 +30,7 @@ class QSFPModeUI:
         self.control = None
         self.applied = None
         self.applying = False
+        self.pulse_busy = False
         self.messages = queue.Queue()
         self.panels = []
         self.closed = False
@@ -65,7 +66,7 @@ class QSFPModeUI:
             "qutag_timestamp_qsfp_active", "optical_capture_active"))
 
     def refresh(self):
-        locked = self.busy() or self.applying or self.closed
+        locked = self.busy() or self.applying or self.pulse_busy or self.closed
         living = []
         for checkbox, mode, guard in self.panels:
             if not checkbox.winfo_exists():
@@ -77,7 +78,7 @@ class QSFPModeUI:
         self.panels = living
 
     def apply(self):
-        if self.busy() or self.applying or self.closed:
+        if self.busy() or self.applying or self.pulse_busy or self.closed:
             self.refresh()
             return
         try:
@@ -106,6 +107,9 @@ class QSFPModeUI:
 
         def work():
             try:
+                if self.control is not None and self.control.pulse_only:
+                    self.control.close()
+                    self.control = None
                 if self.control is None:
                     self.control = QSFPModeControl()
                 self.control.idle(choice[1] if choice[0] else "off")
@@ -117,6 +121,8 @@ class QSFPModeUI:
     def capture_options(self):
         guard_ticks(self.guard.get())
         choice = (self.enabled.get(), self.mode.get().lower(), float(self.guard.get()))
+        if self.pulse_busy:
+            raise RuntimeError("Pulse settings are being applied; wait for the status to finish")
         if self.applying:
             raise RuntimeError("QSFP controls are connecting; wait for the status to finish")
         if not choice[0]:
@@ -129,6 +135,47 @@ class QSFPModeUI:
 
     def report(self, text):
         self.messages.put(("status", text))
+
+    def read_pulse_status(self, callback):
+        self._pulse_action(lambda control: control.pulse_status(), callback)
+
+    def set_pulse_multiplier(self, multiplier, callback):
+        def configure(control):
+            current = control.pulse_status()
+            pulse_bits = int(current.get("pulse_bits") or 1)
+            valid_period = 120 // int(multiplier)
+            if not 1 <= pulse_bits < valid_period:
+                pulse_bits = 1
+            return control.configure_pulses(
+                int(multiplier), pulse_bits,
+                enabled=bool(current.get("enabled", False)))
+
+        self._pulse_action(configure, callback)
+
+    def _pulse_action(self, action, callback):
+        if self.closed or self.applying or self.pulse_busy:
+            self.messages.put(("pulse_error", (callback, "QSFP controls are busy or closing")))
+            return
+        self.pulse_busy = True
+        self.refresh()
+
+        def work():
+            try:
+                if self.control is None:
+                    self.control = QSFPModeControl(pulse_only=True)
+                self.messages.put(("pulse_result", (callback, action(self.control))))
+            except Exception as exc:
+                failed_control = self.control
+                process = getattr(failed_control, "_process", None)
+                if process is not None and process.poll() is not None:
+                    self.control = None
+                    try:
+                        failed_control.close()
+                    except Exception:
+                        pass
+                self.messages.put(("pulse_error", (callback, str(exc))))
+
+        threading.Thread(target=work, name="qsfp-pulse-control", daemon=True).start()
 
     def poll(self):
         if self.closed:
@@ -153,6 +200,13 @@ class QSFPModeUI:
                 failed_control, self.control = self.control, None
                 if failed_control is not None:
                     threading.Thread(target=failed_control.close, daemon=True).start()
+            elif event in ("pulse_result", "pulse_error"):
+                self.pulse_busy = False
+                callback, result = value
+                try:
+                    callback(event == "pulse_result", result)
+                except Exception as exc:
+                    self.app.tx_log_print(f"[Pulse output] GUI callback failed: {exc}")
             else:
                 self.status.set(value)
         self.refresh()

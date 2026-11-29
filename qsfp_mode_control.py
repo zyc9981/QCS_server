@@ -17,8 +17,8 @@ import threading
 import time
 
 
-ROOT = Path(__file__).resolve().parents[1]
-IMAGE_DIR = ROOT / "FPGA_HH_QSFP/controller_modes_20261018"
+ROOT = Path(__file__).resolve().parent
+IMAGE_DIR = ROOT / "server_fpga/QCS_server_v1/artifacts"
 DEFAULT_VIVADO = "/home/alzhu/vivado_dl/2025.2/Vivado/bin/vivado"
 
 
@@ -32,7 +32,8 @@ def guard_ticks(guard_ms):
 class QSFPModeControl:
     """One hardware owner, shared by the controller's two acquisition windows."""
 
-    def __init__(self):
+    def __init__(self, *, pulse_only=False):
+        self.pulse_only = bool(pulse_only)
         self._lock = threading.RLock()
         self._process = self._socket = self._reader = self._temp = None
         self._log = None
@@ -45,9 +46,9 @@ class QSFPModeControl:
                 raise RuntimeError(f"QSFP control exited; see {self.log_path}")
             return
         vivado = os.environ.get("QSFP_VIVADO", DEFAULT_VIVADO)
-        probes = Path(os.environ.get("QSFP_PROBES_FILE", IMAGE_DIR / "hh_qsfp_top.ltx"))
+        probes = Path(os.environ.get("QSFP_PROBES_FILE", IMAGE_DIR / "QCS_server_v1.ltx"))
         if not probes.is_file():
-            raise FileNotFoundError(f"QSFP mode probes missing: {probes}. See QSFP_MODES.md")
+            raise FileNotFoundError(f"QSFP mode probes missing: {probes}. See server_fpga/QCS_server_v1/README.md")
         self._temp = tempfile.TemporaryDirectory(prefix="qcs_qsfp_")
         ready = Path(self._temp.name) / "ready"
         log_dir = Path.home() / ".cache" / "qcs" / "qsfp"
@@ -68,7 +69,7 @@ class QSFPModeControl:
             self._process = subprocess.Popen(
                 [vivado, "-mode", "batch", "-nojournal", "-nolog", "-source",
                  str(Path(__file__).with_suffix(".tcl")), "-tclargs", str(probes),
-                 str(ready), str(os.getpid())],
+                 str(ready), str(os.getpid()), str(int(self.pulse_only))],
                 cwd=self._temp.name, env=env, stdin=subprocess.DEVNULL,
                 stdout=self._log, stderr=subprocess.STDOUT,
             )
@@ -77,8 +78,11 @@ class QSFPModeControl:
                 if self._process.poll() is not None:
                     self._log.flush()
                     detail = self.log_path.read_text(errors="replace")[-2200:]
-                    raise RuntimeError("Cannot attach QSFP mode controls. Load the controller "
-                                       f"mode image once (QSFP_MODES.md).\n{detail}")
+                    if self.pulse_only:
+                        instruction = "Cannot attach server pulse controls. Load QCS_server_v1.bit with its matching .ltx."
+                    else:
+                        instruction = "Cannot attach QSFP mode controls. Load the controller mode image once (QSFP_MODES.md)."
+                    raise RuntimeError(instruction + "\n" + detail)
                 if time.monotonic() >= deadline:
                     raise TimeoutError(f"Vivado attachment timed out; see {self.log_path}")
                 time.sleep(0.05)
@@ -134,6 +138,18 @@ class QSFPModeControl:
         """Eight init-clock timestamps; origin is the TX-enable STOP."""
         value = int(self._command("times"), 16)
         return [(value >> (32 * i)) & 0xFFFFFFFF for i in range(8)]
+
+    def pulse_status(self):
+        """Read the optional QCS_server_v1 pulse branch through this JTAG owner."""
+        from server_pulse_control import decode_status
+        return decode_status(int(self._command('pulse_status'), 16))
+
+    def configure_pulses(self, rep_multiplier=5, pulse_bits=1, *, enabled=True):
+        """Update only the new J17 pin-15 output and wait for applied readback."""
+        from server_pulse_control import decode_status, pulse_parameters
+        parameters = pulse_parameters(rep_multiplier, pulse_bits)
+        return decode_status(int(self._command(
+            'pulse_config', parameters['rep_multiplier'], parameters['pulse_bits'], int(bool(enabled))), 16))
 
     def close(self):
         with self._lock:

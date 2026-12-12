@@ -137,6 +137,12 @@ class App(TxCommandsMixin, RxCommandsMixin):
         # steps.  Device configuration now belongs to Time Tagger X.
         self.qutag = None
         self.time_tagger = None
+        # Software-defined reference clock from the 10 MHz input on TTX CH4.
+        self.time_tagger_reference_clock_channel = 4
+        self.time_tagger_reference_clock_frequency_hz = 10e6
+        self.time_tagger_reference_clock_time_constant_s = 1e-3
+        self.enable_ttx_software_reference_clock = True
+        self.time_tagger_reference_clock_enabled = False
         # self.time_tagger_setting_channels = [1, 2, 3, 4]
         self.time_tagger_setting_channels = [1, 2, -3, 4]
         self.time_tagger_trigger_levels = {
@@ -144,7 +150,8 @@ class App(TxCommandsMixin, RxCommandsMixin):
             2: 1.0,
             # 3: 0.3,
             -3: -0.12,
-            4: 1.0,
+            # 4: 1.0,
+            4: 0.35,
         }
         self.time_tagger_channel_delays_ps = {
             1: 0,
@@ -344,10 +351,62 @@ class App(TxCommandsMixin, RxCommandsMixin):
         self.time_tagger_logger.info("Connected: model=%s serial=%s", model, serial)
         try:
             self.apply_time_tagger_settings()
+            if self.enable_ttx_software_reference_clock:
+                self.time_tagger_marker(
+                    "Enabling software reference clock: "
+                    f"channel={self.time_tagger_reference_clock_channel}, "
+                    f"frequency={self.time_tagger_reference_clock_frequency_hz:g} Hz"
+                )
+                self.time_tagger.setReferenceClock(
+                    clock_channel=self.time_tagger_reference_clock_channel,
+                    clock_frequency=self.time_tagger_reference_clock_frequency_hz,
+                    time_constant=self.time_tagger_reference_clock_time_constant_s,
+                    wait_until_locked=True,
+                )
+                reference_state = self.time_tagger.getReferenceClockState()
+                if not reference_state.enabled or not reference_state.is_locked:
+                    raise RuntimeError(
+                        "TTX software reference clock did not report enabled and locked "
+                        f"(enabled={reference_state.enabled}, locked={reference_state.is_locked})"
+                    )
+                self.time_tagger_reference_clock_enabled = True
+                self.time_tagger_logger.info(
+                    "Software reference clock locked: channel=%d frequency_hz=%g "
+                    "period_ps=%s error_counter=%s",
+                    reference_state.clock_channel,
+                    self.time_tagger_reference_clock_frequency_hz,
+                    reference_state.clock_period,
+                    reference_state.error_counter,
+                )
+                print(
+                    "Time Tagger X software reference clock locked: "
+                    f"CH{self.time_tagger_reference_clock_channel} at "
+                    f"{self.time_tagger_reference_clock_frequency_hz:g} Hz"
+                )
+            else:
+                self.time_tagger_logger.info("TTX software reference clock disabled by configuration")
+                print("Time Tagger X software reference clock: disabled")
             self.configure_time_tagger_counter()
         except Exception as exc:
-            self.time_tagger_logger.exception("Could not apply default settings")
-            print("ERROR: Could not apply default Time Tagger X settings:", exc)
+            self.time_tagger_logger.exception(
+                "Could not apply default settings or lock the TTX software reference clock"
+            )
+            print("ERROR: Could not configure Time Tagger X reference clock:", exc)
+            tagger = self.time_tagger
+            self.time_tagger = None
+            self.time_tagger_reference_clock_enabled = False
+            if tagger is not None:
+                try:
+                    tagger.disableReferenceClock()
+                except Exception:
+                    pass
+                try:
+                    TimeTagger.freeTimeTagger(tagger)
+                except Exception:
+                    self.time_tagger_logger.exception(
+                        "Could not release Time Tagger X after reference-clock setup failed"
+                    )
+            return False
         return True
 
     def refresh_hydraharp_settings_from_device(self):
@@ -2030,14 +2089,21 @@ class App(TxCommandsMixin, RxCommandsMixin):
         if getattr(self, "qutag_timestamp_qsfp_active", False):
             self.root.after(100, self._quit_all)
             return
-        internet = getattr(self, "timestamp_internet", None)
-        if internet is not None:
-            if internet.snapshot()["active"]:
-                internet.stop_recording()
-                self.root.after(100, self._quit_all)
-                return
-            internet.close()
-            self.timestamp_internet = None
+        internet_nodes = getattr(self, "qutag_timestamp_internet_nodes", ())
+        internet_coordinators = [node.get("coordinator") for node in internet_nodes]
+        if not internet_coordinators:
+            internet_coordinators = [getattr(self, "timestamp_internet", None)]
+        active_internet = [coordinator for coordinator in internet_coordinators
+                           if coordinator is not None and coordinator.snapshot()["active"]]
+        if active_internet:
+            for coordinator in active_internet:
+                coordinator.stop_recording()
+            self.root.after(100, self._quit_all)
+            return
+        for coordinator in internet_coordinators:
+            if coordinator is not None:
+                coordinator.close()
+        self.timestamp_internet = None
         if self.optical_capture_active:
             self.optical_capture_stop.set()
             worker = self.optical_capture_thread

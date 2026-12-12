@@ -275,7 +275,8 @@ def open_qutag_timestamp_window(app):
             app.qutag_timestamp_counter_hardware_channels.setdefault(
                 physical_channel, int(hardware_channel)
             )
-    requested_counter_indices = list(getattr(app, "spd_counter_indices", [1, 2])) + [3, 4]
+    # requested_counter_indices = list(getattr(app, "spd_counter_indices", [1, 2])) + [3, 4]
+    requested_counter_indices = list(getattr(app, "spd_counter_indices", [1, 2])) + [3]
     app.qutag_timestamp_counter_indices = (
         list(
             dict.fromkeys(
@@ -522,37 +523,58 @@ def open_qutag_timestamp_window(app):
         fg=_ui(app)["muted"],
     ).pack(anchor="w")
 
-    internet_frame = _frame(app, controls_panel)
-    internet_frame.pack(fill="x", padx=10, pady=(0, 6))
-    app.qutag_timestamp_internet_var = BooleanVar(value=False)
-    app.qutag_timestamp_internet_checkbox = _checkbutton(
-        app, internet_frame, text="Internet", variable=app.qutag_timestamp_internet_var,
-        command=lambda: _toggle_timestamp_internet(app))
-    app.qutag_timestamp_internet_checkbox.pack(side="left")
-    app.qutag_timestamp_internet_entries = []
-    for label, name, default, width in (
-        ("Bind:", "bind", "0.0.0.0", 15),
-        ("Control port:", "control_port", "50051", 7),
-        ("Data port:", "data_port", "50050", 7),
-    ):
-        _label(app, internet_frame, text=label).pack(side="left", padx=(10, 4))
-        var = StringVar(value=default)
-        setattr(app, f"qutag_timestamp_internet_{name}_var", var)
-        entry = _entry(app, internet_frame, textvariable=var, width=width)
-        entry.pack(side="left")
-        app.qutag_timestamp_internet_entries.append(entry)
-    internet_status_frame = _frame(app, controls_panel)
-    internet_status_frame.pack(fill="x", padx=10, pady=(0, 6))
-    app.qutag_timestamp_internet_status_var = StringVar(value="Internet disabled")
-    app.qutag_timestamp_internet_size_var = StringVar(value="Internet file: 0 B")
-    app.qutag_timestamp_internet_speed_var = StringVar(value="Internet speed: 0.00 MB/s")
-    _label(app, internet_status_frame, textvariable=app.qutag_timestamp_internet_status_var,
-           fg=_ui(app)["muted"]).pack(anchor="w")
-    internet_metrics = _frame(app, internet_status_frame)
-    internet_metrics.pack(fill="x")
-    for var in (app.qutag_timestamp_internet_size_var, app.qutag_timestamp_internet_speed_var):
-        _label(app, internet_metrics, textvariable=var, fg=_ui(app)["muted"]).pack(
-            side="left", padx=(0, 16))
+    # Each Windows node gets its own control/data port pair and coordinator.
+    # Node 1 retains the original ports for backward compatibility.
+    app.qutag_timestamp_internet_nodes = []
+    app.qutag_timestamp_internet_requested_nodes = []
+    for index, (control_default, data_default) in enumerate((("50051", "50050"), ("50053", "50052")), 1):
+        internet_frame = _frame(app, controls_panel)
+        internet_frame.pack(fill="x", padx=10, pady=(0, 2))
+        enabled_var = BooleanVar(value=False)
+        checkbox = _checkbutton(
+            app, internet_frame, text=f"Node {index}", variable=enabled_var,
+            command=lambda node_index=index - 1: _toggle_timestamp_internet(app, node_index))
+        checkbox.pack(side="left")
+        node = {
+            "name": f"Node {index}", "enabled_var": enabled_var,
+            "coordinator": None, "checkbox": checkbox, "entries": [],
+            "sample": (time.monotonic(), 0),
+        }
+        for label, key, default, width in (
+            ("Bind:", "bind", "0.0.0.0", 15),
+            ("Control:", "control_port", control_default, 7),
+            ("Data:", "data_port", data_default, 7),
+        ):
+            _label(app, internet_frame, text=label).pack(side="left", padx=(10, 4))
+            var = StringVar(value=default)
+            node[f"{key}_var"] = var
+            entry = _entry(app, internet_frame, textvariable=var, width=width)
+            entry.pack(side="left")
+            node["entries"].append(entry)
+        status_frame = _frame(app, controls_panel)
+        status_frame.pack(fill="x", padx=24, pady=(0, 4))
+        node["status_var"] = StringVar(value="Disabled")
+        node["size_var"] = StringVar(value="Internet file: 0 B")
+        node["speed_var"] = StringVar(value="Speed: 0.00 MB/s")
+        _label(app, status_frame, textvariable=node["status_var"], fg=_ui(app)["muted"]).pack(anchor="w")
+        metrics = _frame(app, status_frame)
+        metrics.pack(fill="x")
+        for var in (node["size_var"], node["speed_var"]):
+            _label(app, metrics, textvariable=var, fg=_ui(app)["muted"]).pack(
+                side="left", padx=(0, 16))
+        app.qutag_timestamp_internet_nodes.append(node)
+
+    # Keep legacy Node 1 attributes for QCS and existing shutdown code paths.
+    node1 = app.qutag_timestamp_internet_nodes[0]
+    app.qutag_timestamp_internet_var = node1["enabled_var"]
+    app.qutag_timestamp_internet_checkbox = node1["checkbox"]
+    app.qutag_timestamp_internet_entries = node1["entries"]
+    app.qutag_timestamp_internet_bind_var = node1["bind_var"]
+    app.qutag_timestamp_internet_control_port_var = node1["control_port_var"]
+    app.qutag_timestamp_internet_data_port_var = node1["data_port_var"]
+    app.qutag_timestamp_internet_status_var = node1["status_var"]
+    app.qutag_timestamp_internet_size_var = node1["size_var"]
+    app.qutag_timestamp_internet_speed_var = node1["speed_var"]
     app.qutag_timestamp_internet_stopping = False
     app.qutag_timestamp_internet_requested = False
     app.qutag_timestamp_internet_stop_after_id = None
@@ -884,70 +906,101 @@ def _poll_qcs_once(app):
     app.qutag_timestamp_start_writing_button.configure(
         state="disabled" if busy or not app.qutag_timestamp_time_tagger_available else "normal")
 def _timestamp_internet_enabled(app):
+    nodes = getattr(app, "qutag_timestamp_internet_nodes", ())
+    if nodes:
+        return any(node["enabled_var"].get() for node in nodes)
     var = getattr(app, "qutag_timestamp_internet_var", None)
     return bool(var is not None and var.get())
 
 
 def _timestamp_internet_active(app):
-    coordinator = getattr(app, "timestamp_internet", None)
-    return bool(coordinator is not None and coordinator.snapshot()["active"])
+    nodes = getattr(app, "qutag_timestamp_internet_nodes", ())
+    coordinators = [node.get("coordinator") for node in nodes]
+    if not coordinators:
+        coordinators = [getattr(app, "timestamp_internet", None)]
+    return any(coordinator is not None and coordinator.snapshot()["active"]
+               for coordinator in coordinators)
 
 
-def _toggle_timestamp_internet(app):
+def _enabled_timestamp_internet_nodes(app):
+    return [(node, node.get("coordinator"))
+            for node in getattr(app, "qutag_timestamp_internet_nodes", ())
+            if node["enabled_var"].get()]
+
+
+def _toggle_timestamp_internet(app, node_index=0):
+    nodes = getattr(app, "qutag_timestamp_internet_nodes", ())
+    if not nodes:
+        return
+    node = nodes[node_index]
     if (getattr(app, "qutag_timestamp_writing", False)
             or getattr(app, "qutag_timestamp_preparing_hydraharp", False)
-            or _timestamp_internet_active(app)):
-        app.qutag_timestamp_internet_var.set(getattr(app, "timestamp_internet", None) is not None)
+            or (node.get("coordinator") is not None
+                and node["coordinator"].snapshot()["active"])):
+        node["enabled_var"].set(node.get("coordinator") is not None)
         return
-    previous = getattr(app, "timestamp_internet", None)
+    previous = node.get("coordinator")
     if previous is not None:
         previous.close()
-        app.timestamp_internet = None
-    if _timestamp_internet_enabled(app):
+        node["coordinator"] = None
+        if node_index == 0:
+            app.timestamp_internet = None
+    if node["enabled_var"].get():
         try:
-            control = int(app.qutag_timestamp_internet_control_port_var.get())
-            data = int(app.qutag_timestamp_internet_data_port_var.get())
+            control = int(node["control_port_var"].get())
+            data = int(node["data_port_var"].get())
             if not (1 <= control <= 65535 and 1 <= data <= 65535) or control == data:
                 raise ValueError("Choose two distinct ports between 1 and 65535")
-            app.timestamp_internet = InternetCoordinator(
-                app.qutag_timestamp_internet_bind_var.get().strip(), control, data)
+            coordinator = InternetCoordinator(node["bind_var"].get().strip(), control, data)
+            node["coordinator"] = coordinator
+            if node_index == 0:
+                app.timestamp_internet = coordinator
         except (ValueError, OSError) as exc:
-            app.qutag_timestamp_internet_var.set(False)
-            app.qutag_timestamp_internet_status_var.set(f"Internet settings error: {exc}")
+            node["enabled_var"].set(False)
+            node["status_var"].set(f"Internet settings error: {exc}")
             return
     else:
-        app.qutag_timestamp_internet_status_var.set("Internet disabled")
-    for entry in app.qutag_timestamp_internet_entries:
-        entry.configure(state="disabled" if _timestamp_internet_enabled(app) else "normal")
+        node["status_var"].set("Disabled")
+    for entry in node["entries"]:
+        entry.configure(state="disabled" if node["enabled_var"].get() else "normal")
 
 
 def _poll_timestamp_internet(app):
     window = getattr(app, "qutag_timestamp_win", None)
     if window is None or not window.winfo_exists():
         return
-    coordinator = getattr(app, "timestamp_internet", None)
+    nodes = getattr(app, "qutag_timestamp_internet_nodes", ())
     busy = (getattr(app, "qutag_timestamp_writing", False)
             or getattr(app, "qutag_timestamp_preparing_hydraharp", False)
             or _timestamp_internet_active(app))
-    app.qutag_timestamp_internet_checkbox.configure(state="disabled" if busy else "normal")
-    if coordinator is not None:
+    requested_nodes = getattr(app, "qutag_timestamp_internet_requested_nodes", [])
+    for node in nodes:
+        node["checkbox"].configure(state="disabled" if busy else "normal")
+        coordinator = node.get("coordinator")
+        if coordinator is None:
+            continue
         state = coordinator.snapshot()
-        app.qutag_timestamp_internet_status_var.set(state["status"])
-        app.qutag_timestamp_internet_size_var.set(
-            f"Internet file: {_format_byte_size(state['bytes'])}")
+        node["status_var"].set(state["status"])
+        node["size_var"].set(f"Internet file: {_format_byte_size(state['bytes'])}")
         now = time.monotonic()
-        last_time, last_size = app.qutag_timestamp_internet_sample
+        last_time, last_size = node["sample"]
         rate = max(0, state["bytes"] - last_size) / max(now - last_time, 1e-6) / 1e6
         if state["finished"] is not None and state["started"] is not None:
             rate = state["bytes"] / max(state["finished"] - state["started"], 1e-6) / 1e6
-        app.qutag_timestamp_internet_speed_var.set(
-            f"Internet speed: {rate:.2f} MB/s" + (" (average)" if state["finished"] else ""))
-        app.qutag_timestamp_internet_sample = (now, state["bytes"])
-        if (state["result"] is not None and not state["active"]
-                and getattr(app, "qutag_timestamp_internet_requested", False)
-                and not getattr(app, "qutag_timestamp_internet_stopping", False)
-                and getattr(app, "qutag_timestamp_writing", False)):
-            _stop_timestamp_writing(app, reason=state["status"])
+        node["speed_var"].set(f"Speed: {rate:.2f} MB/s" + (" (average)" if state["finished"] else ""))
+        node["sample"] = (now, state["bytes"])
+
+    if (requested_nodes and not getattr(app, "qutag_timestamp_internet_stopping", False)
+            and getattr(app, "qutag_timestamp_writing", False)):
+        states = [(name, coordinator.snapshot()) for name, coordinator, _path in requested_nodes]
+        failed = [(name, state) for name, state in states
+                  if state["result"] is not None and state["result"].get("status") != "complete"]
+        if failed:
+            name, state = failed[0]
+            _stop_timestamp_writing(app, reason=f"{name} Internet error: {state['status']}")
+        elif states and all(state["result"] is not None and not state["active"]
+                            for _name, state in states):
+            _stop_timestamp_writing(app, reason="All Internet nodes complete")
     if window.winfo_exists():
         window.after(250, lambda: _poll_timestamp_internet(app))
 
@@ -1112,18 +1165,23 @@ def _start_timestamp_writing(app):
     app.qutag_timestamp_qsfp_result = None
     app.qutag_timestamp_stop_errors = []
     qsfp_requested = bool(app.qutag_timestamp_qsfp_var.get())
-    internet_requested = _timestamp_internet_enabled(app)
-    if internet_requested:
-        coordinator = getattr(app, "timestamp_internet", None)
-        if coordinator is None or not coordinator.snapshot()["ready"] or _timestamp_internet_active(app):
-            messagebox.showerror("Time Stamps", "Internet Windows service is not ready.",
-                                 parent=app.qutag_timestamp_win)
+    requested_nodes = _enabled_timestamp_internet_nodes(app)
+    internet_requested = bool(requested_nodes)
+    app.qutag_timestamp_internet_outputs = {}
+    for node, coordinator in requested_nodes:
+        state = coordinator.snapshot() if coordinator is not None else None
+        if state is None or not state["ready"] or state["active"]:
+            messagebox.showerror(
+                "Time Stamps", f"{node['name']} Windows service is not ready.",
+                parent=app.qutag_timestamp_win)
             return
-        output = Path(filename).with_suffix(".internet.bin")
+        node_suffix = node["name"].lower().replace(" ", "")
+        output = Path(filename).with_suffix(f".{node_suffix}.internet.bin")
         if any(Path(str(output) + suffix).exists() for suffix in ("", ".part", ".json")):
-            messagebox.showerror("Time Stamps", f"Internet output already exists: {output}",
+            messagebox.showerror("Time Stamps", f"{node['name']} output already exists: {output}",
                                  parent=app.qutag_timestamp_win)
             return
+        app.qutag_timestamp_internet_outputs[node["name"]] = output
     hydraharp = getattr(app, "hydraharp", None)
     qsfp_output = Path(filename).with_suffix(".qsfp.bin") if qsfp_requested else None
     if qsfp_requested:
@@ -1171,7 +1229,10 @@ def _start_timestamp_writing(app):
                                  parent=app.qutag_timestamp_win)
             return
     app.qutag_timestamp_internet_requested = internet_requested
-    app.qutag_timestamp_internet_output = Path(filename).with_suffix(".internet.bin")
+    app.qutag_timestamp_internet_requested_nodes = [
+        (node["name"], coordinator, app.qutag_timestamp_internet_outputs[node["name"]])
+        for node, coordinator in requested_nodes]
+    app.qutag_timestamp_internet_output = app.qutag_timestamp_internet_outputs.get("Node 1")
     app.qutag_timestamp_internet_stopping = False
 
     app.qutag_timestamp_format = "ttbin"
@@ -1289,7 +1350,11 @@ def _start_timestamp_recording(app):
             ptu_path = None
 
     try:
-        channels = list(getattr(app, "time_tagger_setting_channels", [1, 2, 3, 4]))
+        # channels = list(getattr(app, "time_tagger_setting_channels", [1, 2, 3, 4]))
+        channels = [
+            ch for ch in app.time_tagger_setting_channels
+            if ch != 4
+        ]
         app.time_tagger_file_writer = app.create_time_tagger_file_writer(filename, channels)
     except Exception as exc:
         if use_hydraharp:
@@ -1305,11 +1370,15 @@ def _start_timestamp_recording(app):
         return
 
     if getattr(app, "qutag_timestamp_internet_requested", False):
+        started_nodes = []
         try:
-            app.timestamp_internet.record(
-                app.qutag_timestamp_internet_output,
-                duration=getattr(app, "qutag_timestamp_duration_limit_s", None) or 3600)
-            app.qutag_timestamp_internet_sample = (time.monotonic(), 0)
+            duration = getattr(app, "qutag_timestamp_duration_limit_s", None) or 3600
+            for name, coordinator, output in app.qutag_timestamp_internet_requested_nodes:
+                coordinator.record(output, duration=duration)
+                started_nodes.append((name, coordinator, output))
+                node = next(item for item in app.qutag_timestamp_internet_nodes
+                            if item["name"] == name)
+                node["sample"] = (time.monotonic(), 0)
         except Exception as exc:
             try:
                 app.time_tagger_file_writer.stop()
@@ -1322,6 +1391,12 @@ def _start_timestamp_recording(app):
             app.qutag_timestamp_qsfp_checkbox.configure(state="normal")
             if use_hydraharp:
                 _stop_raw_and_resume_trace(app, hydraharp)
+            app.qutag_timestamp_internet_requested_nodes = started_nodes
+            app.qutag_timestamp_internet_requested = bool(started_nodes)
+            if started_nodes:
+                app.qutag_timestamp_writing = True
+                app.qutag_timestamp_internet_stopping = False
+                app.root.after(100, lambda: _stop_timestamp_writing(app))
             messagebox.showerror("Time Stamps", f"Cannot start Internet recording: {exc}", parent=window)
             return
 
@@ -1344,7 +1419,8 @@ def _start_timestamp_recording(app):
             app.qutag_timestamp_qsfp_active = False
             app.qutag_timestamp_qsfp_worker = None
             if getattr(app, "qutag_timestamp_internet_requested", False):
-                app.timestamp_internet.stop_recording()
+                for _name, coordinator, _output in app.qutag_timestamp_internet_requested_nodes:
+                    coordinator.stop_recording()
             cleanup_errors = []
             try:
                 app.time_tagger_file_writer.stop()
@@ -1560,9 +1636,13 @@ def _stop_timestamp_writing(app, *, reason=None):
             errors.append(f"Time Tagger X: {exc}")
     app.time_tagger_file_writer = None
 
-    if _timestamp_internet_active(app):
+    requested_nodes = getattr(app, "qutag_timestamp_internet_requested_nodes", [])
+    active_requested = [(name, coordinator, output) for name, coordinator, output in requested_nodes
+                        if coordinator.snapshot()["active"]]
+    if active_requested:
         if not getattr(app, "qutag_timestamp_internet_stopping", False):
-            app.timestamp_internet.stop_recording()
+            for _name, coordinator, _output in active_requested:
+                coordinator.stop_recording()
             app.qutag_timestamp_internet_stopping = True
         app.qutag_timestamp_stop_errors = errors
         app.qutag_timestamp_status_var.set("Waiting for Internet recording to stop and verify...")
@@ -1570,12 +1650,18 @@ def _stop_timestamp_writing(app, *, reason=None):
             100, lambda: _stop_timestamp_writing(app))
         return
     if getattr(app, "qutag_timestamp_internet_requested", False):
-        coordinator = getattr(app, "timestamp_internet", None)
-        result = coordinator.snapshot()["result"] if coordinator else None
-        if result and result["status"] != "complete":
-            errors.append("Internet: " + result.get("error", "incomplete transfer"))
+        for name, coordinator, _output in requested_nodes:
+            result = coordinator.snapshot()["result"]
+            if result and result["status"] != "complete":
+                errors.append(f"{name} Internet: " + result.get("error", "incomplete transfer"))
+            elif result:
+                app.tx_log_print(
+                    f"[TimeTag {name}] Internet recording complete: "
+                    f"{result.get('bytes', 0):,} bytes, {result.get('blocks', 0):,} blocks"
+                )
         app.qutag_timestamp_internet_requested = False
         app.qutag_timestamp_internet_stopping = False
+        app.qutag_timestamp_internet_requested_nodes = []
 
     qsfp_active = getattr(app, "qutag_timestamp_qsfp_active", False)
     if qsfp_active:
@@ -1672,10 +1758,12 @@ def _stop_timestamp_writing(app, *, reason=None):
         _start_hydraharp_h5_conversion(app)
     if getattr(app, "qutag_timestamp_close_pending", False):
         app.qutag_timestamp_close_pending = False
-        coordinator = getattr(app, "timestamp_internet", None)
-        if coordinator is not None:
-            coordinator.close()
-            app.timestamp_internet = None
+        for node in getattr(app, "qutag_timestamp_internet_nodes", ()):
+            coordinator = node.get("coordinator")
+            if coordinator is not None:
+                coordinator.close()
+                node["coordinator"] = None
+        app.timestamp_internet = None
         if window is not None and window.winfo_exists():
             window.destroy()
 
@@ -2369,10 +2457,25 @@ def _close_timestamp_window(app):
             app.qutag_timestamp_close_pending = True
             return
 
-    coordinator = getattr(app, "timestamp_internet", None)
-    if coordinator is not None:
-        coordinator.close()
-        app.timestamp_internet = None
+    internet_nodes = getattr(app, "qutag_timestamp_internet_nodes", ())
+    coordinators = [node.get("coordinator") for node in internet_nodes]
+    active = [coordinator for coordinator in coordinators
+              if coordinator is not None and coordinator.snapshot()["active"]]
+    if active:
+        if not getattr(app, "qutag_timestamp_internet_close_stopping", False):
+            for coordinator in active:
+                coordinator.stop_recording()
+            app.qutag_timestamp_internet_close_stopping = True
+        app.qutag_timestamp_close_pending = True
+        app.qutag_timestamp_win.after(100, lambda: _close_timestamp_window(app))
+        return
+    for node in internet_nodes:
+        coordinator = node.get("coordinator")
+        if coordinator is not None:
+            coordinator.close()
+            node["coordinator"] = None
+    app.timestamp_internet = None
+    app.qutag_timestamp_internet_close_stopping = False
     window = getattr(app, "qutag_timestamp_win", None)
     if window is not None and window.winfo_exists():
         window.destroy()

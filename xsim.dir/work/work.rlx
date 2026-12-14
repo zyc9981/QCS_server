@@ -1,0 +1,8 @@
+0.7
+2020.2
+Nov 14 2025
+12:36:23
+/home/zyc/QCS/QCS_server/QCS_node_internet/FPGA_node/fpga/rtl/cid_prbs31_tx.v,1797106136,systemVerilog,,/home/zyc/QCS/QCS_server/QCS_node_internet/FPGA_node/fpga/rtl/cid_rx_capture.v,,cid_prbs31_tx,,,,,,,,
+/home/zyc/QCS/QCS_server/QCS_node_internet/FPGA_node/fpga/rtl/cid_rx_capture.v,1797106292,systemVerilog,,,,cid_rx_capture,,,,,,,,
+/home/zyc/QCS/QCS_server/QCS_node_internet/FPGA_node/fpga/rtl/node_clock_v3_test10_top.v,1797107715,systemVerilog,,/home/zyc/QCS/QCS_server/QCS_node_internet/FPGA_node/fpga/rtl/uart_clock_control_v3_test10.v,,node_clock_v3_test10_top,,,,,,,,
+/home/zyc/QCS/QCS_server/QCS_node_internet/FPGA_node/fpga/rtl/uart_clock_control_v3_test10.v,1797107715,systemVerilog,,/home/zyc/QCS/QCS_server/QCS_node_internet/FPGA_node/fpga/rtl/cid_prbs31_tx.v,,uart_clock_control_v3_test10,,,,,,,,

@@ -1,0 +1,103 @@
+-------------------------------------
+| Tool Version : Vivado v.2025.2
+| Date         : Tue Dec 15 10:55:08 2026
+| Host         : qchip-1
+| Design       : design_1
+| Device       : xcvu9p-flgb2104-2-E-
+-------------------------------------
+
+For more information on clockInfo.txt clock routing debug file see https://support.xilinx.com/s/article/000035660?language=en_US
+
+***********************
+Running Pre-CRP Checker
+***********************
+Number of global clocks: 11
+	Number of BUFGCE: 7
+	Number of BUFGCE_HDIO: 0
+	Number of BUFG_CTRL: 0
+	Number of BUFGCE_DIV: 1
+	Number of BUFG_GT: 3
+	Number of BUFG_PS: 0
+	Number of BUFG_FABRIC: 0
+	Running suboptimal placement checker for 3 BUFG_GT clocks (and their loads)...
+		No sub-optimality found
+		No sub-optimality found
+		No sub-optimality found
+	Running suboptimal placement checker for 9 clocks (and their loads) which do not have the CLOCK_LOW_FANOUT property but have a fanout less than 2000...
+Pre-CRP Checker took 0 secs
+
+**************************************
+Clock Nets/Source Overview (CRP Input)
+**************************************
+Clock 1: init_clk
+	Clock source type: BUFGCE
+	Clock source region: X2Y2
+	Clock regions with locked loads: X4Y5 X5Y9 
+	initial rect ((2, 2), (5, 9))
+
+Clock 2: raw_transmitter/inst/gen_gtwizard_gtye4_top.qcs_raw_gty_tx_diag_gtwizard_gtye4_inst/gen_gtwizard_gtye4.gen_tx_user_clocking_internal.gen_single_instance.gtwiz_userclk_tx_inst/gtwiz_userclk_tx_usrclk2_out[0]
+	Clock source type: BUFG_GT
+	Clock source region: X5Y9
+	Clock regions with locked loads: X5Y9 
+	initial rect ((4, 9), (5, 9))
+
+Clock 3: phase_monitor/sample_clk
+	Clock source type: BUFGCE
+	Clock source region: X4Y5
+	initial rect ((4, 5), (5, 9))
+
+Clock 4: dbg_hub/inst/BSCANID.u_xsdbm_id/itck_i
+	Clock source type: BUFGCE
+	Clock source region: X4Y6
+	initial rect ((4, 6), (5, 7))
+
+Clock 5: pulse_output/word_clk
+	Clock source type: BUFG_DIV
+	Clock source region: X4Y12
+	Clock regions with locked loads: X4Y7 
+	initial rect ((4, 7), (5, 12))
+
+Clock 6: timing_clk
+	Clock source type: BUFGCE
+	Clock source region: X4Y12
+	Clock regions with locked loads: X4Y8 X4Y12 
+	initial rect ((4, 7), (5, 12))
+
+Clock 7: gty_refclk_monitor_clk
+	Clock source type: BUFG_GT
+	Clock source region: X5Y9
+	Clock regions with locked loads: X4Y5 
+	initial rect ((4, 5), (5, 9))
+
+Clock 8: pulse_output/feedback
+	Clock source type: BUFGCE
+	Clock source region: X4Y12
+	Clock regions with locked loads: X4Y12 
+	initial rect ((4, 12), (4, 12))
+
+Clock 9: pulse_output/fast_clk
+	Clock source type: BUFGCE
+	Clock source region: X4Y12
+	Clock regions with locked loads: X4Y7 
+	initial rect ((4, 7), (4, 12))
+
+Clock 10: phase_monitor/ref_feedback_global
+	Clock source type: BUFGCE
+	Clock source region: X4Y5
+	Clock regions with locked loads: X4Y5 
+	initial rect ((4, 5), (4, 5))
+
+Clock 11: raw_transmitter/inst/gen_gtwizard_gtye4_top.qcs_raw_gty_tx_diag_gtwizard_gtye4_inst/gen_gtwizard_gtye4.gen_tx_user_clocking_internal.gen_single_instance.gtwiz_userclk_tx_inst/gtwiz_userclk_tx_usrclk_out[0]
+	Clock source type: BUFG_GT
+	Clock source region: X5Y9
+	Clock regions with locked loads: X5Y9 
+	initial rect ((5, 9), (5, 9))
+
+
+
+*****************************
+Clocks With User Constraints:
+*****************************
+No clocks with user constraints found
+
+

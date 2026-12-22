@@ -5,7 +5,7 @@ proc qcs_pulse::attach {} {
     set pins [get_hw_probes -quiet -filter {NAME =~ *pulse_status}]
     set cmds [get_hw_probes -quiet -filter {NAME =~ *pulse_command}]
     if {[llength $pins] != 1 || [llength $cmds] != 1} {
-        error "Pulse controls missing; load QCS_server_v1.bit with its matching .ltx"
+        error "Pulse controls missing; load QCS_server_v2.bit with its matching .ltx"
     }
     set pin [lindex $pins 0]
     set cmd [lindex $cmds 0]

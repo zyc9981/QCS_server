@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 --------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version      : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
-| Date              : Tue Dec 15 12:40:20 2026
+| Date              : Thu Dec 17 17:46:00 2026
 | Host              : qchip-1 running 64-bit Ubuntu 20.04.6 LTS
 | Command           : report_cdc -details -file /home/zyc/QCS/QCS_server/server_fpga/QCS_server_v2/reports/QCS_server_v2_pcie/cdc.rpt
 | Design            : qcs_server_v2_pcie_top
@@ -15,66 +15,70 @@ CDC Report
 
 ID      Severity  Count  Description
 ------  --------  -----  -------------------------------------------------------
-CDC-1   Critical    166  1-bit unknown CDC circuitry
+CDC-1   Critical    195  1-bit unknown CDC circuitry
 CDC-2   Warning      64  1-bit synchronized with missing ASYNC_REG property
-CDC-3   Info         90  1-bit synchronized with ASYNC_REG property
-CDC-6   Warning       6  Multi-bit synchronized with ASYNC_REG property
+CDC-3   Info         96  1-bit synchronized with ASYNC_REG property
+CDC-6   Warning       8  Multi-bit synchronized with ASYNC_REG property
 CDC-9   Info         12  Asynchronous reset synchronized with ASYNC_REG property
 CDC-10  Critical      2  Combinational logic detected before a synchronizer
 CDC-11  Critical      2  Fan-out from launch flop to destination clock
-CDC-15  Warning      56  Clock enable controlled CDC structure detected
+CDC-15  Warning      68  Clock enable controlled CDC structure detected
 
 Source Clock: init_refclk
 Destination Clock: axi_clk
 CDC Type: No Common Primary Clock
 
-Row  ID      Severity  Description                                         Depth  Exception   Source (From)                                 Destination (To)
----  ------  --------  --------------------------------------------------  -----  ----------  --------------------------------------------  --------------------------------------------
-  1  CDC-3   Info      1-bit synchronized with ASYNC_REG property              2  False Path  control_bridge/host_ack_toggle_reg/C          control_bridge/host_ack_meta_axi_reg/D
-  2  CDC-3   Info      1-bit synchronized with ASYNC_REG property              2  False Path  control_bridge/transaction_busy_reg/C         control_bridge/host_busy_meta_axi_reg/D
-  3  CDC-3   Info      1-bit synchronized with ASYNC_REG property              2  False Path  control_bridge/host_lock_fault_reg/C          control_bridge/host_fault_meta_axi_reg/D
-  4  CDC-3   Info      1-bit synchronized with ASYNC_REG property              2  False Path  control_bridge/lock_granted_reg/C             control_bridge/host_lock_meta_axi_reg/D
-  5  CDC-3   Info      1-bit synchronized with ASYNC_REG property              2  False Path  control_bridge/pattern_ack_toggle_init_reg/C  control_bridge/pattern_ack_meta_axi_reg/D
-  6  CDC-3   Info      1-bit synchronized with ASYNC_REG property              2  False Path  control_bridge/phase_ack_toggle_init_reg/C    control_bridge/phase_ack_meta_axi_reg/D
-  7  CDC-3   Info      1-bit synchronized with ASYNC_REG property              2  False Path  direct_pi/command_ack_reg/C                   control_bridge/pi_status_meta_axi_reg[0]/D
-  8  CDC-10  Critical  Combinational logic detected before a synchronizer      2  False Path  direct_pi/state_reg[0]/C                      control_bridge/pi_status_meta_axi_reg[1]/D
-  9  CDC-10  Critical  Combinational logic detected before a synchronizer      2  False Path  direct_pi/state_reg[2]/C                      control_bridge/pi_status_meta_axi_reg[2]/D
- 10  CDC-3   Info      1-bit synchronized with ASYNC_REG property              2  False Path  direct_override_return_reg[1]/C               control_bridge/pi_status_meta_axi_reg[3]/D
- 11  CDC-3   Info      1-bit synchronized with ASYNC_REG property              2  False Path  direct_pi/valid_reg/C                         control_bridge/pi_status_meta_axi_reg[4]/D
- 12  CDC-3   Info      1-bit synchronized with ASYNC_REG property              2  False Path  direct_pi/code_reg[0]/C                       control_bridge/pi_status_meta_axi_reg[5]/D
- 13  CDC-3   Info      1-bit synchronized with ASYNC_REG property              2  False Path  direct_pi/code_reg[1]/C                       control_bridge/pi_status_meta_axi_reg[6]/D
- 14  CDC-3   Info      1-bit synchronized with ASYNC_REG property              2  False Path  direct_pi/code_reg[2]/C                       control_bridge/pi_status_meta_axi_reg[7]/D
- 15  CDC-3   Info      1-bit synchronized with ASYNC_REG property              2  False Path  direct_pi/code_reg[3]/C                       control_bridge/pi_status_meta_axi_reg[8]/D
- 16  CDC-3   Info      1-bit synchronized with ASYNC_REG property              2  False Path  direct_pi/code_reg[4]/C                       control_bridge/pi_status_meta_axi_reg[9]/D
- 17  CDC-3   Info      1-bit synchronized with ASYNC_REG property              2  False Path  direct_pi/code_reg[5]/C                       control_bridge/pi_status_meta_axi_reg[10]/D
- 18  CDC-3   Info      1-bit synchronized with ASYNC_REG property              2  False Path  direct_pi/code_reg[6]/C                       control_bridge/pi_status_meta_axi_reg[11]/D
- 19  CDC-1   Critical  1-bit unknown CDC circuitry                             0  False Path  control_bridge/host_success_reg/C             control_bridge/status_snapshot_axi_reg[0]/D
- 20  CDC-1   Critical  1-bit unknown CDC circuitry                             0  False Path  control_bridge/host_error_reg[0]/C            control_bridge/status_snapshot_axi_reg[1]/D
- 21  CDC-1   Critical  1-bit unknown CDC circuitry                             0  False Path  control_bridge/host_error_reg[1]/C            control_bridge/status_snapshot_axi_reg[2]/D
- 22  CDC-1   Critical  1-bit unknown CDC circuitry                             0  False Path  control_bridge/host_read_data_reg[0]/C        control_bridge/status_snapshot_axi_reg[5]/D
- 23  CDC-1   Critical  1-bit unknown CDC circuitry                             0  False Path  control_bridge/host_read_data_reg[1]/C        control_bridge/status_snapshot_axi_reg[6]/D
- 24  CDC-1   Critical  1-bit unknown CDC circuitry                             0  False Path  control_bridge/host_read_data_reg[2]/C        control_bridge/status_snapshot_axi_reg[7]/D
- 25  CDC-1   Critical  1-bit unknown CDC circuitry                             0  False Path  control_bridge/host_read_data_reg[3]/C        control_bridge/status_snapshot_axi_reg[8]/D
- 26  CDC-1   Critical  1-bit unknown CDC circuitry                             0  False Path  control_bridge/host_read_data_reg[4]/C        control_bridge/status_snapshot_axi_reg[9]/D
- 27  CDC-1   Critical  1-bit unknown CDC circuitry                             0  False Path  control_bridge/host_read_data_reg[5]/C        control_bridge/status_snapshot_axi_reg[10]/D
- 28  CDC-1   Critical  1-bit unknown CDC circuitry                             0  False Path  control_bridge/host_read_data_reg[6]/C        control_bridge/status_snapshot_axi_reg[11]/D
- 29  CDC-1   Critical  1-bit unknown CDC circuitry                             0  False Path  control_bridge/host_read_data_reg[7]/C        control_bridge/status_snapshot_axi_reg[12]/D
- 30  CDC-1   Critical  1-bit unknown CDC circuitry                             0  False Path  control_bridge/host_done_count_reg[0]/C       control_bridge/status_snapshot_axi_reg[13]/D
- 31  CDC-1   Critical  1-bit unknown CDC circuitry                             0  False Path  control_bridge/host_done_count_reg[1]/C       control_bridge/status_snapshot_axi_reg[14]/D
- 32  CDC-1   Critical  1-bit unknown CDC circuitry                             0  False Path  control_bridge/host_done_count_reg[2]/C       control_bridge/status_snapshot_axi_reg[15]/D
- 33  CDC-1   Critical  1-bit unknown CDC circuitry                             0  False Path  control_bridge/host_done_count_reg[3]/C       control_bridge/status_snapshot_axi_reg[16]/D
- 34  CDC-1   Critical  1-bit unknown CDC circuitry                             0  False Path  control_bridge/host_done_count_reg[4]/C       control_bridge/status_snapshot_axi_reg[17]/D
- 35  CDC-1   Critical  1-bit unknown CDC circuitry                             0  False Path  control_bridge/host_done_count_reg[5]/C       control_bridge/status_snapshot_axi_reg[18]/D
- 36  CDC-1   Critical  1-bit unknown CDC circuitry                             0  False Path  control_bridge/host_done_count_reg[6]/C       control_bridge/status_snapshot_axi_reg[19]/D
- 37  CDC-1   Critical  1-bit unknown CDC circuitry                             0  False Path  control_bridge/host_done_count_reg[7]/C       control_bridge/status_snapshot_axi_reg[20]/D
- 38  CDC-1   Critical  1-bit unknown CDC circuitry                             0  False Path  control_bridge/host_done_count_reg[8]/C       control_bridge/status_snapshot_axi_reg[21]/D
- 39  CDC-1   Critical  1-bit unknown CDC circuitry                             0  False Path  control_bridge/host_done_count_reg[9]/C       control_bridge/status_snapshot_axi_reg[22]/D
- 40  CDC-1   Critical  1-bit unknown CDC circuitry                             0  False Path  control_bridge/host_done_count_reg[10]/C      control_bridge/status_snapshot_axi_reg[23]/D
- 41  CDC-1   Critical  1-bit unknown CDC circuitry                             0  False Path  control_bridge/host_done_count_reg[11]/C      control_bridge/status_snapshot_axi_reg[24]/D
- 42  CDC-1   Critical  1-bit unknown CDC circuitry                             0  False Path  control_bridge/host_done_count_reg[12]/C      control_bridge/status_snapshot_axi_reg[25]/D
- 43  CDC-1   Critical  1-bit unknown CDC circuitry                             0  False Path  control_bridge/host_done_count_reg[13]/C      control_bridge/status_snapshot_axi_reg[26]/D
- 44  CDC-1   Critical  1-bit unknown CDC circuitry                             0  False Path  control_bridge/host_done_count_reg[14]/C      control_bridge/status_snapshot_axi_reg[27]/D
- 45  CDC-1   Critical  1-bit unknown CDC circuitry                             0  False Path  control_bridge/host_done_count_reg[15]/C      control_bridge/status_snapshot_axi_reg[28]/D
+Row  ID      Severity  Description                                         Depth  Exception                Source (From)                                          Destination (To)
+---  ------  --------  --------------------------------------------------  -----  -----------------------  -----------------------------------------------------  --------------------------------------------------
+  1  CDC-3   Info      1-bit synchronized with ASYNC_REG property              2  False Path               control_bridge/driver_ack_toggle_init_reg/C            control_bridge/driver_ack_meta_axi_reg/D
+  2  CDC-6   Warning   Multi-bit synchronized with ASYNC_REG property          2  Max Delay Datapath Only  control_bridge/driver_applied_config_init_reg[11:0]/C  control_bridge/driver_applied_meta_axi_reg[11:0]/D
+  3  CDC-3   Info      1-bit synchronized with ASYNC_REG property              2  False Path               tx_done_sync_reg/C                                     control_bridge/driver_ready_meta_axi_reg/D
+  4  CDC-3   Info      1-bit synchronized with ASYNC_REG property              2  False Path               control_bridge/driver_reject_toggle_init_reg/C         control_bridge/driver_reject_meta_axi_reg/D
+  5  CDC-3   Info      1-bit synchronized with ASYNC_REG property              2  False Path               control_bridge/host_ack_toggle_reg/C                   control_bridge/host_ack_meta_axi_reg/D
+  6  CDC-3   Info      1-bit synchronized with ASYNC_REG property              2  False Path               control_bridge/transaction_busy_reg/C                  control_bridge/host_busy_meta_axi_reg/D
+  7  CDC-3   Info      1-bit synchronized with ASYNC_REG property              2  False Path               control_bridge/host_lock_fault_reg/C                   control_bridge/host_fault_meta_axi_reg/D
+  8  CDC-3   Info      1-bit synchronized with ASYNC_REG property              2  False Path               control_bridge/lock_granted_reg/C                      control_bridge/host_lock_meta_axi_reg/D
+  9  CDC-3   Info      1-bit synchronized with ASYNC_REG property              2  False Path               control_bridge/pattern_ack_toggle_init_reg/C           control_bridge/pattern_ack_meta_axi_reg/D
+ 10  CDC-3   Info      1-bit synchronized with ASYNC_REG property              2  False Path               control_bridge/phase_ack_toggle_init_reg/C             control_bridge/phase_ack_meta_axi_reg/D
+ 11  CDC-3   Info      1-bit synchronized with ASYNC_REG property              2  False Path               direct_pi/command_ack_reg/C                            control_bridge/pi_status_meta_axi_reg[0]/D
+ 12  CDC-10  Critical  Combinational logic detected before a synchronizer      2  False Path               direct_pi/state_reg[2]/C                               control_bridge/pi_status_meta_axi_reg[1]/D
+ 13  CDC-10  Critical  Combinational logic detected before a synchronizer      2  False Path               direct_pi/state_reg[1]/C                               control_bridge/pi_status_meta_axi_reg[2]/D
+ 14  CDC-3   Info      1-bit synchronized with ASYNC_REG property              2  False Path               direct_override_return_reg[1]/C                        control_bridge/pi_status_meta_axi_reg[3]/D
+ 15  CDC-3   Info      1-bit synchronized with ASYNC_REG property              2  False Path               direct_pi/valid_reg/C                                  control_bridge/pi_status_meta_axi_reg[4]/D
+ 16  CDC-3   Info      1-bit synchronized with ASYNC_REG property              2  False Path               direct_pi/code_reg[0]/C                                control_bridge/pi_status_meta_axi_reg[5]/D
+ 17  CDC-3   Info      1-bit synchronized with ASYNC_REG property              2  False Path               direct_pi/code_reg[1]/C                                control_bridge/pi_status_meta_axi_reg[6]/D
+ 18  CDC-3   Info      1-bit synchronized with ASYNC_REG property              2  False Path               direct_pi/code_reg[2]/C                                control_bridge/pi_status_meta_axi_reg[7]/D
+ 19  CDC-3   Info      1-bit synchronized with ASYNC_REG property              2  False Path               direct_pi/code_reg[3]/C                                control_bridge/pi_status_meta_axi_reg[8]/D
+ 20  CDC-3   Info      1-bit synchronized with ASYNC_REG property              2  False Path               direct_pi/code_reg[4]/C                                control_bridge/pi_status_meta_axi_reg[9]/D
+ 21  CDC-3   Info      1-bit synchronized with ASYNC_REG property              2  False Path               direct_pi/code_reg[5]/C                                control_bridge/pi_status_meta_axi_reg[10]/D
+ 22  CDC-3   Info      1-bit synchronized with ASYNC_REG property              2  False Path               direct_pi/code_reg[6]/C                                control_bridge/pi_status_meta_axi_reg[11]/D
+ 23  CDC-1   Critical  1-bit unknown CDC circuitry                             0  False Path               control_bridge/host_success_reg/C                      control_bridge/status_snapshot_axi_reg[0]/D
+ 24  CDC-1   Critical  1-bit unknown CDC circuitry                             0  False Path               control_bridge/host_error_reg[0]/C                     control_bridge/status_snapshot_axi_reg[1]/D
+ 25  CDC-1   Critical  1-bit unknown CDC circuitry                             0  False Path               control_bridge/host_error_reg[1]/C                     control_bridge/status_snapshot_axi_reg[2]/D
+ 26  CDC-1   Critical  1-bit unknown CDC circuitry                             0  False Path               control_bridge/host_read_data_reg[0]/C                 control_bridge/status_snapshot_axi_reg[5]/D
+ 27  CDC-1   Critical  1-bit unknown CDC circuitry                             0  False Path               control_bridge/host_read_data_reg[1]/C                 control_bridge/status_snapshot_axi_reg[6]/D
+ 28  CDC-1   Critical  1-bit unknown CDC circuitry                             0  False Path               control_bridge/host_read_data_reg[2]/C                 control_bridge/status_snapshot_axi_reg[7]/D
+ 29  CDC-1   Critical  1-bit unknown CDC circuitry                             0  False Path               control_bridge/host_read_data_reg[3]/C                 control_bridge/status_snapshot_axi_reg[8]/D
+ 30  CDC-1   Critical  1-bit unknown CDC circuitry                             0  False Path               control_bridge/host_read_data_reg[4]/C                 control_bridge/status_snapshot_axi_reg[9]/D
+ 31  CDC-1   Critical  1-bit unknown CDC circuitry                             0  False Path               control_bridge/host_read_data_reg[5]/C                 control_bridge/status_snapshot_axi_reg[10]/D
+ 32  CDC-1   Critical  1-bit unknown CDC circuitry                             0  False Path               control_bridge/host_read_data_reg[6]/C                 control_bridge/status_snapshot_axi_reg[11]/D
+ 33  CDC-1   Critical  1-bit unknown CDC circuitry                             0  False Path               control_bridge/host_read_data_reg[7]/C                 control_bridge/status_snapshot_axi_reg[12]/D
+ 34  CDC-1   Critical  1-bit unknown CDC circuitry                             0  False Path               control_bridge/host_done_count_reg[0]/C                control_bridge/status_snapshot_axi_reg[13]/D
+ 35  CDC-1   Critical  1-bit unknown CDC circuitry                             0  False Path               control_bridge/host_done_count_reg[1]/C                control_bridge/status_snapshot_axi_reg[14]/D
+ 36  CDC-1   Critical  1-bit unknown CDC circuitry                             0  False Path               control_bridge/host_done_count_reg[2]/C                control_bridge/status_snapshot_axi_reg[15]/D
+ 37  CDC-1   Critical  1-bit unknown CDC circuitry                             0  False Path               control_bridge/host_done_count_reg[3]/C                control_bridge/status_snapshot_axi_reg[16]/D
+ 38  CDC-1   Critical  1-bit unknown CDC circuitry                             0  False Path               control_bridge/host_done_count_reg[4]/C                control_bridge/status_snapshot_axi_reg[17]/D
+ 39  CDC-1   Critical  1-bit unknown CDC circuitry                             0  False Path               control_bridge/host_done_count_reg[5]/C                control_bridge/status_snapshot_axi_reg[18]/D
+ 40  CDC-1   Critical  1-bit unknown CDC circuitry                             0  False Path               control_bridge/host_done_count_reg[6]/C                control_bridge/status_snapshot_axi_reg[19]/D
+ 41  CDC-1   Critical  1-bit unknown CDC circuitry                             0  False Path               control_bridge/host_done_count_reg[7]/C                control_bridge/status_snapshot_axi_reg[20]/D
+ 42  CDC-1   Critical  1-bit unknown CDC circuitry                             0  False Path               control_bridge/host_done_count_reg[8]/C                control_bridge/status_snapshot_axi_reg[21]/D
+ 43  CDC-1   Critical  1-bit unknown CDC circuitry                             0  False Path               control_bridge/host_done_count_reg[9]/C                control_bridge/status_snapshot_axi_reg[22]/D
+ 44  CDC-1   Critical  1-bit unknown CDC circuitry                             0  False Path               control_bridge/host_done_count_reg[10]/C               control_bridge/status_snapshot_axi_reg[23]/D
+ 45  CDC-1   Critical  1-bit unknown CDC circuitry                             0  False Path               control_bridge/host_done_count_reg[11]/C               control_bridge/status_snapshot_axi_reg[24]/D
+ 46  CDC-1   Critical  1-bit unknown CDC circuitry                             0  False Path               control_bridge/host_done_count_reg[12]/C               control_bridge/status_snapshot_axi_reg[25]/D
+ 47  CDC-1   Critical  1-bit unknown CDC circuitry                             0  False Path               control_bridge/host_done_count_reg[13]/C               control_bridge/status_snapshot_axi_reg[26]/D
+ 48  CDC-1   Critical  1-bit unknown CDC circuitry                             0  False Path               control_bridge/host_done_count_reg[14]/C               control_bridge/status_snapshot_axi_reg[27]/D
+ 49  CDC-1   Critical  1-bit unknown CDC circuitry                             0  False Path               control_bridge/host_done_count_reg[15]/C               control_bridge/status_snapshot_axi_reg[28]/D
 
 Source Clock: pcie_refclk
 Destination Clock: axi_clk
@@ -110,24 +114,26 @@ Source Clock: axi_clk
 Destination Clock: init_refclk
 CDC Type: No Common Primary Clock
 
-Row  ID     Severity  Description                                     Depth  Exception                Source (From)                                Destination (To)
----  -----  --------  ----------------------------------------------  -----  -----------------------  -------------------------------------------  --------------------------------------------
-  1  CDC-6  Warning   Multi-bit synchronized with ASYNC_REG property      2  False Path               control_bridge/command_low_axi_reg[30:0]/C   control_bridge/cmd_meta_reg[30:0]/D
-  2  CDC-3  Info      1-bit synchronized with ASYNC_REG property          2  False Path               control_bridge/command_high_axi_reg[0]/C     control_bridge/cmd_meta_reg[31]/D
-  3  CDC-3  Info      1-bit synchronized with ASYNC_REG property          2  False Path               control_bridge/command_high_axi_reg[1]/C     control_bridge/cmd_meta_reg[32]/D
-  4  CDC-3  Info      1-bit synchronized with ASYNC_REG property          2  False Path               control_bridge/command_high_axi_reg[2]/C     control_bridge/cmd_meta_reg[33]/D
-  5  CDC-3  Info      1-bit synchronized with ASYNC_REG property          2  False Path               control_bridge/command_high_axi_reg[3]/C     control_bridge/cmd_meta_reg[34]/D
-  6  CDC-3  Info      1-bit synchronized with ASYNC_REG property          2  False Path               control_bridge/command_high_axi_reg[4]/C     control_bridge/cmd_meta_reg[35]/D
-  7  CDC-3  Info      1-bit synchronized with ASYNC_REG property          2  False Path               control_bridge/command_high_axi_reg[5]/C     control_bridge/cmd_meta_reg[36]/D
-  8  CDC-3  Info      1-bit synchronized with ASYNC_REG property          2  False Path               control_bridge/command_high_axi_reg[6]/C     control_bridge/cmd_meta_reg[37]/D
-  9  CDC-3  Info      1-bit synchronized with ASYNC_REG property          2  False Path               control_bridge/command_high_axi_reg[7]/C     control_bridge/cmd_meta_reg[38]/D
- 10  CDC-3  Info      1-bit synchronized with ASYNC_REG property          2  False Path               control_bridge/lock_request_axi_reg/C        control_bridge/lock_meta_reg/D
- 11  CDC-6  Warning   Multi-bit synchronized with ASYNC_REG property      2  Max Delay Datapath Only  control_bridge/pattern_high_axi_reg[15:0]/C  control_bridge/pattern_high_meta_reg[15:0]/D
- 12  CDC-6  Warning   Multi-bit synchronized with ASYNC_REG property      2  Max Delay Datapath Only  control_bridge/pattern_low_axi_reg[15:0]/C   control_bridge/pattern_low_meta_reg[15:0]/D
- 13  CDC-3  Info      1-bit synchronized with ASYNC_REG property          3  False Path               control_bridge/pattern_toggle_axi_reg/C      control_bridge/pattern_req_meta_reg[0]/D
- 14  CDC-6  Warning   Multi-bit synchronized with ASYNC_REG property      2  Max Delay Datapath Only  control_bridge/phase_code_axi_reg[6:0]/C     control_bridge/phase_code_meta_reg[6:0]/D
- 15  CDC-3  Info      1-bit synchronized with ASYNC_REG property          3  False Path               control_bridge/phase_toggle_axi_reg/C        control_bridge/phase_req_meta_reg[0]/D
- 16  CDC-3  Info      1-bit synchronized with ASYNC_REG property          2  False Path               control_bridge/start_toggle_axi_reg/C        control_bridge/start_meta_reg/D
+Row  ID     Severity  Description                                     Depth  Exception                Source (From)                                 Destination (To)
+---  -----  --------  ----------------------------------------------  -----  -----------------------  --------------------------------------------  ---------------------------------------------
+  1  CDC-6  Warning   Multi-bit synchronized with ASYNC_REG property      2  False Path               control_bridge/command_low_axi_reg[30:0]/C    control_bridge/cmd_meta_reg[30:0]/D
+  2  CDC-3  Info      1-bit synchronized with ASYNC_REG property          2  False Path               control_bridge/command_high_axi_reg[0]/C      control_bridge/cmd_meta_reg[31]/D
+  3  CDC-3  Info      1-bit synchronized with ASYNC_REG property          2  False Path               control_bridge/command_high_axi_reg[1]/C      control_bridge/cmd_meta_reg[32]/D
+  4  CDC-3  Info      1-bit synchronized with ASYNC_REG property          2  False Path               control_bridge/command_high_axi_reg[2]/C      control_bridge/cmd_meta_reg[33]/D
+  5  CDC-3  Info      1-bit synchronized with ASYNC_REG property          2  False Path               control_bridge/command_high_axi_reg[3]/C      control_bridge/cmd_meta_reg[34]/D
+  6  CDC-3  Info      1-bit synchronized with ASYNC_REG property          2  False Path               control_bridge/command_high_axi_reg[4]/C      control_bridge/cmd_meta_reg[35]/D
+  7  CDC-3  Info      1-bit synchronized with ASYNC_REG property          2  False Path               control_bridge/command_high_axi_reg[5]/C      control_bridge/cmd_meta_reg[36]/D
+  8  CDC-3  Info      1-bit synchronized with ASYNC_REG property          2  False Path               control_bridge/command_high_axi_reg[6]/C      control_bridge/cmd_meta_reg[37]/D
+  9  CDC-3  Info      1-bit synchronized with ASYNC_REG property          2  False Path               control_bridge/command_high_axi_reg[7]/C      control_bridge/cmd_meta_reg[38]/D
+ 10  CDC-6  Warning   Multi-bit synchronized with ASYNC_REG property      2  Max Delay Datapath Only  control_bridge/driver_config_axi_reg[11:0]/C  control_bridge/driver_config_meta_reg[11:0]/D
+ 11  CDC-3  Info      1-bit synchronized with ASYNC_REG property          3  False Path               control_bridge/driver_toggle_axi_reg/C        control_bridge/driver_req_meta_reg[0]/D
+ 12  CDC-3  Info      1-bit synchronized with ASYNC_REG property          2  False Path               control_bridge/lock_request_axi_reg/C         control_bridge/lock_meta_reg/D
+ 13  CDC-6  Warning   Multi-bit synchronized with ASYNC_REG property      2  Max Delay Datapath Only  control_bridge/pattern_high_axi_reg[15:0]/C   control_bridge/pattern_high_meta_reg[15:0]/D
+ 14  CDC-6  Warning   Multi-bit synchronized with ASYNC_REG property      2  Max Delay Datapath Only  control_bridge/pattern_low_axi_reg[15:0]/C    control_bridge/pattern_low_meta_reg[15:0]/D
+ 15  CDC-3  Info      1-bit synchronized with ASYNC_REG property          3  False Path               control_bridge/pattern_toggle_axi_reg/C       control_bridge/pattern_req_meta_reg[0]/D
+ 16  CDC-6  Warning   Multi-bit synchronized with ASYNC_REG property      2  Max Delay Datapath Only  control_bridge/phase_code_axi_reg[6:0]/C      control_bridge/phase_code_meta_reg[6:0]/D
+ 17  CDC-3  Info      1-bit synchronized with ASYNC_REG property          3  False Path               control_bridge/phase_toggle_axi_reg/C         control_bridge/phase_req_meta_reg[0]/D
+ 18  CDC-3  Info      1-bit synchronized with ASYNC_REG property          2  False Path               control_bridge/start_toggle_axi_reg/C         control_bridge/start_meta_reg/D
 
 Source Clock: dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/INTERNAL_TCK
 Destination Clock: init_refclk
@@ -161,148 +167,177 @@ Destination Clock: init_refclk
 CDC Type: No Common Primary Clock
 
 Row  ID     Severity  Description                                 Depth  Exception   Source (From)  Destination (To)
----  -----  --------  ------------------------------------------  -----  ----------  -------------  --------------------------------------------
-  1  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/host_ack_toggle_reg/R
-  2  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/host_done_count_reg[0]/R
-  3  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/host_done_count_reg[1]/R
-  4  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/host_done_count_reg[2]/R
-  5  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/host_done_count_reg[3]/R
-  6  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/host_done_count_reg[4]/R
-  7  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/host_done_count_reg[5]/R
-  8  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/host_done_count_reg[6]/R
-  9  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/host_done_count_reg[7]/R
- 10  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/host_done_count_reg[8]/R
- 11  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/host_done_count_reg[9]/R
- 12  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/host_done_count_reg[10]/R
- 13  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/host_done_count_reg[11]/R
- 14  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/host_done_count_reg[12]/R
- 15  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/host_done_count_reg[13]/R
- 16  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/host_done_count_reg[14]/R
- 17  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/host_done_count_reg[15]/R
- 18  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/host_error_reg[0]/R
- 19  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/host_error_reg[1]/R
- 20  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/host_lock_fault_reg/D
- 21  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/host_read_data_reg[0]/R
- 22  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/host_read_data_reg[1]/R
- 23  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/host_read_data_reg[2]/R
- 24  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/host_read_data_reg[3]/R
- 25  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/host_read_data_reg[4]/R
- 26  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/host_read_data_reg[5]/R
- 27  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/host_read_data_reg[6]/R
- 28  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/host_read_data_reg[7]/R
- 29  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/host_success_reg/R
- 30  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_command_reg[0]/R
- 31  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_command_reg[1]/R
- 32  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_command_reg[2]/R
- 33  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_command_reg[3]/R
- 34  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_command_reg[4]/R
- 35  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_command_reg[5]/R
- 36  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_command_reg[6]/R
- 37  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_command_reg[7]/R
- 38  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_command_reg[8]/R
- 39  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_command_reg[9]/R
- 40  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_command_reg[10]/R
- 41  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_command_reg[11]/R
- 42  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_command_reg[12]/R
- 43  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_command_reg[13]/R
- 44  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_command_reg[14]/R
- 45  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_command_reg[15]/R
- 46  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_command_reg[16]/R
- 47  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_command_reg[17]/R
- 48  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_command_reg[18]/R
- 49  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_command_reg[19]/R
- 50  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_command_reg[20]/R
- 51  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_command_reg[21]/R
- 52  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_command_reg[22]/R
- 53  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_command_reg[23]/R
- 54  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_command_reg[24]/R
- 55  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_command_reg[25]/R
- 56  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_command_reg[26]/R
- 57  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_command_reg[27]/R
- 58  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_command_reg[28]/R
- 59  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_command_reg[29]/R
- 60  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_command_reg[30]/R
- 61  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_command_reg[31]/R
- 62  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_command_reg[32]/R
- 63  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_command_reg[33]/R
- 64  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_command_reg[34]/R
- 65  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_command_reg[35]/R
- 66  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_command_reg[36]/R
- 67  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_command_reg[37]/R
- 68  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_command_reg[38]/R
- 69  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_command_reg[39]/R
- 70  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_req_toggle_reg/R
- 71  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_seq_before_reg[0]/R
- 72  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_seq_before_reg[1]/R
- 73  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_seq_before_reg[2]/R
- 74  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_seq_before_reg[3]/R
- 75  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_seq_before_reg[4]/R
- 76  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_seq_before_reg[5]/R
- 77  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_seq_before_reg[6]/R
- 78  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_seq_before_reg[7]/R
- 79  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_seq_before_reg[8]/R
- 80  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_seq_before_reg[9]/R
- 81  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_seq_before_reg[10]/R
- 82  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_seq_before_reg[11]/R
- 83  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_seq_before_reg[12]/R
- 84  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_seq_before_reg[13]/R
- 85  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_seq_before_reg[14]/R
- 86  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_seq_before_reg[15]/R
- 87  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/lock_granted_reg/D
- 88  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/pattern_ack_toggle_init_reg/R
- 89  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/pattern_inflight_reg/R
- 90  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/pattern_n_high_reg[0]/S
- 91  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/pattern_n_high_reg[1]/R
- 92  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/pattern_n_high_reg[2]/R
- 93  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/pattern_n_high_reg[3]/R
- 94  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/pattern_n_high_reg[4]/R
- 95  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/pattern_n_high_reg[5]/R
- 96  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/pattern_n_high_reg[6]/R
- 97  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/pattern_n_high_reg[7]/R
- 98  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/pattern_n_high_reg[8]/R
- 99  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/pattern_n_high_reg[9]/R
-100  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/pattern_n_high_reg[10]/R
-101  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/pattern_n_high_reg[11]/R
-102  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/pattern_n_high_reg[12]/R
-103  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/pattern_n_high_reg[13]/R
-104  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/pattern_n_high_reg[14]/R
-105  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/pattern_n_high_reg[15]/R
-106  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/pattern_n_low_reg[0]/S
-107  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/pattern_n_low_reg[1]/R
-108  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/pattern_n_low_reg[2]/R
-109  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/pattern_n_low_reg[3]/R
-110  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/pattern_n_low_reg[4]/R
-111  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/pattern_n_low_reg[5]/R
-112  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/pattern_n_low_reg[6]/R
-113  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/pattern_n_low_reg[7]/R
-114  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/pattern_n_low_reg[8]/R
-115  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/pattern_n_low_reg[9]/R
-116  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/pattern_n_low_reg[10]/R
-117  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/pattern_n_low_reg[11]/R
-118  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/pattern_n_low_reg[12]/R
-119  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/pattern_n_low_reg[13]/R
-120  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/pattern_n_low_reg[14]/R
-121  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/pattern_n_low_reg[15]/R
-122  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/pattern_req_seen_reg/R
-123  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/pattern_update_reg/R
-124  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/phase_ack_toggle_init_reg/R
-125  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/phase_code_reg[0]/R
-126  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/phase_code_reg[1]/R
-127  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/phase_code_reg[2]/R
-128  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/phase_code_reg[3]/R
-129  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/phase_code_reg[4]/R
-130  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/phase_code_reg[5]/R
-131  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/phase_code_reg[6]/R
-132  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/phase_inflight_reg/R
-133  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/phase_req_seen_reg/R
-134  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/phase_update_reg/R
-135  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/start_pending_reg/D
-136  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/start_seen_reg/R
-137  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/transaction_busy_reg/D
-138  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/transaction_host_reg/R
-139  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/vio_req_seen_reg/R
-140  CDC-3  Info      1-bit synchronized with ASYNC_REG property      2  False Path  mgmt_scl       mgmt_meta_reg[0]/D
-141  CDC-3  Info      1-bit synchronized with ASYNC_REG property      2  False Path  mgmt_sda       mgmt_meta_reg[1]/D
+---  -----  --------  ------------------------------------------  -----  ----------  -------------  ---------------------------------------------------
+  1  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/driver_ack_toggle_init_reg/R
+  2  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/driver_applied_config_init_reg[0]/R
+  3  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/driver_applied_config_init_reg[1]/R
+  4  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/driver_applied_config_init_reg[2]/R
+  5  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/driver_applied_config_init_reg[3]/S
+  6  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/driver_applied_config_init_reg[4]/S
+  7  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/driver_applied_config_init_reg[5]/R
+  8  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/driver_applied_config_init_reg[6]/R
+  9  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/driver_applied_config_init_reg[7]/R
+ 10  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/driver_applied_config_init_reg[8]/R
+ 11  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/driver_applied_config_init_reg[9]/S
+ 12  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/driver_applied_config_init_reg[10]/R
+ 13  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/driver_applied_config_init_reg[11]/S
+ 14  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/driver_diffctrl_init_reg[0]/R
+ 15  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/driver_diffctrl_init_reg[1]/R
+ 16  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/driver_diffctrl_init_reg[2]/R
+ 17  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/driver_diffctrl_init_reg[3]/S
+ 18  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/driver_diffctrl_init_reg[4]/S
+ 19  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/driver_inflight_reg/R
+ 20  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/driver_maincursor_init_reg[0]/R
+ 21  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/driver_maincursor_init_reg[1]/R
+ 22  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/driver_maincursor_init_reg[2]/R
+ 23  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/driver_maincursor_init_reg[3]/R
+ 24  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/driver_maincursor_init_reg[4]/S
+ 25  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/driver_maincursor_init_reg[5]/R
+ 26  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/driver_maincursor_init_reg[6]/S
+ 27  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/driver_reject_toggle_init_reg/R
+ 28  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/driver_req_seen_reg/R
+ 29  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/driver_update_reg/R
+ 30  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/host_ack_toggle_reg/R
+ 31  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/host_done_count_reg[0]/R
+ 32  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/host_done_count_reg[1]/R
+ 33  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/host_done_count_reg[2]/R
+ 34  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/host_done_count_reg[3]/R
+ 35  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/host_done_count_reg[4]/R
+ 36  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/host_done_count_reg[5]/R
+ 37  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/host_done_count_reg[6]/R
+ 38  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/host_done_count_reg[7]/R
+ 39  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/host_done_count_reg[8]/R
+ 40  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/host_done_count_reg[9]/R
+ 41  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/host_done_count_reg[10]/R
+ 42  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/host_done_count_reg[11]/R
+ 43  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/host_done_count_reg[12]/R
+ 44  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/host_done_count_reg[13]/R
+ 45  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/host_done_count_reg[14]/R
+ 46  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/host_done_count_reg[15]/R
+ 47  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/host_error_reg[0]/R
+ 48  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/host_error_reg[1]/R
+ 49  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/host_lock_fault_reg/D
+ 50  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/host_read_data_reg[0]/R
+ 51  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/host_read_data_reg[1]/R
+ 52  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/host_read_data_reg[2]/R
+ 53  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/host_read_data_reg[3]/R
+ 54  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/host_read_data_reg[4]/R
+ 55  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/host_read_data_reg[5]/R
+ 56  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/host_read_data_reg[6]/R
+ 57  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/host_read_data_reg[7]/R
+ 58  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/host_success_reg/R
+ 59  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_command_reg[0]/R
+ 60  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_command_reg[1]/R
+ 61  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_command_reg[2]/R
+ 62  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_command_reg[3]/R
+ 63  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_command_reg[4]/R
+ 64  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_command_reg[5]/R
+ 65  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_command_reg[6]/R
+ 66  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_command_reg[7]/R
+ 67  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_command_reg[8]/R
+ 68  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_command_reg[9]/R
+ 69  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_command_reg[10]/R
+ 70  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_command_reg[11]/R
+ 71  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_command_reg[12]/R
+ 72  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_command_reg[13]/R
+ 73  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_command_reg[14]/R
+ 74  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_command_reg[15]/R
+ 75  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_command_reg[16]/R
+ 76  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_command_reg[17]/R
+ 77  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_command_reg[18]/R
+ 78  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_command_reg[19]/R
+ 79  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_command_reg[20]/R
+ 80  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_command_reg[21]/R
+ 81  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_command_reg[22]/R
+ 82  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_command_reg[23]/R
+ 83  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_command_reg[24]/R
+ 84  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_command_reg[25]/R
+ 85  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_command_reg[26]/R
+ 86  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_command_reg[27]/R
+ 87  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_command_reg[28]/R
+ 88  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_command_reg[29]/R
+ 89  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_command_reg[30]/R
+ 90  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_command_reg[31]/R
+ 91  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_command_reg[32]/R
+ 92  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_command_reg[33]/R
+ 93  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_command_reg[34]/R
+ 94  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_command_reg[35]/R
+ 95  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_command_reg[36]/R
+ 96  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_command_reg[37]/R
+ 97  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_command_reg[38]/R
+ 98  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_command_reg[39]/R
+ 99  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_req_toggle_reg/R
+100  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_seq_before_reg[0]/R
+101  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_seq_before_reg[1]/R
+102  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_seq_before_reg[2]/R
+103  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_seq_before_reg[3]/R
+104  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_seq_before_reg[4]/R
+105  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_seq_before_reg[5]/R
+106  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_seq_before_reg[6]/R
+107  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_seq_before_reg[7]/R
+108  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_seq_before_reg[8]/R
+109  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_seq_before_reg[9]/R
+110  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_seq_before_reg[10]/R
+111  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_seq_before_reg[11]/R
+112  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_seq_before_reg[12]/R
+113  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_seq_before_reg[13]/R
+114  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_seq_before_reg[14]/R
+115  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/i2c_seq_before_reg[15]/R
+116  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/lock_granted_reg/D
+117  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/pattern_ack_toggle_init_reg/R
+118  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/pattern_inflight_reg/R
+119  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/pattern_n_high_reg[0]/S
+120  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/pattern_n_high_reg[1]/R
+121  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/pattern_n_high_reg[2]/R
+122  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/pattern_n_high_reg[3]/R
+123  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/pattern_n_high_reg[4]/R
+124  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/pattern_n_high_reg[5]/R
+125  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/pattern_n_high_reg[6]/R
+126  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/pattern_n_high_reg[7]/R
+127  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/pattern_n_high_reg[8]/R
+128  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/pattern_n_high_reg[9]/R
+129  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/pattern_n_high_reg[10]/R
+130  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/pattern_n_high_reg[11]/R
+131  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/pattern_n_high_reg[12]/R
+132  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/pattern_n_high_reg[13]/R
+133  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/pattern_n_high_reg[14]/R
+134  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/pattern_n_high_reg[15]/R
+135  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/pattern_n_low_reg[0]/S
+136  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/pattern_n_low_reg[1]/R
+137  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/pattern_n_low_reg[2]/R
+138  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/pattern_n_low_reg[3]/R
+139  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/pattern_n_low_reg[4]/R
+140  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/pattern_n_low_reg[5]/R
+141  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/pattern_n_low_reg[6]/R
+142  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/pattern_n_low_reg[7]/R
+143  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/pattern_n_low_reg[8]/R
+144  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/pattern_n_low_reg[9]/R
+145  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/pattern_n_low_reg[10]/R
+146  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/pattern_n_low_reg[11]/R
+147  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/pattern_n_low_reg[12]/R
+148  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/pattern_n_low_reg[13]/R
+149  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/pattern_n_low_reg[14]/R
+150  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/pattern_n_low_reg[15]/R
+151  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/pattern_req_seen_reg/R
+152  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/pattern_update_reg/R
+153  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/phase_ack_toggle_init_reg/R
+154  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/phase_code_reg[0]/R
+155  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/phase_code_reg[1]/R
+156  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/phase_code_reg[2]/R
+157  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/phase_code_reg[3]/R
+158  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/phase_code_reg[4]/R
+159  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/phase_code_reg[5]/R
+160  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/phase_code_reg[6]/R
+161  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/phase_inflight_reg/R
+162  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/phase_req_seen_reg/R
+163  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/phase_update_reg/R
+164  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/start_pending_reg/D
+165  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/start_seen_reg/R
+166  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/transaction_busy_reg/D
+167  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/transaction_host_reg/R
+168  CDC-1  Critical  1-bit unknown CDC circuitry                     0  False Path  sys_rst_n      control_bridge/vio_req_seen_reg/R
+169  CDC-3  Info      1-bit synchronized with ASYNC_REG property      2  False Path  mgmt_scl       mgmt_meta_reg[0]/D
+170  CDC-3  Info      1-bit synchronized with ASYNC_REG property      2  False Path  mgmt_sda       mgmt_meta_reg[1]/D
 
 Source Clock: tx_userclk2
 Destination Clock: init_refclk
@@ -312,13 +347,14 @@ Row  ID      Severity  Description                                    Depth  Exc
 ---  ------  --------  ---------------------------------------------  -----  ----------  --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------  ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
   1  CDC-3   Info      1-bit synchronized with ASYNC_REG property         2  False Path  tx_ack_toggle_reg/C                                                                                                                                                                                                                                                         ack_sync_reg[0]/D
   2  CDC-3   Info      1-bit synchronized with ASYNC_REG property         2  False Path  direct_override_tx_reg[1]/C                                                                                                                                                                                                                                                 direct_override_return_reg[0]/D
-  3  CDC-3   Info      1-bit synchronized with ASYNC_REG property         2  False Path  phase_stepper/ack_toggle_reg/C                                                                                                                                                                                                                                              phase_ack_sync_reg[0]/D
-  4  CDC-3   Info      1-bit synchronized with ASYNC_REG property         2  False Path  phase_stepper/error_toggle_reg/C                                                                                                                                                                                                                                            phase_error_sync_reg[0]/D
-  5  CDC-3   Info      1-bit synchronized with ASYNC_REG property         5  False Path  raw_transmitter/inst/gen_gtwizard_gtye4_top.qcs_raw_gty_tx_diag_gtwizard_gtye4_inst/gen_gtwizard_gtye4.gen_channel_container[33].gen_enabled_channel.gtye4_channel_wrapper_inst/channel_inst/gtye4_channel_gen.gen_gtye4_channel_inst[0].GTYE4_CHANNEL_PRIM_INST/TXUSRCLK2  raw_transmitter/inst/gen_gtwizard_gtye4_top.qcs_raw_gty_tx_diag_gtwizard_gtye4_inst/gen_gtwizard_gtye4.gen_reset_controller_internal.gen_single_instance.gen_ch_xrd[0].bit_synchronizer_txresetdone_inst/i_in_meta_reg/D
-  6  CDC-3   Info      1-bit synchronized with ASYNC_REG property         5  False Path  raw_transmitter/inst/gen_gtwizard_gtye4_top.qcs_raw_gty_tx_diag_gtwizard_gtye4_inst/gen_gtwizard_gtye4.gen_tx_user_clocking_internal.gen_single_instance.gtwiz_userclk_tx_inst/gen_gtwiz_userclk_tx_main.gtwiz_userclk_tx_active_sync_reg/C                                 raw_transmitter/inst/gen_gtwizard_gtye4_top.qcs_raw_gty_tx_diag_gtwizard_gtye4_inst/gen_gtwizard_gtye4.gen_reset_controller_internal.gen_single_instance.gtwiz_reset_inst/bit_synchronizer_gtwiz_reset_userclk_tx_active_inst/i_in_meta_reg/D
-  7  CDC-11  Critical  Fan-out from launch flop to destination clock      2  False Path  raw_transmitter/inst/gen_gtwizard_gtye4_top.qcs_raw_gty_tx_diag_gtwizard_gtye4_inst/gen_gtwizard_gtye4.gen_reset_controller_internal.gen_single_instance.gtwiz_reset_inst/reset_synchronizer_tx_done_inst/rst_in_out_reg/C                                                  tx_active_sync_reg[0]/D
-  8  CDC-11  Critical  Fan-out from launch flop to destination clock      2  False Path  raw_transmitter/inst/gen_gtwizard_gtye4_top.qcs_raw_gty_tx_diag_gtwizard_gtye4_inst/gen_gtwizard_gtye4.gen_reset_controller_internal.gen_single_instance.gtwiz_reset_inst/reset_synchronizer_tx_done_inst/rst_in_out_reg/C                                                  tx_done_meta_reg/D
-  9  CDC-3   Info      1-bit synchronized with ASYNC_REG property         2  False Path  txclk_heartbeat_reg/C                                                                                                                                                                                                                                                       txclk_hb_meta_reg/D
+  3  CDC-3   Info      1-bit synchronized with ASYNC_REG property         2  False Path  driver_ack_toggle_reg/C                                                                                                                                                                                                                                                     driver_ack_sync_reg[0]/D
+  4  CDC-3   Info      1-bit synchronized with ASYNC_REG property         2  False Path  phase_stepper/ack_toggle_reg/C                                                                                                                                                                                                                                              phase_ack_sync_reg[0]/D
+  5  CDC-3   Info      1-bit synchronized with ASYNC_REG property         2  False Path  phase_stepper/error_toggle_reg/C                                                                                                                                                                                                                                            phase_error_sync_reg[0]/D
+  6  CDC-3   Info      1-bit synchronized with ASYNC_REG property         5  False Path  raw_transmitter/inst/gen_gtwizard_gtye4_top.qcs_raw_gty_tx_diag_gtwizard_gtye4_inst/gen_gtwizard_gtye4.gen_channel_container[33].gen_enabled_channel.gtye4_channel_wrapper_inst/channel_inst/gtye4_channel_gen.gen_gtye4_channel_inst[0].GTYE4_CHANNEL_PRIM_INST/TXUSRCLK2  raw_transmitter/inst/gen_gtwizard_gtye4_top.qcs_raw_gty_tx_diag_gtwizard_gtye4_inst/gen_gtwizard_gtye4.gen_reset_controller_internal.gen_single_instance.gen_ch_xrd[0].bit_synchronizer_txresetdone_inst/i_in_meta_reg/D
+  7  CDC-3   Info      1-bit synchronized with ASYNC_REG property         5  False Path  raw_transmitter/inst/gen_gtwizard_gtye4_top.qcs_raw_gty_tx_diag_gtwizard_gtye4_inst/gen_gtwizard_gtye4.gen_tx_user_clocking_internal.gen_single_instance.gtwiz_userclk_tx_inst/gen_gtwiz_userclk_tx_main.gtwiz_userclk_tx_active_sync_reg/C                                 raw_transmitter/inst/gen_gtwizard_gtye4_top.qcs_raw_gty_tx_diag_gtwizard_gtye4_inst/gen_gtwizard_gtye4.gen_reset_controller_internal.gen_single_instance.gtwiz_reset_inst/bit_synchronizer_gtwiz_reset_userclk_tx_active_inst/i_in_meta_reg/D
+  8  CDC-11  Critical  Fan-out from launch flop to destination clock      2  False Path  raw_transmitter/inst/gen_gtwizard_gtye4_top.qcs_raw_gty_tx_diag_gtwizard_gtye4_inst/gen_gtwizard_gtye4.gen_reset_controller_internal.gen_single_instance.gtwiz_reset_inst/reset_synchronizer_tx_done_inst/rst_in_out_reg/C                                                  tx_active_sync_reg[0]/D
+  9  CDC-11  Critical  Fan-out from launch flop to destination clock      2  False Path  raw_transmitter/inst/gen_gtwizard_gtye4_top.qcs_raw_gty_tx_diag_gtwizard_gtye4_inst/gen_gtwizard_gtye4.gen_reset_controller_internal.gen_single_instance.gtwiz_reset_inst/reset_synchronizer_tx_done_inst/rst_in_out_reg/C                                                  tx_done_meta_reg/D
+ 10  CDC-3   Info      1-bit synchronized with ASYNC_REG property         2  False Path  txclk_heartbeat_reg/C                                                                                                                                                                                                                                                       txclk_hb_meta_reg/D
 
 Source Clock: u24_out9
 Destination Clock: init_refclk
@@ -525,41 +561,54 @@ CDC Type: No Common Primary Clock
 Row  ID      Severity  Description                                              Depth  Exception                Source (From)                                                                                                                                                                                            Destination (To)
 ---  ------  --------  -------------------------------------------------------  -----  -----------------------  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------  ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
   1  CDC-3   Info      1-bit synchronized with ASYNC_REG property                   2  False Path               direct_pi/override_request_reg/C                                                                                                                                                                         direct_override_tx_reg[0]/D
-  2  CDC-9   Info      Asynchronous reset synchronized with ASYNC_REG property      5  False Path               raw_transmitter/inst/gen_gtwizard_gtye4_top.qcs_raw_gty_tx_diag_gtwizard_gtye4_inst/gen_gtwizard_gtye4.gen_reset_controller_internal.gen_single_instance.gtwiz_reset_inst/gtwiz_reset_tx_done_int_reg/C  raw_transmitter/inst/gen_gtwizard_gtye4_top.qcs_raw_gty_tx_diag_gtwizard_gtye4_inst/gen_gtwizard_gtye4.gen_reset_controller_internal.gen_single_instance.gtwiz_reset_inst/reset_synchronizer_tx_done_inst/rst_in_meta_reg/CLR
-  3  CDC-9   Info      Asynchronous reset synchronized with ASYNC_REG property      2  False Path               gty_startup_reset_reg/C                                                                                                                                                                                  raw_transmitter/inst/gen_gtwizard_gtye4_top.qcs_raw_gty_tx_diag_gtwizard_gtye4_inst/gen_gtwizard_gtye4.gen_tx_user_clocking_internal.gen_single_instance.gtwiz_userclk_tx_inst/gen_gtwiz_userclk_tx_main.gtwiz_userclk_tx_active_meta_reg/CLR
-  4  CDC-3   Info      1-bit synchronized with ASYNC_REG property                   2  False Path               pattern_req_toggle_reg/C                                                                                                                                                                                 req_sync_reg[0]/D
-  5  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Max Delay Datapath Only  pattern_hold_high_reg[0]/C                                                                                                                                                                               tx_config_high_reg[0]/D
-  6  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Max Delay Datapath Only  pattern_hold_high_reg[1]/C                                                                                                                                                                               tx_config_high_reg[1]/D
-  7  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Max Delay Datapath Only  pattern_hold_high_reg[2]/C                                                                                                                                                                               tx_config_high_reg[2]/D
-  8  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Max Delay Datapath Only  pattern_hold_high_reg[3]/C                                                                                                                                                                               tx_config_high_reg[3]/D
-  9  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Max Delay Datapath Only  pattern_hold_high_reg[4]/C                                                                                                                                                                               tx_config_high_reg[4]/D
- 10  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Max Delay Datapath Only  pattern_hold_high_reg[5]/C                                                                                                                                                                               tx_config_high_reg[5]/D
- 11  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Max Delay Datapath Only  pattern_hold_high_reg[6]/C                                                                                                                                                                               tx_config_high_reg[6]/D
- 12  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Max Delay Datapath Only  pattern_hold_high_reg[7]/C                                                                                                                                                                               tx_config_high_reg[7]/D
- 13  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Max Delay Datapath Only  pattern_hold_high_reg[8]/C                                                                                                                                                                               tx_config_high_reg[8]/D
- 14  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Max Delay Datapath Only  pattern_hold_high_reg[9]/C                                                                                                                                                                               tx_config_high_reg[9]/D
- 15  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Max Delay Datapath Only  pattern_hold_high_reg[10]/C                                                                                                                                                                              tx_config_high_reg[10]/D
- 16  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Max Delay Datapath Only  pattern_hold_high_reg[11]/C                                                                                                                                                                              tx_config_high_reg[11]/D
- 17  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Max Delay Datapath Only  pattern_hold_high_reg[12]/C                                                                                                                                                                              tx_config_high_reg[12]/D
- 18  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Max Delay Datapath Only  pattern_hold_high_reg[13]/C                                                                                                                                                                              tx_config_high_reg[13]/D
- 19  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Max Delay Datapath Only  pattern_hold_high_reg[14]/C                                                                                                                                                                              tx_config_high_reg[14]/D
- 20  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Max Delay Datapath Only  pattern_hold_high_reg[15]/C                                                                                                                                                                              tx_config_high_reg[15]/D
- 21  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Max Delay Datapath Only  pattern_hold_low_reg[0]/C                                                                                                                                                                                tx_config_low_reg[0]/D
- 22  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Max Delay Datapath Only  pattern_hold_low_reg[1]/C                                                                                                                                                                                tx_config_low_reg[1]/D
- 23  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Max Delay Datapath Only  pattern_hold_low_reg[2]/C                                                                                                                                                                                tx_config_low_reg[2]/D
- 24  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Max Delay Datapath Only  pattern_hold_low_reg[3]/C                                                                                                                                                                                tx_config_low_reg[3]/D
- 25  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Max Delay Datapath Only  pattern_hold_low_reg[4]/C                                                                                                                                                                                tx_config_low_reg[4]/D
- 26  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Max Delay Datapath Only  pattern_hold_low_reg[5]/C                                                                                                                                                                                tx_config_low_reg[5]/D
- 27  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Max Delay Datapath Only  pattern_hold_low_reg[6]/C                                                                                                                                                                                tx_config_low_reg[6]/D
- 28  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Max Delay Datapath Only  pattern_hold_low_reg[7]/C                                                                                                                                                                                tx_config_low_reg[7]/D
- 29  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Max Delay Datapath Only  pattern_hold_low_reg[8]/C                                                                                                                                                                                tx_config_low_reg[8]/D
- 30  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Max Delay Datapath Only  pattern_hold_low_reg[9]/C                                                                                                                                                                                tx_config_low_reg[9]/D
- 31  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Max Delay Datapath Only  pattern_hold_low_reg[10]/C                                                                                                                                                                               tx_config_low_reg[10]/D
- 32  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Max Delay Datapath Only  pattern_hold_low_reg[11]/C                                                                                                                                                                               tx_config_low_reg[11]/D
- 33  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Max Delay Datapath Only  pattern_hold_low_reg[12]/C                                                                                                                                                                               tx_config_low_reg[12]/D
- 34  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Max Delay Datapath Only  pattern_hold_low_reg[13]/C                                                                                                                                                                               tx_config_low_reg[13]/D
- 35  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Max Delay Datapath Only  pattern_hold_low_reg[14]/C                                                                                                                                                                               tx_config_low_reg[14]/D
- 36  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Max Delay Datapath Only  pattern_hold_low_reg[15]/C                                                                                                                                                                               tx_config_low_reg[15]/D
+  2  CDC-3   Info      1-bit synchronized with ASYNC_REG property                   2  False Path               driver_req_toggle_reg/C                                                                                                                                                                                  driver_req_sync_reg[0]/D
+  3  CDC-9   Info      Asynchronous reset synchronized with ASYNC_REG property      5  False Path               raw_transmitter/inst/gen_gtwizard_gtye4_top.qcs_raw_gty_tx_diag_gtwizard_gtye4_inst/gen_gtwizard_gtye4.gen_reset_controller_internal.gen_single_instance.gtwiz_reset_inst/gtwiz_reset_tx_done_int_reg/C  raw_transmitter/inst/gen_gtwizard_gtye4_top.qcs_raw_gty_tx_diag_gtwizard_gtye4_inst/gen_gtwizard_gtye4.gen_reset_controller_internal.gen_single_instance.gtwiz_reset_inst/reset_synchronizer_tx_done_inst/rst_in_meta_reg/CLR
+  4  CDC-9   Info      Asynchronous reset synchronized with ASYNC_REG property      2  False Path               gty_startup_reset_reg/C                                                                                                                                                                                  raw_transmitter/inst/gen_gtwizard_gtye4_top.qcs_raw_gty_tx_diag_gtwizard_gtye4_inst/gen_gtwizard_gtye4.gen_tx_user_clocking_internal.gen_single_instance.gtwiz_userclk_tx_inst/gen_gtwiz_userclk_tx_main.gtwiz_userclk_tx_active_meta_reg/CLR
+  5  CDC-3   Info      1-bit synchronized with ASYNC_REG property                   2  False Path               pattern_req_toggle_reg/C                                                                                                                                                                                 req_sync_reg[0]/D
+  6  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Max Delay Datapath Only  pattern_hold_high_reg[0]/C                                                                                                                                                                               tx_config_high_reg[0]/D
+  7  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Max Delay Datapath Only  pattern_hold_high_reg[1]/C                                                                                                                                                                               tx_config_high_reg[1]/D
+  8  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Max Delay Datapath Only  pattern_hold_high_reg[2]/C                                                                                                                                                                               tx_config_high_reg[2]/D
+  9  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Max Delay Datapath Only  pattern_hold_high_reg[3]/C                                                                                                                                                                               tx_config_high_reg[3]/D
+ 10  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Max Delay Datapath Only  pattern_hold_high_reg[4]/C                                                                                                                                                                               tx_config_high_reg[4]/D
+ 11  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Max Delay Datapath Only  pattern_hold_high_reg[5]/C                                                                                                                                                                               tx_config_high_reg[5]/D
+ 12  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Max Delay Datapath Only  pattern_hold_high_reg[6]/C                                                                                                                                                                               tx_config_high_reg[6]/D
+ 13  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Max Delay Datapath Only  pattern_hold_high_reg[7]/C                                                                                                                                                                               tx_config_high_reg[7]/D
+ 14  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Max Delay Datapath Only  pattern_hold_high_reg[8]/C                                                                                                                                                                               tx_config_high_reg[8]/D
+ 15  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Max Delay Datapath Only  pattern_hold_high_reg[9]/C                                                                                                                                                                               tx_config_high_reg[9]/D
+ 16  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Max Delay Datapath Only  pattern_hold_high_reg[10]/C                                                                                                                                                                              tx_config_high_reg[10]/D
+ 17  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Max Delay Datapath Only  pattern_hold_high_reg[11]/C                                                                                                                                                                              tx_config_high_reg[11]/D
+ 18  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Max Delay Datapath Only  pattern_hold_high_reg[12]/C                                                                                                                                                                              tx_config_high_reg[12]/D
+ 19  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Max Delay Datapath Only  pattern_hold_high_reg[13]/C                                                                                                                                                                              tx_config_high_reg[13]/D
+ 20  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Max Delay Datapath Only  pattern_hold_high_reg[14]/C                                                                                                                                                                              tx_config_high_reg[14]/D
+ 21  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Max Delay Datapath Only  pattern_hold_high_reg[15]/C                                                                                                                                                                              tx_config_high_reg[15]/D
+ 22  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Max Delay Datapath Only  pattern_hold_low_reg[0]/C                                                                                                                                                                                tx_config_low_reg[0]/D
+ 23  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Max Delay Datapath Only  pattern_hold_low_reg[1]/C                                                                                                                                                                                tx_config_low_reg[1]/D
+ 24  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Max Delay Datapath Only  pattern_hold_low_reg[2]/C                                                                                                                                                                                tx_config_low_reg[2]/D
+ 25  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Max Delay Datapath Only  pattern_hold_low_reg[3]/C                                                                                                                                                                                tx_config_low_reg[3]/D
+ 26  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Max Delay Datapath Only  pattern_hold_low_reg[4]/C                                                                                                                                                                                tx_config_low_reg[4]/D
+ 27  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Max Delay Datapath Only  pattern_hold_low_reg[5]/C                                                                                                                                                                                tx_config_low_reg[5]/D
+ 28  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Max Delay Datapath Only  pattern_hold_low_reg[6]/C                                                                                                                                                                                tx_config_low_reg[6]/D
+ 29  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Max Delay Datapath Only  pattern_hold_low_reg[7]/C                                                                                                                                                                                tx_config_low_reg[7]/D
+ 30  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Max Delay Datapath Only  pattern_hold_low_reg[8]/C                                                                                                                                                                                tx_config_low_reg[8]/D
+ 31  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Max Delay Datapath Only  pattern_hold_low_reg[9]/C                                                                                                                                                                                tx_config_low_reg[9]/D
+ 32  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Max Delay Datapath Only  pattern_hold_low_reg[10]/C                                                                                                                                                                               tx_config_low_reg[10]/D
+ 33  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Max Delay Datapath Only  pattern_hold_low_reg[11]/C                                                                                                                                                                               tx_config_low_reg[11]/D
+ 34  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Max Delay Datapath Only  pattern_hold_low_reg[12]/C                                                                                                                                                                               tx_config_low_reg[12]/D
+ 35  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Max Delay Datapath Only  pattern_hold_low_reg[13]/C                                                                                                                                                                               tx_config_low_reg[13]/D
+ 36  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Max Delay Datapath Only  pattern_hold_low_reg[14]/C                                                                                                                                                                               tx_config_low_reg[14]/D
+ 37  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Max Delay Datapath Only  pattern_hold_low_reg[15]/C                                                                                                                                                                               tx_config_low_reg[15]/D
+ 38  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Max Delay Datapath Only  driver_hold_diffctrl_reg[0]/C                                                                                                                                                                            tx_driver_diffctrl_reg[0]/D
+ 39  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Max Delay Datapath Only  driver_hold_diffctrl_reg[1]/C                                                                                                                                                                            tx_driver_diffctrl_reg[1]/D
+ 40  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Max Delay Datapath Only  driver_hold_diffctrl_reg[2]/C                                                                                                                                                                            tx_driver_diffctrl_reg[2]/D
+ 41  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Max Delay Datapath Only  driver_hold_diffctrl_reg[3]/C                                                                                                                                                                            tx_driver_diffctrl_reg[3]/D
+ 42  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Max Delay Datapath Only  driver_hold_diffctrl_reg[4]/C                                                                                                                                                                            tx_driver_diffctrl_reg[4]/D
+ 43  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Max Delay Datapath Only  driver_hold_maincursor_reg[0]/C                                                                                                                                                                          tx_driver_maincursor_reg[0]/D
+ 44  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Max Delay Datapath Only  driver_hold_maincursor_reg[1]/C                                                                                                                                                                          tx_driver_maincursor_reg[1]/D
+ 45  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Max Delay Datapath Only  driver_hold_maincursor_reg[2]/C                                                                                                                                                                          tx_driver_maincursor_reg[2]/D
+ 46  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Max Delay Datapath Only  driver_hold_maincursor_reg[3]/C                                                                                                                                                                          tx_driver_maincursor_reg[3]/D
+ 47  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Max Delay Datapath Only  driver_hold_maincursor_reg[4]/C                                                                                                                                                                          tx_driver_maincursor_reg[4]/D
+ 48  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Max Delay Datapath Only  driver_hold_maincursor_reg[5]/C                                                                                                                                                                          tx_driver_maincursor_reg[5]/D
+ 49  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Max Delay Datapath Only  driver_hold_maincursor_reg[6]/C                                                                                                                                                                          tx_driver_maincursor_reg[6]/D
 
 Source Clock: init_refclk
 Destination Clock: word_clk

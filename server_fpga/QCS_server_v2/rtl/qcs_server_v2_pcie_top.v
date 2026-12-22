@@ -84,6 +84,13 @@ module qcs_server_v2_pcie_top (
     wire phase_update, phase_absolute, phase_applied;
     wire [7:0] phase_code;
     wire [11:0] direct_status;
+    wire driver_update;
+    wire [4:0] driver_diffctrl_init;
+    wire [6:0] driver_maincursor_init;
+    reg driver_applied_reg=0;
+    reg [4:0] driver_applied_diffctrl_reg=5'd24;
+    reg [6:0] driver_applied_maincursor_reg=7'd80;
+    wire driver_ready_init;
     pcie_qcs_control_bridge control_bridge (
         .axi_clk(axi_clk),.axi_resetn(axi_resetn),
         .s_axi_awaddr(pcie_awaddr),.s_axi_awvalid(pcie_awvalid),.s_axi_awready(pcie_awready),
@@ -100,7 +107,12 @@ module qcs_server_v2_pcie_top (
         .pattern_n_high(pattern_n_high),.pattern_applied(pattern_applied),
         .phase_update(phase_update),.phase_absolute(phase_absolute),
         .phase_code(phase_code),.phase_applied(phase_applied),
-        .phase_status_init(direct_status));
+        .phase_status_init(direct_status),
+        .driver_update(driver_update),.driver_diffctrl_init(driver_diffctrl_init),
+        .driver_maincursor_init(driver_maincursor_init),
+        .driver_ready_init(driver_ready_init),.driver_applied(driver_applied_reg),
+        .driver_applied_diffctrl_init(driver_applied_diffctrl_reg),
+        .driver_applied_maincursor_init(driver_applied_maincursor_reg));
 
     reg [20:0] start_count=0;
     reg gty_startup_reset=1'b1;
@@ -114,6 +126,42 @@ module qcs_server_v2_pcie_top (
     wire tx_userclk2, tx_userclk_active, tx_done;
     (* ASYNC_REG="TRUE", SHREG_EXTRACT="NO" *) reg tx_done_meta=0, tx_done_sync=0;
     always @(posedge init_clk) begin tx_done_meta<=tx_done; tx_done_sync<=tx_done_meta; end
+    assign driver_ready_init = tx_done_sync;
+
+    // Move the pair of output-drive controls from init_clk through a stable
+    // bundled-data mailbox into TXUSRCLK2. A PCIe command is acknowledged
+    // only after the TX-domain registers have taken the new values.
+    (* ASYNC_REG="TRUE", SHREG_EXTRACT="NO" *) reg [1:0] driver_req_sync=0;
+    (* ASYNC_REG="TRUE", SHREG_EXTRACT="NO" *) reg [1:0] driver_ack_sync=0;
+    reg driver_req_toggle=0, driver_ack_toggle=0, driver_pending=0;
+    reg [4:0] driver_hold_diffctrl=5'd24;
+    reg [6:0] driver_hold_maincursor=7'd80;
+    reg [4:0] tx_driver_diffctrl=5'd24;
+    reg [6:0] tx_driver_maincursor=7'd80;
+    always @(posedge init_clk) begin
+        driver_ack_sync <= {driver_ack_sync[0], driver_ack_toggle};
+        driver_applied_reg <= 1'b0;
+        if (driver_update && !driver_pending) begin
+            driver_hold_diffctrl <= driver_diffctrl_init;
+            driver_hold_maincursor <= driver_maincursor_init;
+            driver_req_toggle <= ~driver_req_toggle;
+            driver_pending <= 1'b1;
+        end
+        if (driver_pending && driver_ack_sync[1] == driver_req_toggle) begin
+            driver_pending <= 1'b0;
+            driver_applied_diffctrl_reg <= driver_hold_diffctrl;
+            driver_applied_maincursor_reg <= driver_hold_maincursor;
+            driver_applied_reg <= 1'b1;
+        end
+    end
+    always @(posedge tx_userclk2) begin
+        driver_req_sync <= {driver_req_sync[0], driver_req_toggle};
+        if (driver_req_sync[1] != driver_ack_toggle) begin
+            tx_driver_diffctrl <= driver_hold_diffctrl;
+            tx_driver_maincursor <= driver_hold_maincursor;
+            driver_ack_toggle <= driver_req_sync[1];
+        end
+    end
 
     // U41 OUT9 reference input; PCIe and U24 control domains stay separate.
     wire gty_refclk, gty_refclk_div2, gty_refclk_monitor_clk;
@@ -284,6 +332,7 @@ module qcs_server_v2_pcie_top (
         .drpaddr_in(pi_drp_addr),.drpen_in(pi_drp_en),.drpwe_in(pi_drp_we),
         .drpdi_in(pi_drp_di),.drpdo_out(pi_drp_do),.drprdy_out(pi_drp_rdy),
         .txpippmpd_in(1'b0),.txpippmsel_in(1'b1),.txpippmstepsize_in(phase_stepsize),
+        .txdiffctrl_in(tx_driver_diffctrl),.txmaincursor_in(tx_driver_maincursor),
         .gtwiz_userdata_tx_in(tx_pattern_data),.gtwiz_userdata_rx_out(),
         .gtrefclk00_in(1'b0),.gtrefclk01_in(gty_refclk),.qpll0outclk_out(),
         .qpll0outrefclk_out(),.qpll1lock_out(qpll1_lock),.qpll1outclk_out(),

@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 --------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version      : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
-| Date              : Tue Dec 15 12:38:43 2026
+| Date              : Thu Dec 17 17:46:33 2026
 | Host              : qchip-1 running 64-bit Ubuntu 20.04.6 LTS
 | Command           : report_bus_skew -file /home/zyc/QCS/QCS_server/server_fpga/QCS_server_v2/reports/QCS_server_v2_pcie/bus_skew.rpt
 | Design            : qcs_server_v2_pcie_top
@@ -23,33 +23,42 @@ Table of Contents
 
 Id  Position  From                            To                              Corner  Requirement(ns)  Actual(ns)  Slack(ns)
 --  --------  ------------------------------  ------------------------------  ------  ---------------  ----------  ---------
-1   133       [get_cells -hier -regexp {.*(pattern_low_axi|pattern_high_axi|phase_code_axi)_reg\[[0-9]+\].*}]
+1   134       [get_cells -hier -regexp {.*(pattern_low_axi|pattern_high_axi|phase_code_axi)_reg\[[0-9]+\].*}]
                                               [get_cells -hier -regexp {.*(pattern_low_meta|pattern_high_meta|phase_code_meta)_reg\[[0-9]+\].*}]
-                                                                              Slow              3.000       1.123      1.877
-2   135       [get_cells -hier -regexp {.*(pattern_hold_low|pattern_hold_high)_reg\[[0-9]+\].*}]
+                                                                              Slow              3.000       0.664      2.336
+2   136       [get_cells -hier -regexp {.*driver_config_axi_reg\[[0-9]+\].*}]
+                                              [get_cells -hier -regexp {.*driver_config_meta_reg\[[0-9]+\].*}]
+                                                                              Slow              3.000       0.664      2.336
+3   138       [get_cells -hier -regexp {.*(pattern_hold_low|pattern_hold_high)_reg\[[0-9]+\].*}]
                                               [get_cells -hier -regexp {.*(tx_config_low|tx_config_high)_reg\[[0-9]+\].*}]
-                                                                              Slow              2.000       0.738      1.262
-3   137       [get_cells -hier -regexp {.*meter/timing_gray_reg\[[0-9]+\]}]
+                                                                              Slow              2.000       0.556      1.444
+4   140       [get_cells -hier -regexp {.*driver_hold_(diffctrl|maincursor)_reg\[[0-9]+\].*}]
+                                              [get_cells -hier -regexp {.*tx_driver_(diffctrl|maincursor)_reg\[[0-9]+\].*}]
+                                                                              Slow              2.000       0.500      1.500
+5   142       [get_cells -hier -regexp {.*driver_applied_config_init_reg\[[0-9]+\].*}]
+                                              [get_cells -hier -regexp {.*driver_applied_meta_axi_reg\[[0-9]+\].*}]
+                                                                              Slow              3.000       0.660      2.340
+6   144       [get_cells -hier -regexp {.*meter/timing_gray_reg\[[0-9]+\]}]
                                               [get_cells -hier -regexp {.*meter/gray_meta_reg\[[0-9]+\]}]
-                                                                              Slow              5.000       0.701      4.299
-4   139       [all_registers -clock [get_clocks init_refclk]]
+                                                                              Slow              5.000       0.645      4.355
+7   146       [all_registers -clock [get_clocks init_refclk]]
                                               [get_cells -hier -regexp {.*pulse_output/cmd_meta_reg\[[0-9]+\]}]
-                                                                              Slow              3.000       0.696      2.304
-5   141       [all_registers -clock [get_clocks -of_objects [get_pins pulse_output/word_clock_buffer/O]]]
+                                                                              Slow              3.000       0.693      2.307
+8   148       [all_registers -clock [get_clocks -of_objects [get_pins pulse_output/word_clock_buffer/O]]]
                                               [get_cells -hier -regexp {.*pulse_output/status_meta_reg\[[0-9]+\]}]
-                                                                              Slow              3.000       0.924      2.076
-6   153       [get_cells [list {dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.rd_pntr_gc_reg[0]} {dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.rd_pntr_gc_reg[1]} {dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.rd_pntr_gc_reg[2]} {dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.rd_pntr_gc_reg[3]}]]
+                                                                              Slow              3.000       1.307      1.693
+9   160       [get_cells [list {dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.rd_pntr_gc_reg[0]} {dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.rd_pntr_gc_reg[1]} {dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.rd_pntr_gc_reg[2]} {dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.rd_pntr_gc_reg[3]}]]
                                               [get_cells [list {dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].wr_stg_inst/Q_reg_reg[0]} {dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].wr_stg_inst/Q_reg_reg[1]} {dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].wr_stg_inst/Q_reg_reg[2]} {dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].wr_stg_inst/Q_reg_reg[3]}]]
-                                                                              Slow              5.000       0.278      4.722
-7   155       [get_cells [list {dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.wr_pntr_gc_reg[0]} {dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.wr_pntr_gc_reg[1]} {dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.wr_pntr_gc_reg[2]} {dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.wr_pntr_gc_reg[3]}]]
+                                                                              Slow              5.000       0.484      4.516
+10  162       [get_cells [list {dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.wr_pntr_gc_reg[0]} {dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.wr_pntr_gc_reg[1]} {dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.wr_pntr_gc_reg[2]} {dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.wr_pntr_gc_reg[3]}]]
                                               [get_cells [list {dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].rd_stg_inst/Q_reg_reg[0]} {dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].rd_stg_inst/Q_reg_reg[1]} {dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].rd_stg_inst/Q_reg_reg[2]} {dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].rd_stg_inst/Q_reg_reg[3]}]]
-                                                                              Slow              5.000       0.314      4.686
-8   158       [get_cells [list {dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.rd_pntr_gc_reg[0]} {dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.rd_pntr_gc_reg[1]} {dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.rd_pntr_gc_reg[2]} {dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.rd_pntr_gc_reg[3]}]]
+                                                                              Slow              5.000       0.467      4.533
+11  165       [get_cells [list {dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.rd_pntr_gc_reg[0]} {dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.rd_pntr_gc_reg[1]} {dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.rd_pntr_gc_reg[2]} {dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.rd_pntr_gc_reg[3]}]]
                                               [get_cells [list {dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].wr_stg_inst/Q_reg_reg[0]} {dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].wr_stg_inst/Q_reg_reg[1]} {dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].wr_stg_inst/Q_reg_reg[2]} {dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].wr_stg_inst/Q_reg_reg[3]}]]
-                                                                              Slow              5.000       0.442      4.558
-9   160       [get_cells [list {dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.wr_pntr_gc_reg[0]} {dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.wr_pntr_gc_reg[1]} {dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.wr_pntr_gc_reg[2]} {dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.wr_pntr_gc_reg[3]}]]
+                                                                              Slow              5.000       0.462      4.538
+12  167       [get_cells [list {dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.wr_pntr_gc_reg[0]} {dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.wr_pntr_gc_reg[1]} {dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.wr_pntr_gc_reg[2]} {dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.wr_pntr_gc_reg[3]}]]
                                               [get_cells [list {dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].rd_stg_inst/Q_reg_reg[0]} {dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].rd_stg_inst/Q_reg_reg[1]} {dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].rd_stg_inst/Q_reg_reg[2]} {dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].rd_stg_inst/Q_reg_reg[3]}]]
-                                                                              Slow              5.000       0.323      4.677
+                                                                              Slow              5.000       0.343      4.657
 
 
 2. Bus Skew Report Per Constraint
@@ -62,26 +71,26 @@ Endpoints: 39
 
 From Clock            To Clock              Endpoint Pin                    Reference Pin                   Corner  Actual(ns)  Slack(ns)
 --------------------  --------------------  ------------------------------  ------------------------------  ------  ----------  ---------
-axi_clk               init_refclk           control_bridge/phase_code_meta_reg[0]/D
-                                                                            control_bridge/pattern_low_meta_reg[4]/D
-                                                                                                            Slow         1.123      1.877
+axi_clk               init_refclk           control_bridge/pattern_low_meta_reg[1]/D
+                                                                            control_bridge/pattern_low_meta_reg[8]/D
+                                                                                                            Slow         0.664      2.336
 
 
-Slack (MET) :             1.877ns  (requirement - actual skew)
-  Endpoint Source:        control_bridge/phase_code_axi_reg[0]/C
+Slack (MET) :             2.336ns  (requirement - actual skew)
+  Endpoint Source:        control_bridge/pattern_low_axi_reg[1]/C
                             (rising edge-triggered cell FDRE clocked by axi_clk)
-  Endpoint Destination:   control_bridge/phase_code_meta_reg[0]/D
+  Endpoint Destination:   control_bridge/pattern_low_meta_reg[1]/D
                             (rising edge-triggered cell FDRE clocked by init_refclk)
-  Reference Source:       control_bridge/pattern_low_axi_reg[4]/C
+  Reference Source:       control_bridge/pattern_low_axi_reg[8]/C
                             (rising edge-triggered cell FDRE clocked by axi_clk)
-  Reference Destination:  control_bridge/pattern_low_meta_reg[4]/D
+  Reference Destination:  control_bridge/pattern_low_meta_reg[8]/D
                             (rising edge-triggered cell FDRE clocked by init_refclk)
   Path Type:              Bus Skew (Max at Slow Process Corner)
   Requirement:            3.000ns
-  Endpoint Relative Delay:   -0.355ns
-  Reference Relative Delay:  -2.089ns
-  Relative CRPR:              0.611ns
-  Actual Bus Skew:            1.123ns  (Endpoint Relative Delay - Reference Relative Delay - Relative CRPR)
+  Endpoint Relative Delay:   -0.877ns
+  Reference Relative Delay:  -2.155ns
+  Relative CRPR:              0.614ns
+  Actual Bus Skew:            0.664ns  (Endpoint Relative Delay - Reference Relative Delay - Relative CRPR)
 
 Endpoint path:
     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
@@ -89,15 +98,15 @@ Endpoint path:
                          (clock axi_clk rise edge)    0.000     0.000 r  
     GTYE4_CHANNEL_X1Y35  GTYE4_CHANNEL                0.000     0.000 r  dma/inst/pcie4_ip_i/inst/pcie_dma_pcie4_ip_gt_top_i/diablo_gt.diablo_gt_phy_wrapper/gt_wizard.gtwizard_top_i/pcie_dma_pcie4_ip_gt_i/inst/gen_gtwizard_gtye4_top.pcie_dma_pcie4_ip_gt_gtwizard_gtye4_inst/gen_gtwizard_gtye4.gen_channel_container[32].gen_enabled_channel.gtye4_channel_wrapper_inst/channel_inst/gtye4_channel_gen.gen_gtye4_channel_inst[0].GTYE4_CHANNEL_PRIM_INST/TXOUTCLK
                          net (fo=6, routed)           0.085     0.085    dma/inst/pcie4_ip_i/inst/pcie_dma_pcie4_ip_gt_top_i/diablo_gt.diablo_gt_phy_wrapper/phy_clk_i/CLK_TXOUTCLK
-    BUFG_GT_X1Y204       BUFG_GT (Prop_BUFG_GT_I_O)
+    BUFG_GT_X1Y206       BUFG_GT (Prop_BUFG_GT_I_O)
                                                       0.130     0.215 r  dma/inst/pcie4_ip_i/inst/pcie_dma_pcie4_ip_gt_top_i/diablo_gt.diablo_gt_phy_wrapper/phy_clk_i/bufg_gt_userclk/O
-    X4Y6 (CLOCK_ROOT)    net (fo=12633, routed)       2.220     2.435    control_bridge/CLK
-    SLICE_X159Y398       FDRE                                         r  control_bridge/phase_code_axi_reg[0]/C
+    X4Y6 (CLOCK_ROOT)    net (fo=12680, routed)       2.238     2.453    control_bridge/axi_clk
+    SLICE_X161Y383       FDRE                                         r  control_bridge/pattern_low_axi_reg[1]/C
   -------------------------------------------------------------------    -------------------
-    SLICE_X159Y398       FDRE (Prop_EFF_SLICEL_C_Q)
-                                                      0.079     2.514 r  control_bridge/phase_code_axi_reg[0]/Q
-                         net (fo=2, routed)           1.142     3.656    control_bridge/phase_code_axi_reg_n_0_[0]
-    SLICE_X160Y404       FDRE                                         r  control_bridge/phase_code_meta_reg[0]/D
+    SLICE_X161Y383       FDRE (Prop_HFF_SLICEM_C_Q)
+                                                      0.079     2.532 r  control_bridge/pattern_low_axi_reg[1]/Q
+                         net (fo=3, routed)           0.593     3.125    control_bridge/pattern_low_axi_reg_n_0_[1]
+    SLICE_X159Y398       FDRE                                         r  control_bridge/pattern_low_meta_reg[1]/D
   -------------------------------------------------------------------    -------------------
 
                          (clock init_refclk rise edge)
@@ -112,17 +121,17 @@ Endpoint path:
                          net (fo=1, routed)           0.297     0.847    init_raw
     BUFGCE_X0Y52         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
                                                       0.024     0.871 r  init_global/O
-    X4Y7 (CLOCK_ROOT)    net (fo=9034, routed)        3.116     3.986    control_bridge/init_clk
+    X4Y7 (CLOCK_ROOT)    net (fo=9119, routed)        3.107     3.977    control_bridge/init_clk
     SLR Crossing[0->1]   
-    SLICE_X160Y404       FDRE                                         r  control_bridge/phase_code_meta_reg[0]/C
-                         clock pessimism              0.000     3.986    
-    SLICE_X160Y404       FDRE (Setup_DFF2_SLICEL_C_D)
-                                                      0.025     4.011    control_bridge/phase_code_meta_reg[0]
+    SLICE_X159Y398       FDRE                                         r  control_bridge/pattern_low_meta_reg[1]/C
+                         clock pessimism              0.000     3.977    
+    SLICE_X159Y398       FDRE (Setup_CFF2_SLICEL_C_D)
+                                                      0.025     4.002    control_bridge/pattern_low_meta_reg[1]
   -------------------------------------------------------------------
-                         data arrival                           3.656    
-                         clock arrival                          4.011    
+                         data arrival                           3.125    
+                         clock arrival                          4.002    
   -------------------------------------------------------------------
-                         relative delay                        -0.355    
+                         relative delay                        -0.877    
 
 Reference path:
     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
@@ -130,15 +139,15 @@ Reference path:
                          (clock axi_clk rise edge)    0.000     0.000 r  
     GTYE4_CHANNEL_X1Y35  GTYE4_CHANNEL                0.000     0.000 r  dma/inst/pcie4_ip_i/inst/pcie_dma_pcie4_ip_gt_top_i/diablo_gt.diablo_gt_phy_wrapper/gt_wizard.gtwizard_top_i/pcie_dma_pcie4_ip_gt_i/inst/gen_gtwizard_gtye4_top.pcie_dma_pcie4_ip_gt_gtwizard_gtye4_inst/gen_gtwizard_gtye4.gen_channel_container[32].gen_enabled_channel.gtye4_channel_wrapper_inst/channel_inst/gtye4_channel_gen.gen_gtye4_channel_inst[0].GTYE4_CHANNEL_PRIM_INST/TXOUTCLK
                          net (fo=6, routed)           0.078     0.078    dma/inst/pcie4_ip_i/inst/pcie_dma_pcie4_ip_gt_top_i/diablo_gt.diablo_gt_phy_wrapper/phy_clk_i/CLK_TXOUTCLK
-    BUFG_GT_X1Y204       BUFG_GT (Prop_BUFG_GT_I_O)
+    BUFG_GT_X1Y206       BUFG_GT (Prop_BUFG_GT_I_O)
                                                       0.114     0.192 r  dma/inst/pcie4_ip_i/inst/pcie_dma_pcie4_ip_gt_top_i/diablo_gt.diablo_gt_phy_wrapper/phy_clk_i/bufg_gt_userclk/O
-    X4Y6 (CLOCK_ROOT)    net (fo=12633, routed)       1.958     2.150    control_bridge/CLK
-    SLICE_X157Y401       FDRE                                         r  control_bridge/pattern_low_axi_reg[4]/C
+    X4Y6 (CLOCK_ROOT)    net (fo=12680, routed)       1.953     2.145    control_bridge/axi_clk
+    SLICE_X160Y386       FDRE                                         r  control_bridge/pattern_low_axi_reg[8]/C
   -------------------------------------------------------------------    -------------------
-    SLICE_X157Y401       FDRE (Prop_EFF_SLICEL_C_Q)
-                                                      0.059     2.209 r  control_bridge/pattern_low_axi_reg[4]/Q
-                         net (fo=3, routed)           0.269     2.477    control_bridge/pattern_low_axi_reg_n_0_[4]
-    SLICE_X157Y407       FDRE                                         r  control_bridge/pattern_low_meta_reg[4]/D
+    SLICE_X160Y386       FDRE (Prop_GFF_SLICEL_C_Q)
+                                                      0.059     2.204 r  control_bridge/pattern_low_axi_reg[8]/Q
+                         net (fo=3, routed)           0.208     2.412    control_bridge/pattern_low_axi_reg_n_0_[8]
+    SLICE_X160Y396       FDRE                                         r  control_bridge/pattern_low_meta_reg[8]/D
   -------------------------------------------------------------------    -------------------
 
                          (clock init_refclk rise edge)
@@ -153,45 +162,157 @@ Reference path:
                          net (fo=1, routed)           0.335     1.012    init_raw
     BUFGCE_X0Y52         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
                                                       0.028     1.040 r  init_global/O
-    X4Y7 (CLOCK_ROOT)    net (fo=9034, routed)        3.464     4.504    control_bridge/init_clk
+    X4Y7 (CLOCK_ROOT)    net (fo=9119, routed)        3.465     4.505    control_bridge/init_clk
     SLR Crossing[0->1]   
-    SLICE_X157Y407       FDRE                                         r  control_bridge/pattern_low_meta_reg[4]/C
-                         clock pessimism              0.000     4.504    
-    SLICE_X157Y407       FDRE (Hold_CFF2_SLICEL_C_D)
-                                                      0.062     4.566    control_bridge/pattern_low_meta_reg[4]
+    SLICE_X160Y396       FDRE                                         r  control_bridge/pattern_low_meta_reg[8]/C
+                         clock pessimism              0.000     4.505    
+    SLICE_X160Y396       FDRE (Hold_GFF2_SLICEL_C_D)
+                                                      0.062     4.567    control_bridge/pattern_low_meta_reg[8]
   -------------------------------------------------------------------
-                         data arrival                           2.477    
-                         clock arrival                          4.566    
+                         data arrival                           2.412    
+                         clock arrival                          4.567    
   -------------------------------------------------------------------
-                         relative delay                        -2.089    
+                         relative delay                        -2.155    
 
 
 
 Id: 2
+set_bus_skew -from [get_cells -hier -regexp {.*driver_config_axi_reg\[[0-9]+\].*}] -to [get_cells -hier -regexp {.*driver_config_meta_reg\[[0-9]+\].*}] 3.000
+Requirement: 3.000ns
+Endpoints: 12
+
+From Clock            To Clock              Endpoint Pin                    Reference Pin                   Corner  Actual(ns)  Slack(ns)
+--------------------  --------------------  ------------------------------  ------------------------------  ------  ----------  ---------
+axi_clk               init_refclk           control_bridge/driver_config_meta_reg[3]/D
+                                                                            control_bridge/driver_config_meta_reg[1]/D
+                                                                                                            Slow         0.664      2.336
+
+
+Slack (MET) :             2.336ns  (requirement - actual skew)
+  Endpoint Source:        control_bridge/driver_config_axi_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by axi_clk)
+  Endpoint Destination:   control_bridge/driver_config_meta_reg[3]/D
+                            (rising edge-triggered cell FDRE clocked by init_refclk)
+  Reference Source:       control_bridge/driver_config_axi_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by axi_clk)
+  Reference Destination:  control_bridge/driver_config_meta_reg[1]/D
+                            (rising edge-triggered cell FDRE clocked by init_refclk)
+  Path Type:              Bus Skew (Max at Slow Process Corner)
+  Requirement:            3.000ns
+  Endpoint Relative Delay:   -0.764ns
+  Reference Relative Delay:  -2.042ns
+  Relative CRPR:              0.614ns
+  Actual Bus Skew:            0.664ns  (Endpoint Relative Delay - Reference Relative Delay - Relative CRPR)
+
+Endpoint path:
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock axi_clk rise edge)    0.000     0.000 r  
+    GTYE4_CHANNEL_X1Y35  GTYE4_CHANNEL                0.000     0.000 r  dma/inst/pcie4_ip_i/inst/pcie_dma_pcie4_ip_gt_top_i/diablo_gt.diablo_gt_phy_wrapper/gt_wizard.gtwizard_top_i/pcie_dma_pcie4_ip_gt_i/inst/gen_gtwizard_gtye4_top.pcie_dma_pcie4_ip_gt_gtwizard_gtye4_inst/gen_gtwizard_gtye4.gen_channel_container[32].gen_enabled_channel.gtye4_channel_wrapper_inst/channel_inst/gtye4_channel_gen.gen_gtye4_channel_inst[0].GTYE4_CHANNEL_PRIM_INST/TXOUTCLK
+                         net (fo=6, routed)           0.085     0.085    dma/inst/pcie4_ip_i/inst/pcie_dma_pcie4_ip_gt_top_i/diablo_gt.diablo_gt_phy_wrapper/phy_clk_i/CLK_TXOUTCLK
+    BUFG_GT_X1Y206       BUFG_GT (Prop_BUFG_GT_I_O)
+                                                      0.130     0.215 r  dma/inst/pcie4_ip_i/inst/pcie_dma_pcie4_ip_gt_top_i/diablo_gt.diablo_gt_phy_wrapper/phy_clk_i/bufg_gt_userclk/O
+    X4Y6 (CLOCK_ROOT)    net (fo=12680, routed)       2.228     2.443    control_bridge/axi_clk
+    SLICE_X162Y383       FDRE                                         r  control_bridge/driver_config_axi_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X162Y383       FDRE (Prop_CFF_SLICEL_C_Q)
+                                                      0.079     2.522 r  control_bridge/driver_config_axi_reg[3]/Q
+                         net (fo=3, routed)           0.727     3.249    control_bridge/driver_config_axi[3]
+    SLICE_X164Y384       FDRE                                         r  control_bridge/driver_config_meta_reg[3]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock init_refclk rise edge)
+                                                      0.000     0.000 r  
+    BA34                                              0.000     0.000 r  init_clk_p (IN)
+                         net (fo=0)                   0.079     0.079    init_input/I
+    HPIOBDIFFINBUF_X0Y60 DIFFINBUF (Prop_DIFFINBUF_HPIOBDIFFINBUF_DIFF_IN_P_O)
+                                                      0.431     0.510 r  init_input/DIFFINBUF_INST/O
+                         net (fo=1, routed)           0.040     0.550    init_input/OUT
+    BA34                 IBUFCTRL (Prop_IBUFCTRL_HPIOB_M_I_O)
+                                                      0.000     0.550 r  init_input/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.297     0.847    init_raw
+    BUFGCE_X0Y52         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.024     0.871 r  init_global/O
+    X4Y7 (CLOCK_ROOT)    net (fo=9119, routed)        3.117     3.988    control_bridge/init_clk
+    SLR Crossing[0->1]   
+    SLICE_X164Y384       FDRE                                         r  control_bridge/driver_config_meta_reg[3]/C
+                         clock pessimism              0.000     3.988    
+    SLICE_X164Y384       FDRE (Setup_DFF2_SLICEL_C_D)
+                                                      0.025     4.013    control_bridge/driver_config_meta_reg[3]
+  -------------------------------------------------------------------
+                         data arrival                           3.249    
+                         clock arrival                          4.013    
+  -------------------------------------------------------------------
+                         relative delay                        -0.764    
+
+Reference path:
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock axi_clk rise edge)    0.000     0.000 r  
+    GTYE4_CHANNEL_X1Y35  GTYE4_CHANNEL                0.000     0.000 r  dma/inst/pcie4_ip_i/inst/pcie_dma_pcie4_ip_gt_top_i/diablo_gt.diablo_gt_phy_wrapper/gt_wizard.gtwizard_top_i/pcie_dma_pcie4_ip_gt_i/inst/gen_gtwizard_gtye4_top.pcie_dma_pcie4_ip_gt_gtwizard_gtye4_inst/gen_gtwizard_gtye4.gen_channel_container[32].gen_enabled_channel.gtye4_channel_wrapper_inst/channel_inst/gtye4_channel_gen.gen_gtye4_channel_inst[0].GTYE4_CHANNEL_PRIM_INST/TXOUTCLK
+                         net (fo=6, routed)           0.078     0.078    dma/inst/pcie4_ip_i/inst/pcie_dma_pcie4_ip_gt_top_i/diablo_gt.diablo_gt_phy_wrapper/phy_clk_i/CLK_TXOUTCLK
+    BUFG_GT_X1Y206       BUFG_GT (Prop_BUFG_GT_I_O)
+                                                      0.114     0.192 r  dma/inst/pcie4_ip_i/inst/pcie_dma_pcie4_ip_gt_top_i/diablo_gt.diablo_gt_phy_wrapper/phy_clk_i/bufg_gt_userclk/O
+    X4Y6 (CLOCK_ROOT)    net (fo=12680, routed)       1.978     2.170    control_bridge/axi_clk
+    SLICE_X163Y383       FDRE                                         r  control_bridge/driver_config_axi_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X163Y383       FDRE (Prop_BFF_SLICEM_C_Q)
+                                                      0.058     2.228 r  control_bridge/driver_config_axi_reg[1]/Q
+                         net (fo=3, routed)           0.306     2.534    control_bridge/driver_config_axi[1]
+    SLICE_X166Y383       FDRE                                         r  control_bridge/driver_config_meta_reg[1]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock init_refclk rise edge)
+                                                      0.000     0.000 r  
+    BA34                                              0.000     0.000 r  init_clk_p (IN)
+                         net (fo=0)                   0.100     0.100    init_input/I
+    HPIOBDIFFINBUF_X0Y60 DIFFINBUF (Prop_DIFFINBUF_HPIOBDIFFINBUF_DIFF_IN_P_O)
+                                                      0.527     0.627 r  init_input/DIFFINBUF_INST/O
+                         net (fo=1, routed)           0.050     0.677    init_input/OUT
+    BA34                 IBUFCTRL (Prop_IBUFCTRL_HPIOB_M_I_O)
+                                                      0.000     0.677 r  init_input/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.335     1.012    init_raw
+    BUFGCE_X0Y52         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.028     1.040 r  init_global/O
+    X4Y7 (CLOCK_ROOT)    net (fo=9119, routed)        3.476     4.516    control_bridge/init_clk
+    SLR Crossing[0->1]   
+    SLICE_X166Y383       FDRE                                         r  control_bridge/driver_config_meta_reg[1]/C
+                         clock pessimism              0.000     4.516    
+    SLICE_X166Y383       FDRE (Hold_DFF2_SLICEM_C_D)
+                                                      0.061     4.577    control_bridge/driver_config_meta_reg[1]
+  -------------------------------------------------------------------
+                         data arrival                           2.534    
+                         clock arrival                          4.577    
+  -------------------------------------------------------------------
+                         relative delay                        -2.042    
+
+
+
+Id: 3
 set_bus_skew -from [get_cells -hier -regexp {.*(pattern_hold_low|pattern_hold_high)_reg\[[0-9]+\].*}] -to [get_cells -hier -regexp {.*(tx_config_low|tx_config_high)_reg\[[0-9]+\].*}] 2.000
 Requirement: 2.000ns
 Endpoints: 32
 
 From Clock            To Clock              Endpoint Pin                    Reference Pin                   Corner  Actual(ns)  Slack(ns)
 --------------------  --------------------  ------------------------------  ------------------------------  ------  ----------  ---------
-init_refclk           tx_userclk2           tx_config_low_reg[15]/D         tx_config_high_reg[1]/D         Slow         0.738      1.262
+init_refclk           tx_userclk2           tx_config_low_reg[8]/D          tx_config_high_reg[9]/D         Slow         0.556      1.444
 
 
-Slack (MET) :             1.262ns  (requirement - actual skew)
-  Endpoint Source:        pattern_hold_low_reg[15]/C
+Slack (MET) :             1.444ns  (requirement - actual skew)
+  Endpoint Source:        pattern_hold_low_reg[8]/C
                             (rising edge-triggered cell FDRE clocked by init_refclk)
-  Endpoint Destination:   tx_config_low_reg[15]/D
+  Endpoint Destination:   tx_config_low_reg[8]/D
                             (rising edge-triggered cell FDRE clocked by tx_userclk2)
-  Reference Source:       pattern_hold_high_reg[1]/C
+  Reference Source:       pattern_hold_high_reg[9]/C
                             (rising edge-triggered cell FDRE clocked by init_refclk)
-  Reference Destination:  tx_config_high_reg[1]/D
+  Reference Destination:  tx_config_high_reg[9]/D
                             (rising edge-triggered cell FDRE clocked by tx_userclk2)
   Path Type:              Bus Skew (Max at Slow Process Corner)
   Requirement:            2.000ns
-  Endpoint Relative Delay:    3.272ns
-  Reference Relative Delay:   1.874ns
-  Relative CRPR:              0.660ns
-  Actual Bus Skew:            0.738ns  (Endpoint Relative Delay - Reference Relative Delay - Relative CRPR)
+  Endpoint Relative Delay:    2.889ns
+  Reference Relative Delay:   1.606ns
+  Relative CRPR:              0.727ns
+  Actual Bus Skew:            0.556ns  (Endpoint Relative Delay - Reference Relative Delay - Relative CRPR)
 
 Endpoint path:
     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
@@ -208,32 +329,32 @@ Endpoint path:
                          net (fo=1, routed)           0.335     1.012    init_raw
     BUFGCE_X0Y52         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
                                                       0.028     1.040 r  init_global/O
-    X4Y7 (CLOCK_ROOT)    net (fo=9034, routed)        3.430     4.470    init_clk
+    X4Y7 (CLOCK_ROOT)    net (fo=9119, routed)        3.459     4.499    init_clk
     SLR Crossing[0->1]   
-    SLICE_X157Y447       FDRE                                         r  pattern_hold_low_reg[15]/C
+    SLICE_X159Y444       FDRE                                         r  pattern_hold_low_reg[8]/C
   -------------------------------------------------------------------    -------------------
-    SLICE_X157Y447       FDRE (Prop_BFF2_SLICEL_C_Q)
-                                                      0.080     4.550 r  pattern_hold_low_reg[15]/Q
-                         net (fo=1, routed)           0.798     5.348    pattern_hold_low[15]
-    SLICE_X155Y468       FDRE                                         r  tx_config_low_reg[15]/D
+    SLICE_X159Y444       FDRE (Prop_DFF2_SLICEL_C_Q)
+                                                      0.081     4.580 r  pattern_hold_low_reg[8]/Q
+                         net (fo=1, routed)           0.617     5.197    pattern_hold_low[8]
+    SLICE_X158Y464       FDRE                                         r  tx_config_low_reg[8]/D
   -------------------------------------------------------------------    -------------------
 
                          (clock tx_userclk2 rise edge)
                                                       0.000     0.000 r  
     GTYE4_CHANNEL_X1Y36  GTYE4_CHANNEL                0.000     0.000 r  raw_transmitter/inst/gen_gtwizard_gtye4_top.qcs_raw_gty_tx_diag_gtwizard_gtye4_inst/gen_gtwizard_gtye4.gen_channel_container[33].gen_enabled_channel.gtye4_channel_wrapper_inst/channel_inst/gtye4_channel_gen.gen_gtye4_channel_inst[0].GTYE4_CHANNEL_PRIM_INST/TXOUTCLK
                          net (fo=3, routed)           0.078     0.078    raw_transmitter/inst/gen_gtwizard_gtye4_top.qcs_raw_gty_tx_diag_gtwizard_gtye4_inst/gen_gtwizard_gtye4.gen_tx_user_clocking_internal.gen_single_instance.gtwiz_userclk_tx_inst/gtwiz_userclk_tx_srcclk_out[0]
-    BUFG_GT_X1Y225       BUFG_GT (Prop_BUFG_GT_I_O)
+    BUFG_GT_X1Y219       BUFG_GT (Prop_BUFG_GT_I_O)
                                                       0.114     0.192 r  raw_transmitter/inst/gen_gtwizard_gtye4_top.qcs_raw_gty_tx_diag_gtwizard_gtye4_inst/gen_gtwizard_gtye4.gen_tx_user_clocking_internal.gen_single_instance.gtwiz_userclk_tx_inst/gen_gtwiz_userclk_tx_main.bufg_gt_usrclk2_inst/O
-    X4Y9 (CLOCK_ROOT)    net (fo=4789, routed)        1.859     2.051    tx_userclk2
-    SLICE_X155Y468       FDRE                                         r  tx_config_low_reg[15]/C
-                         clock pessimism              0.000     2.051    
-    SLICE_X155Y468       FDRE (Setup_AFF_SLICEL_C_D)
-                                                      0.025     2.076    tx_config_low_reg[15]
+    X4Y9 (CLOCK_ROOT)    net (fo=4804, routed)        2.091     2.283    tx_userclk2
+    SLICE_X158Y464       FDRE                                         r  tx_config_low_reg[8]/C
+                         clock pessimism              0.000     2.283    
+    SLICE_X158Y464       FDRE (Setup_BFF_SLICEM_C_D)
+                                                      0.025     2.308    tx_config_low_reg[8]
   -------------------------------------------------------------------
-                         data arrival                           5.348    
-                         clock arrival                          2.076    
+                         data arrival                           5.197    
+                         clock arrival                          2.308    
   -------------------------------------------------------------------
-                         relative delay                         3.272    
+                         relative delay                         2.889    
 
 Reference path:
     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
@@ -250,60 +371,284 @@ Reference path:
                          net (fo=1, routed)           0.297     0.847    init_raw
     BUFGCE_X0Y52         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
                                                       0.024     0.871 r  init_global/O
-    X4Y7 (CLOCK_ROOT)    net (fo=9034, routed)        3.084     3.954    init_clk
+    X4Y7 (CLOCK_ROOT)    net (fo=9119, routed)        3.092     3.962    init_clk
     SLR Crossing[0->1]   
-    SLICE_X157Y448       FDRE                                         r  pattern_hold_high_reg[1]/C
+    SLICE_X159Y445       FDRE                                         r  pattern_hold_high_reg[9]/C
   -------------------------------------------------------------------    -------------------
-    SLICE_X157Y448       FDRE (Prop_AFF2_SLICEL_C_Q)
-                                                      0.060     4.014 r  pattern_hold_high_reg[1]/Q
-                         net (fo=1, routed)           0.263     4.277    pattern_hold_high[1]
-    SLICE_X157Y469       FDRE                                         r  tx_config_high_reg[1]/D
+    SLICE_X159Y445       FDRE (Prop_HFF_SLICEL_C_Q)
+                                                      0.058     4.020 r  pattern_hold_high_reg[9]/Q
+                         net (fo=1, routed)           0.220     4.240    pattern_hold_high[9]
+    SLICE_X159Y462       FDRE                                         r  tx_config_high_reg[9]/D
   -------------------------------------------------------------------    -------------------
 
                          (clock tx_userclk2 rise edge)
                                                       0.000     0.000 r  
     GTYE4_CHANNEL_X1Y36  GTYE4_CHANNEL                0.000     0.000 r  raw_transmitter/inst/gen_gtwizard_gtye4_top.qcs_raw_gty_tx_diag_gtwizard_gtye4_inst/gen_gtwizard_gtye4.gen_channel_container[33].gen_enabled_channel.gtye4_channel_wrapper_inst/channel_inst/gtye4_channel_gen.gen_gtye4_channel_inst[0].GTYE4_CHANNEL_PRIM_INST/TXOUTCLK
                          net (fo=3, routed)           0.085     0.085    raw_transmitter/inst/gen_gtwizard_gtye4_top.qcs_raw_gty_tx_diag_gtwizard_gtye4_inst/gen_gtwizard_gtye4.gen_tx_user_clocking_internal.gen_single_instance.gtwiz_userclk_tx_inst/gtwiz_userclk_tx_srcclk_out[0]
-    BUFG_GT_X1Y225       BUFG_GT (Prop_BUFG_GT_I_O)
+    BUFG_GT_X1Y219       BUFG_GT (Prop_BUFG_GT_I_O)
                                                       0.130     0.215 r  raw_transmitter/inst/gen_gtwizard_gtye4_top.qcs_raw_gty_tx_diag_gtwizard_gtye4_inst/gen_gtwizard_gtye4.gen_tx_user_clocking_internal.gen_single_instance.gtwiz_userclk_tx_inst/gen_gtwiz_userclk_tx_main.bufg_gt_usrclk2_inst/O
-    X4Y9 (CLOCK_ROOT)    net (fo=4789, routed)        2.126     2.341    tx_userclk2
-    SLICE_X157Y469       FDRE                                         r  tx_config_high_reg[1]/C
-                         clock pessimism              0.000     2.341    
-    SLICE_X157Y469       FDRE (Hold_EFF2_SLICEL_C_D)
-                                                      0.062     2.403    tx_config_high_reg[1]
+    X4Y9 (CLOCK_ROOT)    net (fo=4804, routed)        2.359     2.574    tx_userclk2
+    SLICE_X159Y462       FDRE                                         r  tx_config_high_reg[9]/C
+                         clock pessimism              0.000     2.574    
+    SLICE_X159Y462       FDRE (Hold_HFF_SLICEL_C_D)
+                                                      0.060     2.634    tx_config_high_reg[9]
   -------------------------------------------------------------------
-                         data arrival                           4.277    
-                         clock arrival                          2.403    
+                         data arrival                           4.240    
+                         clock arrival                          2.634    
   -------------------------------------------------------------------
-                         relative delay                         1.874    
+                         relative delay                         1.606    
 
 
 
-Id: 3
+Id: 4
+set_bus_skew -from [get_cells -hier -regexp {.*driver_hold_(diffctrl|maincursor)_reg\[[0-9]+\].*}] -to [get_cells -hier -regexp {.*tx_driver_(diffctrl|maincursor)_reg\[[0-9]+\].*}] 2.000
+Requirement: 2.000ns
+Endpoints: 12
+
+From Clock            To Clock              Endpoint Pin                    Reference Pin                   Corner  Actual(ns)  Slack(ns)
+--------------------  --------------------  ------------------------------  ------------------------------  ------  ----------  ---------
+init_refclk           tx_userclk2           tx_driver_diffctrl_reg[3]/D     tx_driver_maincursor_reg[4]/D   Slow         0.500      1.500
+
+
+Slack (MET) :             1.500ns  (requirement - actual skew)
+  Endpoint Source:        driver_hold_diffctrl_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by init_refclk)
+  Endpoint Destination:   tx_driver_diffctrl_reg[3]/D
+                            (rising edge-triggered cell FDRE clocked by tx_userclk2)
+  Reference Source:       driver_hold_maincursor_reg[4]/C
+                            (rising edge-triggered cell FDRE clocked by init_refclk)
+  Reference Destination:  tx_driver_maincursor_reg[4]/D
+                            (rising edge-triggered cell FDRE clocked by tx_userclk2)
+  Path Type:              Bus Skew (Max at Slow Process Corner)
+  Requirement:            2.000ns
+  Endpoint Relative Delay:    2.793ns
+  Reference Relative Delay:   1.585ns
+  Relative CRPR:              0.707ns
+  Actual Bus Skew:            0.500ns  (Endpoint Relative Delay - Reference Relative Delay - Relative CRPR)
+
+Endpoint path:
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock init_refclk rise edge)
+                                                      0.000     0.000 r  
+    BA34                                              0.000     0.000 r  init_clk_p (IN)
+                         net (fo=0)                   0.100     0.100    init_input/I
+    HPIOBDIFFINBUF_X0Y60 DIFFINBUF (Prop_DIFFINBUF_HPIOBDIFFINBUF_DIFF_IN_P_O)
+                                                      0.527     0.627 r  init_input/DIFFINBUF_INST/O
+                         net (fo=1, routed)           0.050     0.677    init_input/OUT
+    BA34                 IBUFCTRL (Prop_IBUFCTRL_HPIOB_M_I_O)
+                                                      0.000     0.677 r  init_input/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.335     1.012    init_raw
+    BUFGCE_X0Y52         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.028     1.040 r  init_global/O
+    X4Y7 (CLOCK_ROOT)    net (fo=9119, routed)        3.476     4.516    init_clk
+    SLR Crossing[0->1]   
+    SLICE_X164Y384       FDRE                                         r  driver_hold_diffctrl_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X164Y384       FDRE (Prop_DFF_SLICEL_C_Q)
+                                                      0.079     4.595 r  driver_hold_diffctrl_reg[3]/Q
+                         net (fo=2, routed)           0.528     5.123    driver_hold_diffctrl[3]
+    SLICE_X166Y384       FDRE                                         r  tx_driver_diffctrl_reg[3]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock tx_userclk2 rise edge)
+                                                      0.000     0.000 r  
+    GTYE4_CHANNEL_X1Y36  GTYE4_CHANNEL                0.000     0.000 r  raw_transmitter/inst/gen_gtwizard_gtye4_top.qcs_raw_gty_tx_diag_gtwizard_gtye4_inst/gen_gtwizard_gtye4.gen_channel_container[33].gen_enabled_channel.gtye4_channel_wrapper_inst/channel_inst/gtye4_channel_gen.gen_gtye4_channel_inst[0].GTYE4_CHANNEL_PRIM_INST/TXOUTCLK
+                         net (fo=3, routed)           0.078     0.078    raw_transmitter/inst/gen_gtwizard_gtye4_top.qcs_raw_gty_tx_diag_gtwizard_gtye4_inst/gen_gtwizard_gtye4.gen_tx_user_clocking_internal.gen_single_instance.gtwiz_userclk_tx_inst/gtwiz_userclk_tx_srcclk_out[0]
+    BUFG_GT_X1Y219       BUFG_GT (Prop_BUFG_GT_I_O)
+                                                      0.114     0.192 r  raw_transmitter/inst/gen_gtwizard_gtye4_top.qcs_raw_gty_tx_diag_gtwizard_gtye4_inst/gen_gtwizard_gtye4.gen_tx_user_clocking_internal.gen_single_instance.gtwiz_userclk_tx_inst/gen_gtwiz_userclk_tx_main.bufg_gt_usrclk2_inst/O
+    X4Y9 (CLOCK_ROOT)    net (fo=4804, routed)        2.114     2.306    tx_userclk2
+    SLICE_X166Y384       FDRE                                         r  tx_driver_diffctrl_reg[3]/C
+                         clock pessimism              0.000     2.306    
+    SLICE_X166Y384       FDRE (Setup_FFF_SLICEM_C_D)
+                                                      0.025     2.331    tx_driver_diffctrl_reg[3]
+  -------------------------------------------------------------------
+                         data arrival                           5.123    
+                         clock arrival                          2.331    
+  -------------------------------------------------------------------
+                         relative delay                         2.793    
+
+Reference path:
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock init_refclk rise edge)
+                                                      0.000     0.000 r  
+    BA34                                              0.000     0.000 r  init_clk_p (IN)
+                         net (fo=0)                   0.079     0.079    init_input/I
+    HPIOBDIFFINBUF_X0Y60 DIFFINBUF (Prop_DIFFINBUF_HPIOBDIFFINBUF_DIFF_IN_P_O)
+                                                      0.431     0.510 r  init_input/DIFFINBUF_INST/O
+                         net (fo=1, routed)           0.040     0.550    init_input/OUT
+    BA34                 IBUFCTRL (Prop_IBUFCTRL_HPIOB_M_I_O)
+                                                      0.000     0.550 r  init_input/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.297     0.847    init_raw
+    BUFGCE_X0Y52         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.024     0.871 r  init_global/O
+    X4Y7 (CLOCK_ROOT)    net (fo=9119, routed)        3.123     3.993    init_clk
+    SLR Crossing[0->1]   
+    SLICE_X166Y381       FDRE                                         r  driver_hold_maincursor_reg[4]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X166Y381       FDRE (Prop_BFF_SLICEM_C_Q)
+                                                      0.058     4.051 r  driver_hold_maincursor_reg[4]/Q
+                         net (fo=2, routed)           0.184     4.235    driver_hold_maincursor[4]
+    SLICE_X166Y384       FDRE                                         r  tx_driver_maincursor_reg[4]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock tx_userclk2 rise edge)
+                                                      0.000     0.000 r  
+    GTYE4_CHANNEL_X1Y36  GTYE4_CHANNEL                0.000     0.000 r  raw_transmitter/inst/gen_gtwizard_gtye4_top.qcs_raw_gty_tx_diag_gtwizard_gtye4_inst/gen_gtwizard_gtye4.gen_channel_container[33].gen_enabled_channel.gtye4_channel_wrapper_inst/channel_inst/gtye4_channel_gen.gen_gtye4_channel_inst[0].GTYE4_CHANNEL_PRIM_INST/TXOUTCLK
+                         net (fo=3, routed)           0.085     0.085    raw_transmitter/inst/gen_gtwizard_gtye4_top.qcs_raw_gty_tx_diag_gtwizard_gtye4_inst/gen_gtwizard_gtye4.gen_tx_user_clocking_internal.gen_single_instance.gtwiz_userclk_tx_inst/gtwiz_userclk_tx_srcclk_out[0]
+    BUFG_GT_X1Y219       BUFG_GT (Prop_BUFG_GT_I_O)
+                                                      0.130     0.215 r  raw_transmitter/inst/gen_gtwizard_gtye4_top.qcs_raw_gty_tx_diag_gtwizard_gtye4_inst/gen_gtwizard_gtye4.gen_tx_user_clocking_internal.gen_single_instance.gtwiz_userclk_tx_inst/gen_gtwiz_userclk_tx_main.bufg_gt_usrclk2_inst/O
+    X4Y9 (CLOCK_ROOT)    net (fo=4804, routed)        2.373     2.588    tx_userclk2
+    SLICE_X166Y384       FDRE                                         r  tx_driver_maincursor_reg[4]/C
+                         clock pessimism              0.000     2.588    
+    SLICE_X166Y384       FDRE (Hold_GFF2_SLICEM_C_D)
+                                                      0.062     2.650    tx_driver_maincursor_reg[4]
+  -------------------------------------------------------------------
+                         data arrival                           4.235    
+                         clock arrival                          2.650    
+  -------------------------------------------------------------------
+                         relative delay                         1.585    
+
+
+
+Id: 5
+set_bus_skew -from [get_cells -hier -regexp {.*driver_applied_config_init_reg\[[0-9]+\].*}] -to [get_cells -hier -regexp {.*driver_applied_meta_axi_reg\[[0-9]+\].*}] 3.000
+Requirement: 3.000ns
+Endpoints: 12
+
+From Clock            To Clock              Endpoint Pin                    Reference Pin                   Corner  Actual(ns)  Slack(ns)
+--------------------  --------------------  ------------------------------  ------------------------------  ------  ----------  ---------
+init_refclk           axi_clk               control_bridge/driver_applied_meta_axi_reg[8]/D
+                                                                            control_bridge/driver_applied_meta_axi_reg[4]/D
+                                                                                                            Slow         0.660      2.340
+
+
+Slack (MET) :             2.340ns  (requirement - actual skew)
+  Endpoint Source:        control_bridge/driver_applied_config_init_reg[8]/C
+                            (rising edge-triggered cell FDRE clocked by init_refclk)
+  Endpoint Destination:   control_bridge/driver_applied_meta_axi_reg[8]/D
+                            (rising edge-triggered cell FDRE clocked by axi_clk)
+  Reference Source:       control_bridge/driver_applied_config_init_reg[4]/C
+                            (rising edge-triggered cell FDSE clocked by init_refclk)
+  Reference Destination:  control_bridge/driver_applied_meta_axi_reg[4]/D
+                            (rising edge-triggered cell FDRE clocked by axi_clk)
+  Path Type:              Bus Skew (Max at Slow Process Corner)
+  Requirement:            3.000ns
+  Endpoint Relative Delay:    2.971ns
+  Reference Relative Delay:   1.697ns
+  Relative CRPR:              0.614ns
+  Actual Bus Skew:            0.660ns  (Endpoint Relative Delay - Reference Relative Delay - Relative CRPR)
+
+Endpoint path:
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock init_refclk rise edge)
+                                                      0.000     0.000 r  
+    BA34                                              0.000     0.000 r  init_clk_p (IN)
+                         net (fo=0)                   0.100     0.100    init_input/I
+    HPIOBDIFFINBUF_X0Y60 DIFFINBUF (Prop_DIFFINBUF_HPIOBDIFFINBUF_DIFF_IN_P_O)
+                                                      0.527     0.627 r  init_input/DIFFINBUF_INST/O
+                         net (fo=1, routed)           0.050     0.677    init_input/OUT
+    BA34                 IBUFCTRL (Prop_IBUFCTRL_HPIOB_M_I_O)
+                                                      0.000     0.677 r  init_input/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.335     1.012    init_raw
+    BUFGCE_X0Y52         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.028     1.040 r  init_global/O
+    X4Y7 (CLOCK_ROOT)    net (fo=9119, routed)        3.476     4.516    control_bridge/init_clk
+    SLR Crossing[0->1]   
+    SLICE_X166Y381       FDRE                                         r  control_bridge/driver_applied_config_init_reg[8]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X166Y381       FDRE (Prop_EFF2_SLICEM_C_Q)
+                                                      0.079     4.595 r  control_bridge/driver_applied_config_init_reg[8]/Q
+                         net (fo=1, routed)           0.558     5.153    control_bridge/driver_applied_config_init[8]
+    SLICE_X162Y381       FDRE                                         r  control_bridge/driver_applied_meta_axi_reg[8]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock axi_clk rise edge)    0.000     0.000 r  
+    GTYE4_CHANNEL_X1Y35  GTYE4_CHANNEL                0.000     0.000 r  dma/inst/pcie4_ip_i/inst/pcie_dma_pcie4_ip_gt_top_i/diablo_gt.diablo_gt_phy_wrapper/gt_wizard.gtwizard_top_i/pcie_dma_pcie4_ip_gt_i/inst/gen_gtwizard_gtye4_top.pcie_dma_pcie4_ip_gt_gtwizard_gtye4_inst/gen_gtwizard_gtye4.gen_channel_container[32].gen_enabled_channel.gtye4_channel_wrapper_inst/channel_inst/gtye4_channel_gen.gen_gtye4_channel_inst[0].GTYE4_CHANNEL_PRIM_INST/TXOUTCLK
+                         net (fo=6, routed)           0.078     0.078    dma/inst/pcie4_ip_i/inst/pcie_dma_pcie4_ip_gt_top_i/diablo_gt.diablo_gt_phy_wrapper/phy_clk_i/CLK_TXOUTCLK
+    BUFG_GT_X1Y206       BUFG_GT (Prop_BUFG_GT_I_O)
+                                                      0.114     0.192 r  dma/inst/pcie4_ip_i/inst/pcie_dma_pcie4_ip_gt_top_i/diablo_gt.diablo_gt_phy_wrapper/phy_clk_i/bufg_gt_userclk/O
+    X4Y6 (CLOCK_ROOT)    net (fo=12680, routed)       1.965     2.157    control_bridge/axi_clk
+    SLICE_X162Y381       FDRE                                         r  control_bridge/driver_applied_meta_axi_reg[8]/C
+                         clock pessimism              0.000     2.157    
+    SLICE_X162Y381       FDRE (Setup_GFF2_SLICEL_C_D)
+                                                      0.025     2.182    control_bridge/driver_applied_meta_axi_reg[8]
+  -------------------------------------------------------------------
+                         data arrival                           5.153    
+                         clock arrival                          2.182    
+  -------------------------------------------------------------------
+                         relative delay                         2.971    
+
+Reference path:
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock init_refclk rise edge)
+                                                      0.000     0.000 r  
+    BA34                                              0.000     0.000 r  init_clk_p (IN)
+                         net (fo=0)                   0.079     0.079    init_input/I
+    HPIOBDIFFINBUF_X0Y60 DIFFINBUF (Prop_DIFFINBUF_HPIOBDIFFINBUF_DIFF_IN_P_O)
+                                                      0.431     0.510 r  init_input/DIFFINBUF_INST/O
+                         net (fo=1, routed)           0.040     0.550    init_input/OUT
+    BA34                 IBUFCTRL (Prop_IBUFCTRL_HPIOB_M_I_O)
+                                                      0.000     0.550 r  init_input/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.297     0.847    init_raw
+    BUFGCE_X0Y52         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.024     0.871 r  init_global/O
+    X4Y7 (CLOCK_ROOT)    net (fo=9119, routed)        3.119     3.989    control_bridge/init_clk
+    SLR Crossing[0->1]   
+    SLICE_X165Y383       FDSE                                         r  control_bridge/driver_applied_config_init_reg[4]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X165Y383       FDSE (Prop_GFF2_SLICEM_C_Q)
+                                                      0.060     4.049 r  control_bridge/driver_applied_config_init_reg[4]/Q
+                         net (fo=1, routed)           0.164     4.213    control_bridge/driver_applied_config_init[4]
+    SLICE_X163Y383       FDRE                                         r  control_bridge/driver_applied_meta_axi_reg[4]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock axi_clk rise edge)    0.000     0.000 r  
+    GTYE4_CHANNEL_X1Y35  GTYE4_CHANNEL                0.000     0.000 r  dma/inst/pcie4_ip_i/inst/pcie_dma_pcie4_ip_gt_top_i/diablo_gt.diablo_gt_phy_wrapper/gt_wizard.gtwizard_top_i/pcie_dma_pcie4_ip_gt_i/inst/gen_gtwizard_gtye4_top.pcie_dma_pcie4_ip_gt_gtwizard_gtye4_inst/gen_gtwizard_gtye4.gen_channel_container[32].gen_enabled_channel.gtye4_channel_wrapper_inst/channel_inst/gtye4_channel_gen.gen_gtye4_channel_inst[0].GTYE4_CHANNEL_PRIM_INST/TXOUTCLK
+                         net (fo=6, routed)           0.085     0.085    dma/inst/pcie4_ip_i/inst/pcie_dma_pcie4_ip_gt_top_i/diablo_gt.diablo_gt_phy_wrapper/phy_clk_i/CLK_TXOUTCLK
+    BUFG_GT_X1Y206       BUFG_GT (Prop_BUFG_GT_I_O)
+                                                      0.130     0.215 r  dma/inst/pcie4_ip_i/inst/pcie_dma_pcie4_ip_gt_top_i/diablo_gt.diablo_gt_phy_wrapper/phy_clk_i/bufg_gt_userclk/O
+    X4Y6 (CLOCK_ROOT)    net (fo=12680, routed)       2.240     2.455    control_bridge/axi_clk
+    SLICE_X163Y383       FDRE                                         r  control_bridge/driver_applied_meta_axi_reg[4]/C
+                         clock pessimism              0.000     2.455    
+    SLICE_X163Y383       FDRE (Hold_DFF2_SLICEM_C_D)
+                                                      0.061     2.516    control_bridge/driver_applied_meta_axi_reg[4]
+  -------------------------------------------------------------------
+                         data arrival                           4.213    
+                         clock arrival                          2.516    
+  -------------------------------------------------------------------
+                         relative delay                         1.697    
+
+
+
+Id: 6
 set_bus_skew -from [get_cells -hier -regexp {.*meter/timing_gray_reg\[[0-9]+\]}] -to [get_cells -hier -regexp {.*meter/gray_meta_reg\[[0-9]+\]}] 5.000
 Requirement: 5.000ns
 Endpoints: 32
 
 From Clock            To Clock              Endpoint Pin                    Reference Pin                   Corner  Actual(ns)  Slack(ns)
 --------------------  --------------------  ------------------------------  ------------------------------  ------  ----------  ---------
-u24_out9              init_refclk           meter/gray_meta_reg[5]/D        meter/gray_meta_reg[8]/D        Slow         0.701      4.299
+u24_out9              init_refclk           meter/gray_meta_reg[23]/D       meter/gray_meta_reg[17]/D       Slow         0.645      4.355
 
 
-Slack (MET) :             4.299ns  (requirement - actual skew)
-  Endpoint Source:        meter/timing_gray_reg[5]/C
+Slack (MET) :             4.355ns  (requirement - actual skew)
+  Endpoint Source:        meter/timing_gray_reg[23]/C
                             (rising edge-triggered cell FDRE clocked by u24_out9)
-  Endpoint Destination:   meter/gray_meta_reg[5]/D
+  Endpoint Destination:   meter/gray_meta_reg[23]/D
                             (rising edge-triggered cell FDRE clocked by init_refclk)
-  Reference Source:       meter/timing_gray_reg[8]/C
+  Reference Source:       meter/timing_gray_reg[17]/C
                             (rising edge-triggered cell FDRE clocked by u24_out9)
-  Reference Destination:  meter/gray_meta_reg[8]/D
+  Reference Destination:  meter/gray_meta_reg[17]/D
                             (rising edge-triggered cell FDRE clocked by init_refclk)
   Path Type:              Bus Skew (Max at Slow Process Corner)
   Requirement:            5.000ns
-  Endpoint Relative Delay:    0.729ns
-  Reference Relative Delay:  -0.840ns
-  Relative CRPR:              0.868ns
-  Actual Bus Skew:            0.701ns  (Endpoint Relative Delay - Reference Relative Delay - Relative CRPR)
+  Endpoint Relative Delay:    0.703ns
+  Reference Relative Delay:  -0.773ns
+  Relative CRPR:              0.831ns
+  Actual Bus Skew:            0.645ns  (Endpoint Relative Delay - Reference Relative Delay - Relative CRPR)
 
 Endpoint path:
     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
@@ -319,16 +664,16 @@ Endpoint path:
     H19                  IBUFCTRL (Prop_IBUFCTRL_HPIOB_M_I_O)
                                                       0.000     0.792 r  timing_input/IBUFCTRL_INST/O
                          net (fo=1, routed)           0.335     1.127    timing_raw
-    BUFGCE_X1Y310        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+    BUFGCE_X1Y295        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
                                                       0.028     1.155 r  timing_global/O
-    X4Y9 (CLOCK_ROOT)    net (fo=66, routed)          2.778     3.933    meter/timing_clk
+    X4Y8 (CLOCK_ROOT)    net (fo=66, routed)          2.818     3.973    meter/timing_clk
     SLR Crossing[2->1]   
-    SLICE_X119Y378       FDRE                                         r  meter/timing_gray_reg[5]/C
+    SLICE_X120Y352       FDRE                                         r  meter/timing_gray_reg[23]/C
   -------------------------------------------------------------------    -------------------
-    SLICE_X119Y378       FDRE (Prop_BFF_SLICEM_C_Q)
-                                                      0.078     4.011 r  meter/timing_gray_reg[5]/Q
-                         net (fo=1, routed)           0.586     4.597    meter/timing_gray[5]
-    SLICE_X121Y377       FDRE                                         r  meter/gray_meta_reg[5]/D
+    SLICE_X120Y352       FDRE (Prop_HFF_SLICEL_C_Q)
+                                                      0.079     4.052 r  meter/timing_gray_reg[23]/Q
+                         net (fo=1, routed)           0.551     4.603    meter/timing_gray[23]
+    SLICE_X123Y350       FDRE                                         r  meter/gray_meta_reg[23]/D
   -------------------------------------------------------------------    -------------------
 
                          (clock init_refclk rise edge)
@@ -343,17 +688,17 @@ Endpoint path:
                          net (fo=1, routed)           0.297     0.847    init_raw
     BUFGCE_X0Y52         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
                                                       0.024     0.871 r  init_global/O
-    X4Y7 (CLOCK_ROOT)    net (fo=9034, routed)        2.973     3.843    meter/ref_clk
+    X4Y7 (CLOCK_ROOT)    net (fo=9119, routed)        3.004     3.875    meter/ref_clk
     SLR Crossing[0->1]   
-    SLICE_X121Y377       FDRE                                         r  meter/gray_meta_reg[5]/C
-                         clock pessimism              0.000     3.843    
-    SLICE_X121Y377       FDRE (Setup_DFF2_SLICEM_C_D)
-                                                      0.025     3.868    meter/gray_meta_reg[5]
+    SLICE_X123Y350       FDRE                                         r  meter/gray_meta_reg[23]/C
+                         clock pessimism              0.000     3.875    
+    SLICE_X123Y350       FDRE (Setup_DFF2_SLICEM_C_D)
+                                                      0.025     3.900    meter/gray_meta_reg[23]
   -------------------------------------------------------------------
-                         data arrival                           4.597    
-                         clock arrival                          3.868    
+                         data arrival                           4.603    
+                         clock arrival                          3.900    
   -------------------------------------------------------------------
-                         relative delay                         0.729    
+                         relative delay                         0.703    
 
 Reference path:
     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
@@ -369,16 +714,16 @@ Reference path:
     H19                  IBUFCTRL (Prop_IBUFCTRL_HPIOB_M_I_O)
                                                       0.000     0.651 r  timing_input/IBUFCTRL_INST/O
                          net (fo=1, routed)           0.297     0.948    timing_raw
-    BUFGCE_X1Y310        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+    BUFGCE_X1Y295        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
                                                       0.024     0.972 r  timing_global/O
-    X4Y9 (CLOCK_ROOT)    net (fo=66, routed)          2.488     3.460    meter/timing_clk
+    X4Y8 (CLOCK_ROOT)    net (fo=66, routed)          2.528     3.500    meter/timing_clk
     SLR Crossing[2->1]   
-    SLICE_X120Y377       FDRE                                         r  meter/timing_gray_reg[8]/C
+    SLICE_X122Y346       FDRE                                         r  meter/timing_gray_reg[17]/C
   -------------------------------------------------------------------    -------------------
-    SLICE_X120Y377       FDRE (Prop_CFF2_SLICEL_C_Q)
-                                                      0.059     3.519 r  meter/timing_gray_reg[8]/Q
-                         net (fo=1, routed)           0.072     3.591    meter/timing_gray[8]
-    SLICE_X120Y376       FDRE                                         r  meter/gray_meta_reg[8]/D
+    SLICE_X122Y346       FDRE (Prop_DFF_SLICEL_C_Q)
+                                                      0.059     3.559 r  meter/timing_gray_reg[17]/Q
+                         net (fo=1, routed)           0.099     3.658    meter/timing_gray[17]
+    SLICE_X122Y346       FDRE                                         r  meter/gray_meta_reg[17]/D
   -------------------------------------------------------------------    -------------------
 
                          (clock init_refclk rise edge)
@@ -393,47 +738,47 @@ Reference path:
                          net (fo=1, routed)           0.335     1.012    init_raw
     BUFGCE_X0Y52         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
                                                       0.028     1.040 r  init_global/O
-    X4Y7 (CLOCK_ROOT)    net (fo=9034, routed)        3.329     4.369    meter/ref_clk
+    X4Y7 (CLOCK_ROOT)    net (fo=9119, routed)        3.329     4.369    meter/ref_clk
     SLR Crossing[0->1]   
-    SLICE_X120Y376       FDRE                                         r  meter/gray_meta_reg[8]/C
+    SLICE_X122Y346       FDRE                                         r  meter/gray_meta_reg[17]/C
                          clock pessimism              0.000     4.369    
-    SLICE_X120Y376       FDRE (Hold_HFF2_SLICEL_C_D)
-                                                      0.062     4.431    meter/gray_meta_reg[8]
+    SLICE_X122Y346       FDRE (Hold_HFF2_SLICEL_C_D)
+                                                      0.062     4.431    meter/gray_meta_reg[17]
   -------------------------------------------------------------------
-                         data arrival                           3.591    
+                         data arrival                           3.658    
                          clock arrival                          4.431    
   -------------------------------------------------------------------
-                         relative delay                        -0.840    
+                         relative delay                        -0.773    
 
 
 
-Id: 4
+Id: 7
 set_bus_skew -from [all_registers -clock [get_clocks init_refclk]] -to [get_cells -hier -regexp {.*pulse_output/cmd_meta_reg\[[0-9]+\]}] 3.000
 Requirement: 3.000ns
 Endpoints: 32
 
 From Clock            To Clock              Endpoint Pin                    Reference Pin                   Corner  Actual(ns)  Slack(ns)
 --------------------  --------------------  ------------------------------  ------------------------------  ------  ----------  ---------
-init_refclk           word_clk              pulse_output/cmd_meta_reg[19]/D
-                                                                            pulse_output/cmd_meta_reg[14]/D
-                                                                                                            Slow         0.696      2.304
+init_refclk           word_clk              pulse_output/cmd_meta_reg[11]/D
+                                                                            pulse_output/cmd_meta_reg[16]/D
+                                                                                                            Slow         0.693      2.307
 
 
-Slack (MET) :             2.304ns  (requirement - actual skew)
+Slack (MET) :             2.307ns  (requirement - actual skew)
   Endpoint Source:        qcs_server_v2_pcie_top/server_pulse_output/server_pulse_vio/<hidden>/<hidden>/<hidden>
                             (rising edge-triggered cell FDRE clocked by init_refclk)
-  Endpoint Destination:   pulse_output/cmd_meta_reg[19]/D
+  Endpoint Destination:   pulse_output/cmd_meta_reg[11]/D
                             (rising edge-triggered cell FDRE clocked by word_clk)
   Reference Source:       qcs_server_v2_pcie_top/server_pulse_output/server_pulse_vio/<hidden>/<hidden>/<hidden>
                             (rising edge-triggered cell FDRE clocked by init_refclk)
-  Reference Destination:  pulse_output/cmd_meta_reg[14]/D
+  Reference Destination:  pulse_output/cmd_meta_reg[16]/D
                             (rising edge-triggered cell FDRE clocked by word_clk)
   Path Type:              Bus Skew (Max at Slow Process Corner)
   Requirement:            3.000ns
-  Endpoint Relative Delay:    1.322ns
-  Reference Relative Delay:  -0.006ns
-  Relative CRPR:              0.631ns
-  Actual Bus Skew:            0.696ns  (Endpoint Relative Delay - Reference Relative Delay - Relative CRPR)
+  Endpoint Relative Delay:    1.317ns
+  Reference Relative Delay:  -0.094ns
+  Relative CRPR:              0.718ns
+  Actual Bus Skew:            0.693ns  (Endpoint Relative Delay - Reference Relative Delay - Relative CRPR)
 
 Endpoint path:
     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
@@ -450,14 +795,14 @@ Endpoint path:
                          net (fo=1, routed)           0.335     1.012    init_raw
     BUFGCE_X0Y52         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
                                                       0.028     1.040 r  init_global/O
-    X4Y7 (CLOCK_ROOT)    net (fo=9034, routed)        3.296     4.336    qcs_server_v2_pcie_top/server_pulse_output/server_pulse_vio/<hidden>/<hidden>/<hidden>
+    X4Y7 (CLOCK_ROOT)    net (fo=9119, routed)        3.296     4.336    qcs_server_v2_pcie_top/server_pulse_output/server_pulse_vio/<hidden>/<hidden>/<hidden>
     SLR Crossing[0->1]   
-    SLICE_X120Y412       FDRE                                         r  qcs_server_v2_pcie_top/server_pulse_output/server_pulse_vio/<hidden>/<hidden>/<hidden>
+    SLICE_X126Y386       FDRE                                         r  qcs_server_v2_pcie_top/server_pulse_output/server_pulse_vio/<hidden>/<hidden>/<hidden>
   -------------------------------------------------------------------    -------------------
-    SLICE_X120Y412       FDRE (Prop_EFF_SLICEL_C_Q)
-                                                      0.079     4.415 r  qcs_server_v2_pcie_top/server_pulse_output/server_pulse_vio/<hidden>/<hidden>/<hidden>
-                         net (fo=1, routed)           0.633     5.048    pulse_output/pulse_command[19]
-    SLICE_X120Y412       FDRE                                         r  pulse_output/cmd_meta_reg[19]/D
+    SLICE_X126Y386       FDRE (Prop_CFF2_SLICEL_C_Q)
+                                                      0.080     4.416 r  qcs_server_v2_pcie_top/server_pulse_output/server_pulse_vio/<hidden>/<hidden>/<hidden>
+                         net (fo=1, routed)           0.656     5.072    pulse_output/pulse_command[11]
+    SLICE_X123Y387       FDRE                                         r  pulse_output/cmd_meta_reg[11]/D
   -------------------------------------------------------------------    -------------------
 
                          (clock word_clk rise edge)
@@ -471,25 +816,25 @@ Endpoint path:
     H19                  IBUFCTRL (Prop_IBUFCTRL_HPIOB_M_I_O)
                                                       0.000     0.651 r  timing_input/IBUFCTRL_INST/O
                          net (fo=1, routed)           0.297     0.948    timing_raw
-    BUFGCE_X1Y310        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+    BUFGCE_X1Y295        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
                                                       0.024     0.972 r  timing_global/O
-                         net (fo=66, routed)          2.423     3.395    pulse_output/timing_clk
+                         net (fo=66, routed)          2.464     3.436    pulse_output/timing_clk
     MMCM_X1Y12           MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
-                                                     -2.390     1.005 r  pulse_output/pulse_mmcm/CLKOUT0
-                         net (fo=2, routed)           0.215     1.220    pulse_output/fast_raw
+                                                     -2.530     0.906 r  pulse_output/pulse_mmcm/CLKOUT0
+                         net (fo=2, routed)           0.215     1.121    pulse_output/fast_raw
     BUFGCE_DIV_X1Y48     BUFGCE_DIV (Prop_BUFGCE_DIV_I_O)
-                                                      0.132     1.352 r  pulse_output/word_clock_buffer/O
-    X4Y9 (CLOCK_ROOT)    net (fo=182, routed)         2.349     3.701    pulse_output/word_clk
+                                                      0.132     1.253 r  pulse_output/word_clock_buffer/O
+    X4Y9 (CLOCK_ROOT)    net (fo=182, routed)         2.477     3.730    pulse_output/word_clk
     SLR Crossing[2->1]   
-    SLICE_X120Y412       FDRE                                         r  pulse_output/cmd_meta_reg[19]/C
-                         clock pessimism              0.000     3.701    
-    SLICE_X120Y412       FDRE (Setup_DFF2_SLICEL_C_D)
-                                                      0.025     3.726    pulse_output/cmd_meta_reg[19]
+    SLICE_X123Y387       FDRE                                         r  pulse_output/cmd_meta_reg[11]/C
+                         clock pessimism              0.000     3.730    
+    SLICE_X123Y387       FDRE (Setup_DFF2_SLICEM_C_D)
+                                                      0.025     3.755    pulse_output/cmd_meta_reg[11]
   -------------------------------------------------------------------
-                         data arrival                           5.048    
-                         clock arrival                          3.726    
+                         data arrival                           5.072    
+                         clock arrival                          3.755    
   -------------------------------------------------------------------
-                         relative delay                         1.322    
+                         relative delay                         1.317    
 
 Reference path:
     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
@@ -506,14 +851,14 @@ Reference path:
                          net (fo=1, routed)           0.297     0.847    init_raw
     BUFGCE_X0Y52         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
                                                       0.024     0.871 r  init_global/O
-    X4Y7 (CLOCK_ROOT)    net (fo=9034, routed)        2.958     3.829    qcs_server_v2_pcie_top/server_pulse_output/server_pulse_vio/<hidden>/<hidden>/<hidden>
+    X4Y7 (CLOCK_ROOT)    net (fo=9119, routed)        2.978     3.848    qcs_server_v2_pcie_top/server_pulse_output/server_pulse_vio/<hidden>/<hidden>/<hidden>
     SLR Crossing[0->1]   
-    SLICE_X118Y409       FDRE                                         r  qcs_server_v2_pcie_top/server_pulse_output/server_pulse_vio/<hidden>/<hidden>/<hidden>
+    SLICE_X126Y381       FDRE                                         r  qcs_server_v2_pcie_top/server_pulse_output/server_pulse_vio/<hidden>/<hidden>/<hidden>
   -------------------------------------------------------------------    -------------------
-    SLICE_X118Y409       FDRE (Prop_EFF_SLICEL_C_Q)
-                                                      0.059     3.888 r  qcs_server_v2_pcie_top/server_pulse_output/server_pulse_vio/<hidden>/<hidden>/<hidden>
-                         net (fo=1, routed)           0.159     4.047    pulse_output/pulse_command[14]
-    SLICE_X115Y409       FDRE                                         r  pulse_output/cmd_meta_reg[14]/D
+    SLICE_X126Y381       FDRE (Prop_GFF2_SLICEL_C_Q)
+                                                      0.060     3.908 r  qcs_server_v2_pcie_top/server_pulse_output/server_pulse_vio/<hidden>/<hidden>/<hidden>
+                         net (fo=1, routed)           0.122     4.030    pulse_output/pulse_command[16]
+    SLICE_X122Y382       FDRE                                         r  pulse_output/cmd_meta_reg[16]/D
   -------------------------------------------------------------------    -------------------
 
                          (clock word_clk rise edge)
@@ -527,55 +872,55 @@ Reference path:
     H19                  IBUFCTRL (Prop_IBUFCTRL_HPIOB_M_I_O)
                                                       0.000     0.792 r  timing_input/IBUFCTRL_INST/O
                          net (fo=1, routed)           0.335     1.127    timing_raw
-    BUFGCE_X1Y310        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+    BUFGCE_X1Y295        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
                                                       0.028     1.155 r  timing_global/O
-                         net (fo=66, routed)          2.683     3.838    pulse_output/timing_clk
+                         net (fo=66, routed)          2.736     3.891    pulse_output/timing_clk
     MMCM_X1Y12           MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
-                                                     -2.877     0.961 r  pulse_output/pulse_mmcm/CLKOUT0
-                         net (fo=2, routed)           0.244     1.205    pulse_output/fast_raw
+                                                     -3.001     0.890 r  pulse_output/pulse_mmcm/CLKOUT0
+                         net (fo=2, routed)           0.244     1.134    pulse_output/fast_raw
     BUFGCE_DIV_X1Y48     BUFGCE_DIV (Prop_BUFGCE_DIV_I_O)
-                                                      0.152     1.357 r  pulse_output/word_clock_buffer/O
-    X4Y9 (CLOCK_ROOT)    net (fo=182, routed)         2.633     3.990    pulse_output/word_clk
+                                                      0.152     1.286 r  pulse_output/word_clock_buffer/O
+    X4Y9 (CLOCK_ROOT)    net (fo=182, routed)         2.776     4.062    pulse_output/word_clk
     SLR Crossing[2->1]   
-    SLICE_X115Y409       FDRE                                         r  pulse_output/cmd_meta_reg[14]/C
-                         clock pessimism              0.000     3.990    
-    SLICE_X115Y409       FDRE (Hold_DFF2_SLICEL_C_D)
-                                                      0.062     4.052    pulse_output/cmd_meta_reg[14]
+    SLICE_X122Y382       FDRE                                         r  pulse_output/cmd_meta_reg[16]/C
+                         clock pessimism              0.000     4.062    
+    SLICE_X122Y382       FDRE (Hold_CFF2_SLICEL_C_D)
+                                                      0.062     4.124    pulse_output/cmd_meta_reg[16]
   -------------------------------------------------------------------
-                         data arrival                           4.047    
-                         clock arrival                          4.052    
+                         data arrival                           4.030    
+                         clock arrival                          4.124    
   -------------------------------------------------------------------
-                         relative delay                        -0.006    
+                         relative delay                        -0.094    
 
 
 
-Id: 5
+Id: 8
 set_bus_skew -from [all_registers -clock [get_clocks -of_objects [get_pins pulse_output/word_clock_buffer/O]]] -to [get_cells -hier -regexp {.*pulse_output/status_meta_reg\[[0-9]+\]}] 3.000
 Requirement: 3.000ns
 Endpoints: 28
 
 From Clock            To Clock              Endpoint Pin                    Reference Pin                   Corner  Actual(ns)  Slack(ns)
 --------------------  --------------------  ------------------------------  ------------------------------  ------  ----------  ---------
-word_clk              init_refclk           pulse_output/status_meta_reg[18]/D
-                                                                            pulse_output/status_meta_reg[38]/D
-                                                                                                            Slow         0.924      2.076
+word_clk              init_refclk           pulse_output/status_meta_reg[27]/D
+                                                                            pulse_output/status_meta_reg[36]/D
+                                                                                                            Slow         1.307      1.693
 
 
-Slack (MET) :             2.076ns  (requirement - actual skew)
-  Endpoint Source:        pulse_output/pattern/period_bits_reg[2]/C
+Slack (MET) :             1.693ns  (requirement - actual skew)
+  Endpoint Source:        pulse_output/pattern/pulse_bits_reg[3]/C
                             (rising edge-triggered cell FDRE clocked by word_clk)
-  Endpoint Destination:   pulse_output/status_meta_reg[18]/D
+  Endpoint Destination:   pulse_output/status_meta_reg[27]/D
                             (rising edge-triggered cell FDRE clocked by init_refclk)
-  Reference Source:       pulse_output/pattern/multiplier_reg[6]/C
+  Reference Source:       pulse_output/pattern/multiplier_reg[4]/C
                             (rising edge-triggered cell FDRE clocked by word_clk)
-  Reference Destination:  pulse_output/status_meta_reg[38]/D
+  Reference Destination:  pulse_output/status_meta_reg[36]/D
                             (rising edge-triggered cell FDRE clocked by init_refclk)
   Path Type:              Bus Skew (Max at Slow Process Corner)
   Requirement:            3.000ns
-  Endpoint Relative Delay:    1.125ns
-  Reference Relative Delay:  -0.430ns
-  Relative CRPR:              0.631ns
-  Actual Bus Skew:            0.924ns  (Endpoint Relative Delay - Reference Relative Delay - Relative CRPR)
+  Endpoint Relative Delay:    1.556ns
+  Reference Relative Delay:  -0.415ns
+  Relative CRPR:              0.665ns
+  Actual Bus Skew:            1.307ns  (Endpoint Relative Delay - Reference Relative Delay - Relative CRPR)
 
 Endpoint path:
     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
@@ -591,22 +936,22 @@ Endpoint path:
     H19                  IBUFCTRL (Prop_IBUFCTRL_HPIOB_M_I_O)
                                                       0.000     0.792 r  timing_input/IBUFCTRL_INST/O
                          net (fo=1, routed)           0.335     1.127    timing_raw
-    BUFGCE_X1Y310        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+    BUFGCE_X1Y295        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
                                                       0.028     1.155 r  timing_global/O
-                         net (fo=66, routed)          2.683     3.838    pulse_output/timing_clk
+                         net (fo=66, routed)          2.736     3.891    pulse_output/timing_clk
     MMCM_X1Y12           MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
-                                                     -2.877     0.961 r  pulse_output/pulse_mmcm/CLKOUT0
-                         net (fo=2, routed)           0.244     1.205    pulse_output/fast_raw
+                                                     -3.001     0.890 r  pulse_output/pulse_mmcm/CLKOUT0
+                         net (fo=2, routed)           0.244     1.134    pulse_output/fast_raw
     BUFGCE_DIV_X1Y48     BUFGCE_DIV (Prop_BUFGCE_DIV_I_O)
-                                                      0.152     1.357 r  pulse_output/word_clock_buffer/O
-    X4Y9 (CLOCK_ROOT)    net (fo=182, routed)         2.638     3.995    pulse_output/pattern/CLK
+                                                      0.152     1.286 r  pulse_output/word_clock_buffer/O
+    X4Y9 (CLOCK_ROOT)    net (fo=182, routed)         2.763     4.049    pulse_output/pattern/CLK
     SLR Crossing[2->1]   
-    SLICE_X120Y407       FDRE                                         r  pulse_output/pattern/period_bits_reg[2]/C
+    SLICE_X122Y387       FDRE                                         r  pulse_output/pattern/pulse_bits_reg[3]/C
   -------------------------------------------------------------------    -------------------
-    SLICE_X120Y407       FDRE (Prop_FFF_SLICEL_C_Q)
-                                                      0.079     4.074 r  pulse_output/pattern/period_bits_reg[2]/Q
-                         net (fo=50, routed)          0.932     5.006    pulse_output/applied[18]
-    SLICE_X125Y413       FDRE                                         r  pulse_output/status_meta_reg[18]/D
+    SLICE_X122Y387       FDRE (Prop_EFF2_SLICEL_C_Q)
+                                                      0.081     4.130 r  pulse_output/pattern/pulse_bits_reg[3]/Q
+                         net (fo=17, routed)          1.313     5.443    pulse_output/applied[27]
+    SLICE_X123Y379       FDRE                                         r  pulse_output/status_meta_reg[27]/D
   -------------------------------------------------------------------    -------------------
 
                          (clock init_refclk rise edge)
@@ -621,17 +966,17 @@ Endpoint path:
                          net (fo=1, routed)           0.297     0.847    init_raw
     BUFGCE_X0Y52         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
                                                       0.024     0.871 r  init_global/O
-    X4Y7 (CLOCK_ROOT)    net (fo=9034, routed)        2.986     3.856    pulse_output/mgmt_clk
+    X4Y7 (CLOCK_ROOT)    net (fo=9119, routed)        2.991     3.862    pulse_output/mgmt_clk
     SLR Crossing[0->1]   
-    SLICE_X125Y413       FDRE                                         r  pulse_output/status_meta_reg[18]/C
-                         clock pessimism              0.000     3.856    
-    SLICE_X125Y413       FDRE (Setup_DFF2_SLICEM_C_D)
-                                                      0.025     3.881    pulse_output/status_meta_reg[18]
+    SLICE_X123Y379       FDRE                                         r  pulse_output/status_meta_reg[27]/C
+                         clock pessimism              0.000     3.862    
+    SLICE_X123Y379       FDRE (Setup_DFF2_SLICEM_C_D)
+                                                      0.025     3.887    pulse_output/status_meta_reg[27]
   -------------------------------------------------------------------
-                         data arrival                           5.006    
-                         clock arrival                          3.881    
+                         data arrival                           5.443    
+                         clock arrival                          3.887    
   -------------------------------------------------------------------
-                         relative delay                         1.125    
+                         relative delay                         1.556    
 
 Reference path:
     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
@@ -647,22 +992,22 @@ Reference path:
     H19                  IBUFCTRL (Prop_IBUFCTRL_HPIOB_M_I_O)
                                                       0.000     0.651 r  timing_input/IBUFCTRL_INST/O
                          net (fo=1, routed)           0.297     0.948    timing_raw
-    BUFGCE_X1Y310        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+    BUFGCE_X1Y295        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
                                                       0.024     0.972 r  timing_global/O
-                         net (fo=66, routed)          2.423     3.395    pulse_output/timing_clk
+                         net (fo=66, routed)          2.464     3.436    pulse_output/timing_clk
     MMCM_X1Y12           MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
-                                                     -2.390     1.005 r  pulse_output/pulse_mmcm/CLKOUT0
-                         net (fo=2, routed)           0.215     1.220    pulse_output/fast_raw
+                                                     -2.530     0.906 r  pulse_output/pulse_mmcm/CLKOUT0
+                         net (fo=2, routed)           0.215     1.121    pulse_output/fast_raw
     BUFGCE_DIV_X1Y48     BUFGCE_DIV (Prop_BUFGCE_DIV_I_O)
-                                                      0.132     1.352 r  pulse_output/word_clock_buffer/O
-    X4Y9 (CLOCK_ROOT)    net (fo=182, routed)         2.360     3.712    pulse_output/pattern/CLK
+                                                      0.132     1.253 r  pulse_output/word_clock_buffer/O
+    X4Y9 (CLOCK_ROOT)    net (fo=182, routed)         2.476     3.729    pulse_output/pattern/CLK
     SLR Crossing[2->1]   
-    SLICE_X122Y408       FDRE                                         r  pulse_output/pattern/multiplier_reg[6]/C
+    SLICE_X125Y385       FDRE                                         r  pulse_output/pattern/multiplier_reg[4]/C
   -------------------------------------------------------------------    -------------------
-    SLICE_X122Y408       FDRE (Prop_EFF_SLICEL_C_Q)
-                                                      0.059     3.771 r  pulse_output/pattern/multiplier_reg[6]/Q
-                         net (fo=1, routed)           0.205     3.976    pulse_output/applied[38]
-    SLICE_X122Y408       FDRE                                         r  pulse_output/status_meta_reg[38]/D
+    SLICE_X125Y385       FDRE (Prop_DFF_SLICEM_C_Q)
+                                                      0.058     3.787 r  pulse_output/pattern/multiplier_reg[4]/Q
+                         net (fo=1, routed)           0.243     4.030    pulse_output/applied[36]
+    SLICE_X131Y385       FDRE                                         r  pulse_output/status_meta_reg[36]/D
   -------------------------------------------------------------------    -------------------
 
                          (clock init_refclk rise edge)
@@ -677,21 +1022,21 @@ Reference path:
                          net (fo=1, routed)           0.335     1.012    init_raw
     BUFGCE_X0Y52         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
                                                       0.028     1.040 r  init_global/O
-    X4Y7 (CLOCK_ROOT)    net (fo=9034, routed)        3.304     4.344    pulse_output/mgmt_clk
+    X4Y7 (CLOCK_ROOT)    net (fo=9119, routed)        3.344     4.384    pulse_output/mgmt_clk
     SLR Crossing[0->1]   
-    SLICE_X122Y408       FDRE                                         r  pulse_output/status_meta_reg[38]/C
-                         clock pessimism              0.000     4.344    
-    SLICE_X122Y408       FDRE (Hold_DFF2_SLICEL_C_D)
-                                                      0.062     4.406    pulse_output/status_meta_reg[38]
+    SLICE_X131Y385       FDRE                                         r  pulse_output/status_meta_reg[36]/C
+                         clock pessimism              0.000     4.384    
+    SLICE_X131Y385       FDRE (Hold_DFF2_SLICEM_C_D)
+                                                      0.061     4.445    pulse_output/status_meta_reg[36]
   -------------------------------------------------------------------
-                         data arrival                           3.976    
-                         clock arrival                          4.406    
+                         data arrival                           4.030    
+                         clock arrival                          4.445    
   -------------------------------------------------------------------
-                         relative delay                        -0.430    
+                         relative delay                        -0.415    
 
 
 
-Id: 6
+Id: 9
 set_bus_skew -from [get_cells [list {dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.rd_pntr_gc_reg[0]} {dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.rd_pntr_gc_reg[1]} {dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.rd_pntr_gc_reg[2]} {dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.rd_pntr_gc_reg[3]}]] -to [get_cells [list {dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].wr_stg_inst/Q_reg_reg[0]} {dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].wr_stg_inst/Q_reg_reg[1]} {dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].wr_stg_inst/Q_reg_reg[2]} {dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].wr_stg_inst/Q_reg_reg[3]}]] 5.000
 Requirement: 5.000ns
 Endpoints: 4
@@ -699,26 +1044,26 @@ Endpoints: 4
 From Clock            To Clock              Endpoint Pin                    Reference Pin                   Corner  Actual(ns)  Slack(ns)
 --------------------  --------------------  ------------------------------  ------------------------------  ------  ----------  ---------
 dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/INTERNAL_TCK
-                      init_refclk           dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].wr_stg_inst/Q_reg_reg[2]/D
-                                                                            dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].wr_stg_inst/Q_reg_reg[0]/D
-                                                                                                            Slow         0.278      4.722
+                      init_refclk           dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].wr_stg_inst/Q_reg_reg[1]/D
+                                                                            dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].wr_stg_inst/Q_reg_reg[3]/D
+                                                                                                            Slow         0.484      4.516
 
 
-Slack (MET) :             4.722ns  (requirement - actual skew)
-  Endpoint Source:        dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.rd_pntr_gc_reg[2]/C
+Slack (MET) :             4.516ns  (requirement - actual skew)
+  Endpoint Source:        dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.rd_pntr_gc_reg[1]/C
                             (rising edge-triggered cell FDCE clocked by dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/INTERNAL_TCK)
-  Endpoint Destination:   dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].wr_stg_inst/Q_reg_reg[2]/D
+  Endpoint Destination:   dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].wr_stg_inst/Q_reg_reg[1]/D
                             (rising edge-triggered cell FDCE clocked by init_refclk)
-  Reference Source:       dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.rd_pntr_gc_reg[0]/C
+  Reference Source:       dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.rd_pntr_gc_reg[3]/C
                             (rising edge-triggered cell FDCE clocked by dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/INTERNAL_TCK)
-  Reference Destination:  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].wr_stg_inst/Q_reg_reg[0]/D
+  Reference Destination:  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].wr_stg_inst/Q_reg_reg[3]/D
                             (rising edge-triggered cell FDCE clocked by init_refclk)
   Path Type:              Bus Skew (Max at Slow Process Corner)
   Requirement:            5.000ns
-  Endpoint Relative Delay:    3.015ns
-  Reference Relative Delay:  -2.062ns
-  Relative CRPR:              4.799ns
-  Actual Bus Skew:            0.278ns  (Endpoint Relative Delay - Reference Relative Delay - Relative CRPR)
+  Endpoint Relative Delay:    3.009ns
+  Reference Relative Delay:  -2.135ns
+  Relative CRPR:              4.660ns
+  Actual Bus Skew:            0.484ns  (Endpoint Relative Delay - Reference Relative Delay - Relative CRPR)
 
 Endpoint path:
     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
@@ -728,16 +1073,16 @@ Endpoint path:
     CONFIG_SITE_X0Y1     BSCANE2                      0.000     0.000 r  dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/INTERNAL_TCK
     CONFIG_SITE_X0Y1     BSCANE2 (Prop_BSCAN1_CONFIG_SITE_INTERNAL_TCK_TCK)
                                                       4.300     4.300 r  dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/TCK
-                         net (fo=1, routed)           1.328     5.628    dbg_hub/inst/BSCANID.u_xsdbm_id/tck_bs
-    BUFGCE_X1Y152        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
-                                                      0.028     5.656 r  dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.u_bufg_icon_tck/O
-    X4Y6 (CLOCK_ROOT)    net (fo=498, routed)         0.807     6.463    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/rd_clk
-    SLICE_X128Y406       FDCE                                         r  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.rd_pntr_gc_reg[2]/C
+                         net (fo=1, routed)           1.287     5.587    dbg_hub/inst/BSCANID.u_xsdbm_id/tck_bs
+    BUFGCE_X1Y167        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.028     5.615 r  dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.u_bufg_icon_tck/O
+    X4Y6 (CLOCK_ROOT)    net (fo=498, routed)         0.861     6.476    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/rd_clk
+    SLICE_X131Y373       FDCE                                         r  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.rd_pntr_gc_reg[1]/C
   -------------------------------------------------------------------    -------------------
-    SLICE_X128Y406       FDCE (Prop_EFF2_SLICEL_C_Q)
-                                                      0.081     6.544 r  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.rd_pntr_gc_reg[2]/Q
-                         net (fo=1, routed)           0.351     6.895    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].wr_stg_inst/Q[2]
-    SLICE_X128Y406       FDCE                                         r  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].wr_stg_inst/Q_reg_reg[2]/D
+    SLICE_X131Y373       FDCE (Prop_DFF2_SLICEM_C_Q)
+                                                      0.080     6.556 r  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.rd_pntr_gc_reg[1]/Q
+                         net (fo=1, routed)           0.336     6.892    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].wr_stg_inst/Q[1]
+    SLICE_X132Y374       FDCE                                         r  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].wr_stg_inst/Q_reg_reg[1]/D
   -------------------------------------------------------------------    -------------------
 
                          (clock init_refclk rise edge)
@@ -752,17 +1097,17 @@ Endpoint path:
                          net (fo=1, routed)           0.297     0.847    init_raw
     BUFGCE_X0Y52         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
                                                       0.024     0.871 r  init_global/O
-    X4Y7 (CLOCK_ROOT)    net (fo=9034, routed)        2.984     3.855    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].wr_stg_inst/wr_clk
+    X4Y7 (CLOCK_ROOT)    net (fo=9119, routed)        2.987     3.857    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].wr_stg_inst/wr_clk
     SLR Crossing[0->1]   
-    SLICE_X128Y406       FDCE                                         r  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].wr_stg_inst/Q_reg_reg[2]/C
-                         clock pessimism              0.000     3.855    
-    SLICE_X128Y406       FDCE (Setup_DFF2_SLICEL_C_D)
-                                                      0.025     3.880    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].wr_stg_inst/Q_reg_reg[2]
+    SLICE_X132Y374       FDCE                                         r  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].wr_stg_inst/Q_reg_reg[1]/C
+                         clock pessimism              0.000     3.857    
+    SLICE_X132Y374       FDCE (Setup_BFF2_SLICEL_C_D)
+                                                      0.025     3.882    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].wr_stg_inst/Q_reg_reg[1]
   -------------------------------------------------------------------
-                         data arrival                           6.895    
-                         clock arrival                          3.880    
+                         data arrival                           6.892    
+                         clock arrival                          3.882    
   -------------------------------------------------------------------
-                         relative delay                         3.015    
+                         relative delay                         3.009    
 
 Reference path:
     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
@@ -772,16 +1117,16 @@ Reference path:
     CONFIG_SITE_X0Y1     BSCANE2                      0.000     0.000 r  dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/INTERNAL_TCK
     CONFIG_SITE_X0Y1     BSCANE2 (Prop_BSCAN1_CONFIG_SITE_INTERNAL_TCK_TCK)
                                                       0.465     0.465 r  dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/TCK
-                         net (fo=1, routed)           0.935     1.400    dbg_hub/inst/BSCANID.u_xsdbm_id/tck_bs
-    BUFGCE_X1Y152        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
-                                                      0.024     1.424 r  dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.u_bufg_icon_tck/O
-    X4Y6 (CLOCK_ROOT)    net (fo=498, routed)         0.707     2.131    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/rd_clk
-    SLICE_X128Y406       FDCE                                         r  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.rd_pntr_gc_reg[0]/C
+                         net (fo=1, routed)           0.908     1.373    dbg_hub/inst/BSCANID.u_xsdbm_id/tck_bs
+    BUFGCE_X1Y167        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.024     1.397 r  dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.u_bufg_icon_tck/O
+    X4Y6 (CLOCK_ROOT)    net (fo=498, routed)         0.727     2.124    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/rd_clk
+    SLICE_X130Y373       FDCE                                         r  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.rd_pntr_gc_reg[3]/C
   -------------------------------------------------------------------    -------------------
-    SLICE_X128Y406       FDCE (Prop_EFF_SLICEL_C_Q)
-                                                      0.059     2.190 r  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.rd_pntr_gc_reg[0]/Q
-                         net (fo=1, routed)           0.177     2.367    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].wr_stg_inst/Q[0]
-    SLICE_X127Y407       FDCE                                         r  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].wr_stg_inst/Q_reg_reg[0]/D
+    SLICE_X130Y373       FDCE (Prop_EFF_SLICEL_C_Q)
+                                                      0.059     2.183 r  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.rd_pntr_gc_reg[3]/Q
+                         net (fo=1, routed)           0.099     2.282    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].wr_stg_inst/Q[3]
+    SLICE_X130Y373       FDCE                                         r  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].wr_stg_inst/Q_reg_reg[3]/D
   -------------------------------------------------------------------    -------------------
 
                          (clock init_refclk rise edge)
@@ -796,21 +1141,21 @@ Reference path:
                          net (fo=1, routed)           0.335     1.012    init_raw
     BUFGCE_X0Y52         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
                                                       0.028     1.040 r  init_global/O
-    X4Y7 (CLOCK_ROOT)    net (fo=9034, routed)        3.327     4.367    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].wr_stg_inst/wr_clk
+    X4Y7 (CLOCK_ROOT)    net (fo=9119, routed)        3.315     4.355    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].wr_stg_inst/wr_clk
     SLR Crossing[0->1]   
-    SLICE_X127Y407       FDCE                                         r  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].wr_stg_inst/Q_reg_reg[0]/C
-                         clock pessimism              0.000     4.367    
-    SLICE_X127Y407       FDCE (Hold_BFF2_SLICEM_C_D)
-                                                      0.062     4.429    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].wr_stg_inst/Q_reg_reg[0]
+    SLICE_X130Y373       FDCE                                         r  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].wr_stg_inst/Q_reg_reg[3]/C
+                         clock pessimism              0.000     4.355    
+    SLICE_X130Y373       FDCE (Hold_CFF2_SLICEL_C_D)
+                                                      0.062     4.417    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].wr_stg_inst/Q_reg_reg[3]
   -------------------------------------------------------------------
-                         data arrival                           2.367    
-                         clock arrival                          4.429    
+                         data arrival                           2.282    
+                         clock arrival                          4.417    
   -------------------------------------------------------------------
-                         relative delay                        -2.062    
+                         relative delay                        -2.135    
 
 
 
-Id: 7
+Id: 10
 set_bus_skew -from [get_cells [list {dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.wr_pntr_gc_reg[0]} {dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.wr_pntr_gc_reg[1]} {dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.wr_pntr_gc_reg[2]} {dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.wr_pntr_gc_reg[3]}]] -to [get_cells [list {dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].rd_stg_inst/Q_reg_reg[0]} {dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].rd_stg_inst/Q_reg_reg[1]} {dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].rd_stg_inst/Q_reg_reg[2]} {dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].rd_stg_inst/Q_reg_reg[3]}]] 5.000
 Requirement: 5.000ns
 Endpoints: 4
@@ -818,15 +1163,15 @@ Endpoints: 4
 From Clock            To Clock              Endpoint Pin                    Reference Pin                   Corner  Actual(ns)  Slack(ns)
 --------------------  --------------------  ------------------------------  ------------------------------  ------  ----------  ---------
 init_refclk           dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/INTERNAL_TCK
-                                            dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].rd_stg_inst/Q_reg_reg[0]/D
+                                            dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].rd_stg_inst/Q_reg_reg[3]/D
                                                                             dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].rd_stg_inst/Q_reg_reg[2]/D
-                                                                                                            Slow         0.314      4.686
+                                                                                                            Slow         0.467      4.533
 
 
-Slack (MET) :             4.686ns  (requirement - actual skew)
-  Endpoint Source:        dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.wr_pntr_gc_reg[0]/C
+Slack (MET) :             4.533ns  (requirement - actual skew)
+  Endpoint Source:        dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.wr_pntr_gc_reg[3]/C
                             (rising edge-triggered cell FDCE clocked by init_refclk)
-  Endpoint Destination:   dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].rd_stg_inst/Q_reg_reg[0]/D
+  Endpoint Destination:   dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].rd_stg_inst/Q_reg_reg[3]/D
                             (rising edge-triggered cell FDCE clocked by dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/INTERNAL_TCK)
   Reference Source:       dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.wr_pntr_gc_reg[2]/C
                             (rising edge-triggered cell FDCE clocked by init_refclk)
@@ -834,10 +1179,10 @@ Slack (MET) :             4.686ns  (requirement - actual skew)
                             (rising edge-triggered cell FDCE clocked by dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/INTERNAL_TCK)
   Path Type:              Bus Skew (Max at Slow Process Corner)
   Requirement:            5.000ns
-  Endpoint Relative Delay:    2.584ns
-  Reference Relative Delay:  -2.540ns
-  Relative CRPR:              4.810ns
-  Actual Bus Skew:            0.314ns  (Endpoint Relative Delay - Reference Relative Delay - Relative CRPR)
+  Endpoint Relative Delay:    2.741ns
+  Reference Relative Delay:  -2.457ns
+  Relative CRPR:              4.732ns
+  Actual Bus Skew:            0.467ns  (Endpoint Relative Delay - Reference Relative Delay - Relative CRPR)
 
 Endpoint path:
     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
@@ -854,14 +1199,14 @@ Endpoint path:
                          net (fo=1, routed)           0.335     1.012    init_raw
     BUFGCE_X0Y52         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
                                                       0.028     1.040 r  init_global/O
-    X4Y7 (CLOCK_ROOT)    net (fo=9034, routed)        3.329     4.369    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/wr_clk
+    X4Y7 (CLOCK_ROOT)    net (fo=9119, routed)        3.322     4.362    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/wr_clk
     SLR Crossing[0->1]   
-    SLICE_X128Y405       FDCE                                         r  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.wr_pntr_gc_reg[0]/C
+    SLICE_X131Y373       FDCE                                         r  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.wr_pntr_gc_reg[3]/C
   -------------------------------------------------------------------    -------------------
-    SLICE_X128Y405       FDCE (Prop_DFF_SLICEL_C_Q)
-                                                      0.079     4.448 r  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.wr_pntr_gc_reg[0]/Q
-                         net (fo=1, routed)           0.297     4.745    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].rd_stg_inst/Q[0]
-    SLICE_X128Y407       FDCE                                         r  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].rd_stg_inst/Q_reg_reg[0]/D
+    SLICE_X131Y373       FDCE (Prop_EFF_SLICEM_C_Q)
+                                                      0.076     4.438 r  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.wr_pntr_gc_reg[3]/Q
+                         net (fo=1, routed)           0.469     4.907    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].rd_stg_inst/Q[3]
+    SLICE_X131Y373       FDCE                                         r  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].rd_stg_inst/Q_reg_reg[3]/D
   -------------------------------------------------------------------    -------------------
 
                          (clock dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/INTERNAL_TCK rise edge)
@@ -869,19 +1214,19 @@ Endpoint path:
     CONFIG_SITE_X0Y1     BSCANE2                      0.000     0.000 r  dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/INTERNAL_TCK
     CONFIG_SITE_X0Y1     BSCANE2 (Prop_BSCAN1_CONFIG_SITE_INTERNAL_TCK_TCK)
                                                       0.465     0.465 r  dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/TCK
-                         net (fo=1, routed)           0.935     1.400    dbg_hub/inst/BSCANID.u_xsdbm_id/tck_bs
-    BUFGCE_X1Y152        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
-                                                      0.024     1.424 r  dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.u_bufg_icon_tck/O
-    X4Y6 (CLOCK_ROOT)    net (fo=498, routed)         0.712     2.136    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].rd_stg_inst/rd_clk
-    SLICE_X128Y407       FDCE                                         r  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].rd_stg_inst/Q_reg_reg[0]/C
-                         clock pessimism              0.000     2.136    
-    SLICE_X128Y407       FDCE (Setup_GFF2_SLICEL_C_D)
-                                                      0.025     2.161    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].rd_stg_inst/Q_reg_reg[0]
+                         net (fo=1, routed)           0.908     1.373    dbg_hub/inst/BSCANID.u_xsdbm_id/tck_bs
+    BUFGCE_X1Y167        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.024     1.397 r  dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.u_bufg_icon_tck/O
+    X4Y6 (CLOCK_ROOT)    net (fo=498, routed)         0.744     2.141    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].rd_stg_inst/rd_clk
+    SLICE_X131Y373       FDCE                                         r  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].rd_stg_inst/Q_reg_reg[3]/C
+                         clock pessimism              0.000     2.141    
+    SLICE_X131Y373       FDCE (Setup_CFF2_SLICEM_C_D)
+                                                      0.025     2.166    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].rd_stg_inst/Q_reg_reg[3]
   -------------------------------------------------------------------
-                         data arrival                           4.745    
-                         clock arrival                          2.161    
+                         data arrival                           4.907    
+                         clock arrival                          2.166    
   -------------------------------------------------------------------
-                         relative delay                         2.584    
+                         relative delay                         2.741    
 
 Reference path:
     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
@@ -898,14 +1243,14 @@ Reference path:
                          net (fo=1, routed)           0.297     0.847    init_raw
     BUFGCE_X0Y52         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
                                                       0.024     0.871 r  init_global/O
-    X4Y7 (CLOCK_ROOT)    net (fo=9034, routed)        2.983     3.854    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/wr_clk
+    X4Y7 (CLOCK_ROOT)    net (fo=9119, routed)        2.986     3.857    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/wr_clk
     SLR Crossing[0->1]   
-    SLICE_X128Y405       FDCE                                         r  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.wr_pntr_gc_reg[2]/C
+    SLICE_X131Y373       FDCE                                         r  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.wr_pntr_gc_reg[2]/C
   -------------------------------------------------------------------    -------------------
-    SLICE_X128Y405       FDCE (Prop_CFF_SLICEL_C_Q)
-                                                      0.058     3.912 r  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.wr_pntr_gc_reg[2]/Q
-                         net (fo=1, routed)           0.072     3.984    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].rd_stg_inst/Q[2]
-    SLICE_X128Y405       FDCE                                         r  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].rd_stg_inst/Q_reg_reg[2]/D
+    SLICE_X131Y373       FDCE (Prop_GFF_SLICEM_C_Q)
+                                                      0.058     3.915 r  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.wr_pntr_gc_reg[2]/Q
+                         net (fo=1, routed)           0.134     4.049    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].rd_stg_inst/Q[2]
+    SLICE_X130Y373       FDCE                                         r  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].rd_stg_inst/Q_reg_reg[2]/D
   -------------------------------------------------------------------    -------------------
 
                          (clock dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/INTERNAL_TCK rise edge)
@@ -913,23 +1258,23 @@ Reference path:
     CONFIG_SITE_X0Y1     BSCANE2                      0.000     0.000 r  dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/INTERNAL_TCK
     CONFIG_SITE_X0Y1     BSCANE2 (Prop_BSCAN1_CONFIG_SITE_INTERNAL_TCK_TCK)
                                                       4.300     4.300 r  dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/TCK
-                         net (fo=1, routed)           1.328     5.628    dbg_hub/inst/BSCANID.u_xsdbm_id/tck_bs
-    BUFGCE_X1Y152        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
-                                                      0.028     5.656 r  dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.u_bufg_icon_tck/O
-    X4Y6 (CLOCK_ROOT)    net (fo=498, routed)         0.806     6.462    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].rd_stg_inst/rd_clk
-    SLICE_X128Y405       FDCE                                         r  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].rd_stg_inst/Q_reg_reg[2]/C
-                         clock pessimism              0.000     6.462    
-    SLICE_X128Y405       FDCE (Hold_HFF2_SLICEL_C_D)
-                                                      0.062     6.524    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].rd_stg_inst/Q_reg_reg[2]
+                         net (fo=1, routed)           1.287     5.587    dbg_hub/inst/BSCANID.u_xsdbm_id/tck_bs
+    BUFGCE_X1Y167        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.028     5.615 r  dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.u_bufg_icon_tck/O
+    X4Y6 (CLOCK_ROOT)    net (fo=498, routed)         0.829     6.444    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].rd_stg_inst/rd_clk
+    SLICE_X130Y373       FDCE                                         r  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].rd_stg_inst/Q_reg_reg[2]/C
+                         clock pessimism              0.000     6.444    
+    SLICE_X130Y373       FDCE (Hold_HFF2_SLICEL_C_D)
+                                                      0.062     6.506    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].rd_stg_inst/Q_reg_reg[2]
   -------------------------------------------------------------------
-                         data arrival                           3.984    
-                         clock arrival                          6.524    
+                         data arrival                           4.049    
+                         clock arrival                          6.506    
   -------------------------------------------------------------------
-                         relative delay                        -2.540    
+                         relative delay                        -2.457    
 
 
 
-Id: 8
+Id: 11
 set_bus_skew -from [get_cells [list {dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.rd_pntr_gc_reg[0]} {dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.rd_pntr_gc_reg[1]} {dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.rd_pntr_gc_reg[2]} {dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.rd_pntr_gc_reg[3]}]] -to [get_cells [list {dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].wr_stg_inst/Q_reg_reg[0]} {dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].wr_stg_inst/Q_reg_reg[1]} {dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].wr_stg_inst/Q_reg_reg[2]} {dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].wr_stg_inst/Q_reg_reg[3]}]] 5.000
 Requirement: 5.000ns
 Endpoints: 4
@@ -937,26 +1282,26 @@ Endpoints: 4
 From Clock            To Clock              Endpoint Pin                    Reference Pin                   Corner  Actual(ns)  Slack(ns)
 --------------------  --------------------  ------------------------------  ------------------------------  ------  ----------  ---------
 init_refclk           dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/INTERNAL_TCK
-                                            dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].wr_stg_inst/Q_reg_reg[3]/D
-                                                                            dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].wr_stg_inst/Q_reg_reg[0]/D
-                                                                                                            Slow         0.442      4.558
+                                            dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].wr_stg_inst/Q_reg_reg[2]/D
+                                                                            dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].wr_stg_inst/Q_reg_reg[3]/D
+                                                                                                            Slow         0.462      4.538
 
 
-Slack (MET) :             4.558ns  (requirement - actual skew)
-  Endpoint Source:        dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.rd_pntr_gc_reg[3]/C
+Slack (MET) :             4.538ns  (requirement - actual skew)
+  Endpoint Source:        dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.rd_pntr_gc_reg[2]/C
                             (rising edge-triggered cell FDCE clocked by init_refclk)
-  Endpoint Destination:   dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].wr_stg_inst/Q_reg_reg[3]/D
+  Endpoint Destination:   dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].wr_stg_inst/Q_reg_reg[2]/D
                             (rising edge-triggered cell FDCE clocked by dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/INTERNAL_TCK)
-  Reference Source:       dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.rd_pntr_gc_reg[0]/C
+  Reference Source:       dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.rd_pntr_gc_reg[3]/C
                             (rising edge-triggered cell FDCE clocked by init_refclk)
-  Reference Destination:  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].wr_stg_inst/Q_reg_reg[0]/D
+  Reference Destination:  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].wr_stg_inst/Q_reg_reg[3]/D
                             (rising edge-triggered cell FDCE clocked by dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/INTERNAL_TCK)
   Path Type:              Bus Skew (Max at Slow Process Corner)
   Requirement:            5.000ns
-  Endpoint Relative Delay:    2.613ns
-  Reference Relative Delay:  -2.503ns
-  Relative CRPR:              4.673ns
-  Actual Bus Skew:            0.442ns  (Endpoint Relative Delay - Reference Relative Delay - Relative CRPR)
+  Endpoint Relative Delay:    2.697ns
+  Reference Relative Delay:  -2.479ns
+  Relative CRPR:              4.714ns
+  Actual Bus Skew:            0.462ns  (Endpoint Relative Delay - Reference Relative Delay - Relative CRPR)
 
 Endpoint path:
     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
@@ -973,14 +1318,14 @@ Endpoint path:
                          net (fo=1, routed)           0.335     1.012    init_raw
     BUFGCE_X0Y52         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
                                                       0.028     1.040 r  init_global/O
-    X4Y7 (CLOCK_ROOT)    net (fo=9034, routed)        3.314     4.354    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/rd_clk
+    X4Y7 (CLOCK_ROOT)    net (fo=9119, routed)        3.353     4.393    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/rd_clk
     SLR Crossing[0->1]   
-    SLICE_X137Y397       FDCE                                         r  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.rd_pntr_gc_reg[3]/C
+    SLICE_X139Y367       FDCE                                         r  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.rd_pntr_gc_reg[2]/C
   -------------------------------------------------------------------    -------------------
-    SLICE_X137Y397       FDCE (Prop_CFF_SLICEM_C_Q)
-                                                      0.078     4.432 r  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.rd_pntr_gc_reg[3]/Q
-                         net (fo=1, routed)           0.339     4.771    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].wr_stg_inst/Q[3]
-    SLICE_X137Y397       FDCE                                         r  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].wr_stg_inst/Q_reg_reg[3]/D
+    SLICE_X139Y367       FDCE (Prop_EFF_SLICEL_C_Q)
+                                                      0.079     4.472 r  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.rd_pntr_gc_reg[2]/Q
+                         net (fo=1, routed)           0.394     4.866    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].wr_stg_inst/Q[2]
+    SLICE_X137Y365       FDCE                                         r  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].wr_stg_inst/Q_reg_reg[2]/D
   -------------------------------------------------------------------    -------------------
 
                          (clock dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/INTERNAL_TCK rise edge)
@@ -988,19 +1333,19 @@ Endpoint path:
     CONFIG_SITE_X0Y1     BSCANE2                      0.000     0.000 r  dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/INTERNAL_TCK
     CONFIG_SITE_X0Y1     BSCANE2 (Prop_BSCAN1_CONFIG_SITE_INTERNAL_TCK_TCK)
                                                       0.465     0.465 r  dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/TCK
-                         net (fo=1, routed)           0.935     1.400    dbg_hub/inst/BSCANID.u_xsdbm_id/tck_bs
-    BUFGCE_X1Y152        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
-                                                      0.024     1.424 r  dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.u_bufg_icon_tck/O
-    X4Y6 (CLOCK_ROOT)    net (fo=498, routed)         0.709     2.133    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].wr_stg_inst/wr_clk
-    SLICE_X137Y397       FDCE                                         r  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].wr_stg_inst/Q_reg_reg[3]/C
-                         clock pessimism              0.000     2.133    
-    SLICE_X137Y397       FDCE (Setup_GFF2_SLICEM_C_D)
-                                                      0.025     2.158    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].wr_stg_inst/Q_reg_reg[3]
+                         net (fo=1, routed)           0.908     1.373    dbg_hub/inst/BSCANID.u_xsdbm_id/tck_bs
+    BUFGCE_X1Y167        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.024     1.397 r  dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.u_bufg_icon_tck/O
+    X4Y6 (CLOCK_ROOT)    net (fo=498, routed)         0.747     2.144    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].wr_stg_inst/wr_clk
+    SLICE_X137Y365       FDCE                                         r  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].wr_stg_inst/Q_reg_reg[2]/C
+                         clock pessimism              0.000     2.144    
+    SLICE_X137Y365       FDCE (Setup_GFF2_SLICEM_C_D)
+                                                      0.025     2.169    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].wr_stg_inst/Q_reg_reg[2]
   -------------------------------------------------------------------
-                         data arrival                           4.771    
-                         clock arrival                          2.158    
+                         data arrival                           4.866    
+                         clock arrival                          2.169    
   -------------------------------------------------------------------
-                         relative delay                         2.613    
+                         relative delay                         2.697    
 
 Reference path:
     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
@@ -1017,14 +1362,14 @@ Reference path:
                          net (fo=1, routed)           0.297     0.847    init_raw
     BUFGCE_X0Y52         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
                                                       0.024     0.871 r  init_global/O
-    X4Y7 (CLOCK_ROOT)    net (fo=9034, routed)        2.989     3.859    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/rd_clk
+    X4Y7 (CLOCK_ROOT)    net (fo=9119, routed)        3.003     3.874    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/rd_clk
     SLR Crossing[0->1]   
-    SLICE_X136Y397       FDCE                                         r  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.rd_pntr_gc_reg[0]/C
+    SLICE_X138Y366       FDCE                                         r  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.rd_pntr_gc_reg[3]/C
   -------------------------------------------------------------------    -------------------
-    SLICE_X136Y397       FDCE (Prop_EFF_SLICEL_C_Q)
-                                                      0.059     3.918 r  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.rd_pntr_gc_reg[0]/Q
-                         net (fo=1, routed)           0.138     4.056    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].wr_stg_inst/Q[0]
-    SLICE_X138Y397       FDCE                                         r  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].wr_stg_inst/Q_reg_reg[0]/D
+    SLICE_X138Y366       FDCE (Prop_EFF_SLICEM_C_Q)
+                                                      0.058     3.932 r  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.rd_pntr_gc_reg[3]/Q
+                         net (fo=1, routed)           0.115     4.047    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].wr_stg_inst/Q[3]
+    SLICE_X138Y366       FDCE                                         r  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].wr_stg_inst/Q_reg_reg[3]/D
   -------------------------------------------------------------------    -------------------
 
                          (clock dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/INTERNAL_TCK rise edge)
@@ -1032,23 +1377,23 @@ Reference path:
     CONFIG_SITE_X0Y1     BSCANE2                      0.000     0.000 r  dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/INTERNAL_TCK
     CONFIG_SITE_X0Y1     BSCANE2 (Prop_BSCAN1_CONFIG_SITE_INTERNAL_TCK_TCK)
                                                       4.300     4.300 r  dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/TCK
-                         net (fo=1, routed)           1.328     5.628    dbg_hub/inst/BSCANID.u_xsdbm_id/tck_bs
-    BUFGCE_X1Y152        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
-                                                      0.028     5.656 r  dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.u_bufg_icon_tck/O
-    X4Y6 (CLOCK_ROOT)    net (fo=498, routed)         0.841     6.497    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].wr_stg_inst/wr_clk
-    SLICE_X138Y397       FDCE                                         r  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].wr_stg_inst/Q_reg_reg[0]/C
-                         clock pessimism              0.000     6.497    
-    SLICE_X138Y397       FDCE (Hold_GFF2_SLICEM_C_D)
-                                                      0.062     6.559    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].wr_stg_inst/Q_reg_reg[0]
+                         net (fo=1, routed)           1.287     5.587    dbg_hub/inst/BSCANID.u_xsdbm_id/tck_bs
+    BUFGCE_X1Y167        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.028     5.615 r  dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.u_bufg_icon_tck/O
+    X4Y6 (CLOCK_ROOT)    net (fo=498, routed)         0.849     6.464    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].wr_stg_inst/wr_clk
+    SLICE_X138Y366       FDCE                                         r  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].wr_stg_inst/Q_reg_reg[3]/C
+                         clock pessimism              0.000     6.464    
+    SLICE_X138Y366       FDCE (Hold_CFF2_SLICEM_C_D)
+                                                      0.062     6.526    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].wr_stg_inst/Q_reg_reg[3]
   -------------------------------------------------------------------
-                         data arrival                           4.056    
-                         clock arrival                          6.559    
+                         data arrival                           4.047    
+                         clock arrival                          6.526    
   -------------------------------------------------------------------
-                         relative delay                        -2.503    
+                         relative delay                        -2.479    
 
 
 
-Id: 9
+Id: 12
 set_bus_skew -from [get_cells [list {dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.wr_pntr_gc_reg[0]} {dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.wr_pntr_gc_reg[1]} {dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.wr_pntr_gc_reg[2]} {dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.wr_pntr_gc_reg[3]}]] -to [get_cells [list {dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].rd_stg_inst/Q_reg_reg[0]} {dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].rd_stg_inst/Q_reg_reg[1]} {dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].rd_stg_inst/Q_reg_reg[2]} {dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].rd_stg_inst/Q_reg_reg[3]}]] 5.000
 Requirement: 5.000ns
 Endpoints: 4
@@ -1056,15 +1401,15 @@ Endpoints: 4
 From Clock            To Clock              Endpoint Pin                    Reference Pin                   Corner  Actual(ns)  Slack(ns)
 --------------------  --------------------  ------------------------------  ------------------------------  ------  ----------  ---------
 dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/INTERNAL_TCK
-                      init_refclk           dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].rd_stg_inst/Q_reg_reg[0]/D
+                      init_refclk           dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].rd_stg_inst/Q_reg_reg[1]/D
                                                                             dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].rd_stg_inst/Q_reg_reg[3]/D
-                                                                                                            Slow         0.323      4.677
+                                                                                                            Slow         0.343      4.657
 
 
-Slack (MET) :             4.677ns  (requirement - actual skew)
-  Endpoint Source:        dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.wr_pntr_gc_reg[0]/C
+Slack (MET) :             4.657ns  (requirement - actual skew)
+  Endpoint Source:        dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.wr_pntr_gc_reg[1]/C
                             (rising edge-triggered cell FDCE clocked by dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/INTERNAL_TCK)
-  Endpoint Destination:   dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].rd_stg_inst/Q_reg_reg[0]/D
+  Endpoint Destination:   dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].rd_stg_inst/Q_reg_reg[1]/D
                             (rising edge-triggered cell FDCE clocked by init_refclk)
   Reference Source:       dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.wr_pntr_gc_reg[3]/C
                             (rising edge-triggered cell FDCE clocked by dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/INTERNAL_TCK)
@@ -1072,10 +1417,10 @@ Slack (MET) :             4.677ns  (requirement - actual skew)
                             (rising edge-triggered cell FDCE clocked by init_refclk)
   Path Type:              Bus Skew (Max at Slow Process Corner)
   Requirement:            5.000ns
-  Endpoint Relative Delay:    2.962ns
-  Reference Relative Delay:  -2.111ns
-  Relative CRPR:              4.750ns
-  Actual Bus Skew:            0.323ns  (Endpoint Relative Delay - Reference Relative Delay - Relative CRPR)
+  Endpoint Relative Delay:    3.024ns
+  Reference Relative Delay:  -2.121ns
+  Relative CRPR:              4.802ns
+  Actual Bus Skew:            0.343ns  (Endpoint Relative Delay - Reference Relative Delay - Relative CRPR)
 
 Endpoint path:
     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
@@ -1085,16 +1430,16 @@ Endpoint path:
     CONFIG_SITE_X0Y1     BSCANE2                      0.000     0.000 r  dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/INTERNAL_TCK
     CONFIG_SITE_X0Y1     BSCANE2 (Prop_BSCAN1_CONFIG_SITE_INTERNAL_TCK_TCK)
                                                       4.300     4.300 r  dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/TCK
-                         net (fo=1, routed)           1.328     5.628    dbg_hub/inst/BSCANID.u_xsdbm_id/tck_bs
-    BUFGCE_X1Y152        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
-                                                      0.028     5.656 r  dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.u_bufg_icon_tck/O
-    X4Y6 (CLOCK_ROOT)    net (fo=498, routed)         0.811     6.467    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/wr_clk
-    SLICE_X137Y397       FDCE                                         r  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.wr_pntr_gc_reg[0]/C
+                         net (fo=1, routed)           1.287     5.587    dbg_hub/inst/BSCANID.u_xsdbm_id/tck_bs
+    BUFGCE_X1Y167        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.028     5.615 r  dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.u_bufg_icon_tck/O
+    X4Y6 (CLOCK_ROOT)    net (fo=498, routed)         0.849     6.464    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/wr_clk
+    SLICE_X138Y366       FDCE                                         r  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.wr_pntr_gc_reg[1]/C
   -------------------------------------------------------------------    -------------------
-    SLICE_X137Y397       FDCE (Prop_HFF_SLICEM_C_Q)
-                                                      0.079     6.546 r  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.wr_pntr_gc_reg[0]/Q
-                         net (fo=1, routed)           0.298     6.844    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].rd_stg_inst/Q[0]
-    SLICE_X136Y397       FDCE                                         r  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].rd_stg_inst/Q_reg_reg[0]/D
+    SLICE_X138Y366       FDCE (Prop_DFF2_SLICEM_C_Q)
+                                                      0.080     6.544 r  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.wr_pntr_gc_reg[1]/Q
+                         net (fo=1, routed)           0.376     6.920    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].rd_stg_inst/Q[1]
+    SLICE_X139Y366       FDCE                                         r  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].rd_stg_inst/Q_reg_reg[1]/D
   -------------------------------------------------------------------    -------------------
 
                          (clock init_refclk rise edge)
@@ -1109,17 +1454,17 @@ Endpoint path:
                          net (fo=1, routed)           0.297     0.847    init_raw
     BUFGCE_X0Y52         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
                                                       0.024     0.871 r  init_global/O
-    X4Y7 (CLOCK_ROOT)    net (fo=9034, routed)        2.987     3.857    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].rd_stg_inst/rd_clk
+    X4Y7 (CLOCK_ROOT)    net (fo=9119, routed)        3.000     3.871    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].rd_stg_inst/rd_clk
     SLR Crossing[0->1]   
-    SLICE_X136Y397       FDCE                                         r  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].rd_stg_inst/Q_reg_reg[0]/C
-                         clock pessimism              0.000     3.857    
-    SLICE_X136Y397       FDCE (Setup_DFF2_SLICEL_C_D)
-                                                      0.025     3.882    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].rd_stg_inst/Q_reg_reg[0]
+    SLICE_X139Y366       FDCE                                         r  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].rd_stg_inst/Q_reg_reg[1]/C
+                         clock pessimism              0.000     3.871    
+    SLICE_X139Y366       FDCE (Setup_DFF2_SLICEL_C_D)
+                                                      0.025     3.896    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].rd_stg_inst/Q_reg_reg[1]
   -------------------------------------------------------------------
-                         data arrival                           6.844    
-                         clock arrival                          3.882    
+                         data arrival                           6.920    
+                         clock arrival                          3.896    
   -------------------------------------------------------------------
-                         relative delay                         2.962    
+                         relative delay                         3.024    
 
 Reference path:
     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
@@ -1129,16 +1474,16 @@ Reference path:
     CONFIG_SITE_X0Y1     BSCANE2                      0.000     0.000 r  dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/INTERNAL_TCK
     CONFIG_SITE_X0Y1     BSCANE2 (Prop_BSCAN1_CONFIG_SITE_INTERNAL_TCK_TCK)
                                                       0.465     0.465 r  dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/TCK
-                         net (fo=1, routed)           0.935     1.400    dbg_hub/inst/BSCANID.u_xsdbm_id/tck_bs
-    BUFGCE_X1Y152        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
-                                                      0.024     1.424 r  dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.u_bufg_icon_tck/O
-    X4Y6 (CLOCK_ROOT)    net (fo=498, routed)         0.709     2.133    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/wr_clk
-    SLICE_X137Y397       FDCE                                         r  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.wr_pntr_gc_reg[3]/C
+                         net (fo=1, routed)           0.908     1.373    dbg_hub/inst/BSCANID.u_xsdbm_id/tck_bs
+    BUFGCE_X1Y167        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.024     1.397 r  dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.u_bufg_icon_tck/O
+    X4Y6 (CLOCK_ROOT)    net (fo=498, routed)         0.745     2.142    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/wr_clk
+    SLICE_X138Y366       FDCE                                         r  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.wr_pntr_gc_reg[3]/C
   -------------------------------------------------------------------    -------------------
-    SLICE_X137Y397       FDCE (Prop_EFF_SLICEM_C_Q)
-                                                      0.058     2.191 r  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.wr_pntr_gc_reg[3]/Q
-                         net (fo=1, routed)           0.114     2.305    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].rd_stg_inst/Q[3]
-    SLICE_X137Y397       FDCE                                         r  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].rd_stg_inst/Q_reg_reg[3]/D
+    SLICE_X138Y366       FDCE (Prop_AFF_SLICEM_C_Q)
+                                                      0.058     2.200 r  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.wr_pntr_gc_reg[3]/Q
+                         net (fo=1, routed)           0.134     2.334    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].rd_stg_inst/Q[3]
+    SLICE_X139Y366       FDCE                                         r  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].rd_stg_inst/Q_reg_reg[3]/D
   -------------------------------------------------------------------    -------------------
 
                          (clock init_refclk rise edge)
@@ -1153,17 +1498,17 @@ Reference path:
                          net (fo=1, routed)           0.335     1.012    init_raw
     BUFGCE_X0Y52         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
                                                       0.028     1.040 r  init_global/O
-    X4Y7 (CLOCK_ROOT)    net (fo=9034, routed)        3.314     4.354    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].rd_stg_inst/rd_clk
+    X4Y7 (CLOCK_ROOT)    net (fo=9119, routed)        3.353     4.393    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].rd_stg_inst/rd_clk
     SLR Crossing[0->1]   
-    SLICE_X137Y397       FDCE                                         r  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].rd_stg_inst/Q_reg_reg[3]/C
-                         clock pessimism              0.000     4.354    
-    SLICE_X137Y397       FDCE (Hold_BFF2_SLICEM_C_D)
-                                                      0.062     4.416    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].rd_stg_inst/Q_reg_reg[3]
+    SLICE_X139Y366       FDCE                                         r  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].rd_stg_inst/Q_reg_reg[3]/C
+                         clock pessimism              0.000     4.393    
+    SLICE_X139Y366       FDCE (Hold_GFF2_SLICEL_C_D)
+                                                      0.062     4.455    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].rd_stg_inst/Q_reg_reg[3]
   -------------------------------------------------------------------
-                         data arrival                           2.305    
-                         clock arrival                          4.416    
+                         data arrival                           2.334    
+                         clock arrival                          4.455    
   -------------------------------------------------------------------
-                         relative delay                        -2.111    
+                         relative delay                        -2.121    
 
 
 

@@ -50,7 +50,7 @@ set_false_path -from [get_ports {mgmt_scl mgmt_sda}] -to [get_cells -hier -regex
 set_false_path -to [get_ports {mgmt_scl mgmt_sda mgmt_reset_gate}]
 
 # Explicit asynchronous synchronizers and stable-data mailbox paths.
-set_false_path -to [get_cells -hier -regexp {.*(pattern_req_meta|phase_req_meta|host_ack_meta_axi|pattern_ack_meta_axi|phase_ack_meta_axi)_reg\[0\].*}]
+set_false_path -to [get_cells -hier -regexp {.*(pattern_req_meta|phase_req_meta|driver_req_meta|host_ack_meta_axi|pattern_ack_meta_axi|phase_ack_meta_axi|driver_ack_meta_axi|driver_reject_meta_axi|driver_ready_meta_axi)_reg\[0\].*}]
 set_false_path -to [get_cells -hier -regexp {.*(req_sync|ack_sync|phase_ack_sync|direct_override_tx|direct_override_return)_reg\[0\].*}]
 # These are asynchronous status/toggle crossings into the management domain.
 # Exempt only the first synchronizer stage; stage-to-stage timing remains timed.
@@ -70,7 +70,7 @@ set_false_path -to [get_cells -hier -regexp {.*pi_status_meta_axi_reg\[[0-9]+\]}
 set_false_path -to [get_cells -hier -regexp {.*status_snapshot_axi_reg\[[0-9]+\]}]
 set_false_path -to [get_cells -hier -regexp {.*(host_lock_meta_axi|host_busy_meta_axi|host_fault_meta_axi)_reg}]
 # Single-bit handshake synchronizers have no [0] suffix in Vivado's cell name.
-set_false_path -to [get_cells -hier -regexp {.*(host_ack_meta_axi|pattern_ack_meta_axi|phase_ack_meta_axi)_reg}]
+set_false_path -to [get_cells -hier -regexp {.*(host_ack_meta_axi|pattern_ack_meta_axi|phase_ack_meta_axi|driver_ack_meta_axi|driver_reject_meta_axi|driver_ready_meta_axi)_reg}]
 # This intentional stroboscopic sampler captures an asynchronous phase edge;
 # a second sample stage filters metastability before VIO readout.
 set_false_path -to [get_pins -hier -regexp {.*phase_monitor/tap_sample_reg\[[0-9]+\]/D$}]
@@ -82,11 +82,29 @@ set_bus_skew 3.000 \
     -from [get_cells -hier -regexp {.*(pattern_low_axi|pattern_high_axi|phase_code_axi)_reg\[[0-9]+\].*}] \
     -to [get_cells -hier -regexp {.*(pattern_low_meta|pattern_high_meta|phase_code_meta)_reg\[[0-9]+\].*}]
 set_max_delay -datapath_only 5.000 \
+    -from [get_cells -hier -regexp {.*driver_config_axi_reg\[[0-9]+\].*}] \
+    -to [get_cells -hier -regexp {.*driver_config_meta_reg\[[0-9]+\].*}]
+set_bus_skew 3.000 \
+    -from [get_cells -hier -regexp {.*driver_config_axi_reg\[[0-9]+\].*}] \
+    -to [get_cells -hier -regexp {.*driver_config_meta_reg\[[0-9]+\].*}]
+set_max_delay -datapath_only 5.000 \
     -from [get_cells -hier -regexp {.*(pattern_hold_low|pattern_hold_high)_reg\[[0-9]+\].*}] \
     -to [get_cells -hier -regexp {.*(tx_config_low|tx_config_high)_reg\[[0-9]+\].*}]
 set_bus_skew 2.000 \
     -from [get_cells -hier -regexp {.*(pattern_hold_low|pattern_hold_high)_reg\[[0-9]+\].*}] \
     -to [get_cells -hier -regexp {.*(tx_config_low|tx_config_high)_reg\[[0-9]+\].*}]
+set_max_delay -datapath_only 5.000 \
+    -from [get_cells -hier -regexp {.*driver_hold_(diffctrl|maincursor)_reg\[[0-9]+\].*}] \
+    -to [get_cells -hier -regexp {.*tx_driver_(diffctrl|maincursor)_reg\[[0-9]+\].*}]
+set_bus_skew 2.000 \
+    -from [get_cells -hier -regexp {.*driver_hold_(diffctrl|maincursor)_reg\[[0-9]+\].*}] \
+    -to [get_cells -hier -regexp {.*tx_driver_(diffctrl|maincursor)_reg\[[0-9]+\].*}]
+set_max_delay -datapath_only 5.000 \
+    -from [get_cells -hier -regexp {.*driver_applied_config_init_reg\[[0-9]+\].*}] \
+    -to [get_cells -hier -regexp {.*driver_applied_meta_axi_reg\[[0-9]+\].*}]
+set_bus_skew 3.000 \
+    -from [get_cells -hier -regexp {.*driver_applied_config_init_reg\[[0-9]+\].*}] \
+    -to [get_cells -hier -regexp {.*driver_applied_meta_axi_reg\[[0-9]+\].*}]
 
 # Bounded Gray counter crossing from the timing input into the management
 # clock. Do not use broad asynchronous clock groups: they mask these bounds.

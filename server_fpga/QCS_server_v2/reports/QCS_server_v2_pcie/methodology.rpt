@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
-| Date         : Tue Dec 15 12:38:23 2026
+| Date         : Thu Dec 17 17:46:13 2026
 | Host         : qchip-1 running 64-bit Ubuntu 20.04.6 LTS
 | Command      : report_methodology -file /home/zyc/QCS/QCS_server/server_fpga/QCS_server_v2/reports/QCS_server_v2_pcie/methodology.rpt
 | Design       : qcs_server_v2_pcie_top
@@ -23,35 +23,22 @@ Table of Contents
           Floorplan: impl_1
       Design limits: <entire design considered>
              Max checks: <unlimited>
-             Checks found: 27
-+-----------+------------------+---------------------------------------------------+--------+
-| Rule      | Severity         | Description                                       | Checks |
-+-----------+------------------+---------------------------------------------------+--------+
-| TIMING-6  | Critical Warning | No common primary clock between related clocks    | 1      |
-| TIMING-7  | Critical Warning | No common node between related clocks             | 1      |
-| LUTAR-1   | Warning          | LUT drives async reset alert                      | 13     |
-| TIMING-9  | Warning          | Unknown CDC Logic                                 | 1      |
-| TIMING-10 | Warning          | Missing property on synchronizer                  | 1      |
-| TIMING-13 | Warning          | Timing paths ignored due to path segmentation     | 2      |
-| TIMING-16 | Warning          | Large setup violation                             | 3      |
-| TIMING-34 | Warning          | Bus skew constraint with unrealistic value        | 1      |
-| CLKC-11   | Advisory         | MMCME4 divide could be done by BUFG_GT            | 1      |
-| CLKC-30   | Advisory         | MMCME4 not driven by IO has BUFG in feedback loop | 1      |
-| CLKC-56   | Advisory         | MMCME4 with global clock driver has no LOC        | 2      |
-+-----------+------------------+---------------------------------------------------+--------+
+             Checks found: 23
++-----------+----------+---------------------------------------------------+--------+
+| Rule      | Severity | Description                                       | Checks |
++-----------+----------+---------------------------------------------------+--------+
+| LUTAR-1   | Warning  | LUT drives async reset alert                      | 13     |
+| TIMING-9  | Warning  | Unknown CDC Logic                                 | 1      |
+| TIMING-10 | Warning  | Missing property on synchronizer                  | 1      |
+| TIMING-13 | Warning  | Timing paths ignored due to path segmentation     | 2      |
+| TIMING-34 | Warning  | Bus skew constraint with unrealistic value        | 2      |
+| CLKC-11   | Advisory | MMCME4 divide could be done by BUFG_GT            | 1      |
+| CLKC-30   | Advisory | MMCME4 not driven by IO has BUFG in feedback loop | 1      |
+| CLKC-56   | Advisory | MMCME4 with global clock driver has no LOC        | 2      |
++-----------+----------+---------------------------------------------------+--------+
 
 2. REPORT DETAILS
 -----------------
-TIMING-6#1 Critical Warning
-No common primary clock between related clocks  
-The clocks init_refclk and axi_clk are related (timed together) but they have no common primary clock. The design could fail in hardware. To find a timing path between these clocks, run the following command: report_timing -from [get_clocks init_refclk] -to [get_clocks axi_clk]
-Related violations: <none>
-
-TIMING-7#1 Critical Warning
-No common node between related clocks  
-The clocks init_refclk and axi_clk are related (timed together) but they have no common node. The design could fail in hardware. To find a timing path between these clocks, run the following command: report_timing -from [get_clocks init_refclk] -to [get_clocks axi_clk]
-Related violations: <none>
-
 LUTAR-1#1 Warning
 LUT drives async reset alert  
 LUT cell dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/rstblk/ngwrdrst.grst.g7serrst.gwrrd_rst_sync_stage[2].rrst_inst/ngwrdrst.grst.g7serrst.rd_rst_reg[2]_i_1, with 2 or more inputs, drives asynchronous preset/clear pin(s) dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/rstblk/ngwrdrst.grst.g7serrst.rd_rst_reg_reg[0]/PRE,
@@ -168,24 +155,14 @@ Timing paths ignored due to path segmentation
 Some timing paths are not reported due to path segmentation on pin(s) phase_monitor/sample_mmcm/CLKOUT0. To prevent path segmentation, all the Min and Max delay constraints should be defined with a list of valid startpoints and endpoints
 Related violations: <none>
 
-TIMING-16#1 Warning
-Large setup violation  
-There is a large setup violation of -1.623 ns between control_bridge/pattern_ack_toggle_init_reg/C (clocked by init_refclk) and control_bridge/pattern_ack_meta_axi_reg/D (clocked by axi_clk). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
-Related violations: <none>
-
-TIMING-16#2 Warning
-Large setup violation  
-There is a large setup violation of -1.628 ns between control_bridge/phase_ack_toggle_init_reg/C (clocked by init_refclk) and control_bridge/phase_ack_meta_axi_reg/D (clocked by axi_clk). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
-Related violations: <none>
-
-TIMING-16#3 Warning
-Large setup violation  
-There is a large setup violation of -1.654 ns between control_bridge/host_ack_toggle_reg/C (clocked by init_refclk) and control_bridge/host_ack_meta_axi_reg/D (clocked by axi_clk). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
-Related violations: <none>
-
 TIMING-34#1 Warning
 Bus skew constraint with unrealistic value  
-Bus Skew constraint with unrealistic value (< min of half source and destination clock period) or < 1 ns requirement (see constraint position 135 in the Timing Constraint window in Vivado IDE). Setting a very aggressive value results in increased runtime. First endpoint covered by the constraint: tx_config_high_reg[0]/D
+Bus Skew constraint with unrealistic value (< min of half source and destination clock period) or < 1 ns requirement (see constraint position 138 in the Timing Constraint window in Vivado IDE). Setting a very aggressive value results in increased runtime. First endpoint covered by the constraint: tx_config_high_reg[0]/D
+Related violations: <none>
+
+TIMING-34#2 Warning
+Bus skew constraint with unrealistic value  
+Bus Skew constraint with unrealistic value (< min of half source and destination clock period) or < 1 ns requirement (see constraint position 140 in the Timing Constraint window in Vivado IDE). Setting a very aggressive value results in increased runtime. First endpoint covered by the constraint: tx_driver_diffctrl_reg[0]/D
 Related violations: <none>
 
 CLKC-11#1 Advisory

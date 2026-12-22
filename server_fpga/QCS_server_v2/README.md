@@ -20,9 +20,11 @@ signature and the `QCS2` extension signature before writing. It never
 reprograms the FPGA and never retries a command whose completion is uncertain.
 
 ```bash
+python3 fpga_control.py
 python3 server_fpga/QCS_server_v2/pcie_control.py status
 python3 server_fpga/QCS_server_v2/pcie_control.py pattern 2 2
 python3 server_fpga/QCS_server_v2/pcie_control.py phase 16
+python3 server_fpga/QCS_server_v2/pcie_control.py tx-driver 24 80
 python3 server_fpga/QCS_server_v2/pcie_control.py u24-read 0x30d
 python3 server_fpga/QCS_server_v2/pcie_control.py load-profile --dry-run
 python3 server_fpga/QCS_server_v2/pcie_control.py load-profile
@@ -43,6 +45,23 @@ summarizes the profile without opening the XDMA device or writing hardware.
 65535 bits. Completion means the new pattern was acknowledged in the GTY TX
 user-clock domain. `phase CODE` writes an absolute PI code in 0..127; the
 reported success includes DRP register readback, not optical phase measurement.
+`tx-driver DIFFCTRL MAINCURSOR` sets the two GTY output driver controls
+together.
+`TXDIFFCTRL` accepts 0..31, and `TXMAINCURSOR` accepts 52, 56, 60, 64, 68,
+72, 76, or 80. Power-up values remain 24 and 80. The command is rejected
+unless TX is ready and is acknowledged only after the values reach the GTY
+control inputs in the TX user-clock domain. This is not an electrical swing,
+eye-opening, or BER measurement.
+
+`fpga_control.py` opens a standalone Tk GUI for the v2 image. It controls
+pattern, absolute PIPPM, and TX driver controls over PCIe, and pump repetition
+rate/pulse width over JTAG/VIO. The driver controls default to 24/80 and are
+not applied until requested. The pump width defaults to one serializer bit and is not applied
+until requested. Status and acknowledgements are read-only displays. The GUI
+uses the matching v2 `.ltx`, Vivado at `/home/alzhu/vivado_dl/2025.2/Vivado/bin/vivado`,
+the local `hw_server` on port 3121, and target `*210249AE83E1*`. Opening it does
+not change FPGA settings. Pump settings can briefly pause the output when
+applied.
 
 The U24 PPM command requires the reviewed server N1 baseline and limits
 `|ppm|` to 200. It reads the upper nibble, writes the six N1 bytes using the
@@ -66,6 +85,9 @@ The BAR register map is:
 | `0x2C` | W/R | PI commit key `PI11` (`0x50493131`); busy/reject status |
 | `0x30` | R | PI DRP code/valid/override/fault/busy/ack status |
 | `0x34` | R | PCIe extension identity `QCS2` (`0x51435332`) |
+| `0x38` | R | TX driver capability `SWNG` (`0x53574E47`) |
+| `0x3C` | R/W | Staged driver config: main cursor in bits 11:5, diff control in bits 4:0 |
+| `0x40` | R/W | Write `SWG1` (`0x53574731`) to commit; read busy/reject/ack/ready/applied status |
 
 ## Build
 

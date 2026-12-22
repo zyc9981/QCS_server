@@ -275,8 +275,8 @@ def open_qutag_timestamp_window(app):
             app.qutag_timestamp_counter_hardware_channels.setdefault(
                 physical_channel, int(hardware_channel)
             )
-    # requested_counter_indices = list(getattr(app, "spd_counter_indices", [1, 2])) + [3, 4]
-    requested_counter_indices = list(getattr(app, "spd_counter_indices", [1, 2])) + [3]
+    requested_counter_indices = list(getattr(app, "spd_counter_indices", [1, 2])) + [3, 4]
+    # requested_counter_indices = list(getattr(app, "spd_counter_indices", [1, 2])) + [3]
     app.qutag_timestamp_counter_indices = (
         list(
             dict.fromkeys(
@@ -1350,11 +1350,11 @@ def _start_timestamp_recording(app):
             ptu_path = None
 
     try:
-        # channels = list(getattr(app, "time_tagger_setting_channels", [1, 2, 3, 4]))
-        channels = [
-            ch for ch in app.time_tagger_setting_channels
-            if ch != 4
-        ]
+        channels = list(getattr(app, "time_tagger_setting_channels", [1, 2, 3, 4]))
+        # channels = [
+        #     ch for ch in app.time_tagger_setting_channels
+        #     if ch != 4
+        # ]
         app.time_tagger_file_writer = app.create_time_tagger_file_writer(filename, channels)
     except Exception as exc:
         if use_hydraharp:

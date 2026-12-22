@@ -17,6 +17,8 @@ QCLK_ID = 0x51434C4B
 QCS_EXTENSION_ID = 0x51435332
 PATTERN_COMMIT = 0x50415431
 PHASE_COMMIT = 0x50493131
+TX_DRIVER_ID = 0x53574E47
+TX_DRIVER_COMMIT = 0x53574731
 BAR_SIZE = 4096
 U24_PROFILE_DEFAULT = (Path(__file__).resolve().parent / "profiles" /
                        "HTG930_server_v2_U24-HTGU24-Registers.txt")
@@ -158,6 +160,61 @@ class PcieControl:
                 "completion_means": "GTY DRP register readback matched; no optical phase measurement"}
 
     @staticmethod
+    def decode_tx_driver_status(status):
+        packed = (status >> 4) & 0xFFF
+        return {
+            "busy": bool(status & 0x1),
+            "rejected": bool(status & 0x2),
+            "ack": (status >> 2) & 1,
+            "tx_ready": bool(status & 0x8),
+            "applied_valid": bool(status & (1 << 16)),
+            "txdiffctrl": packed & 0x1F,
+            "txmaincursor": (packed >> 5) & 0x7F,
+            "raw": f"0x{status:08x}",
+        }
+
+    def set_tx_driver(self, diffctrl, maincursor, timeout=3.0):
+        """Set TXDIFFCTRL/TXMAINCURSOR through the PCIe BAR mailbox.
+
+        Completion confirms that the values reached the GTY control inputs in
+        TXUSRCLK2. It is not a measurement of electrical swing or eye quality.
+        """
+        diffctrl, maincursor = int(diffctrl), int(maincursor)
+        if not 0 <= diffctrl <= 31:
+            raise ValueError("TXDIFFCTRL must be in 0..31")
+        if not 52 <= maincursor <= 80 or maincursor % 4:
+            raise ValueError("TXMAINCURSOR must be 52, 56, ..., 80")
+        if self.read32(0x38) != TX_DRIVER_ID:
+            raise RuntimeError("FPGA image lacks the PCIe TX driver control extension; load the updated QCS_server_v2 image")
+        initial = self.decode_tx_driver_status(self.read32(0x40))
+        if initial["busy"]:
+            raise RuntimeError("A TX driver update is already pending; inspect status before retrying")
+        if not initial["tx_ready"]:
+            raise RuntimeError("GTY TX is not ready; no driver command was submitted")
+        config = (maincursor << 5) | diffctrl
+        self.write32(0x3C, config)
+        self.write32(0x40, TX_DRIVER_COMMIT)
+        deadline = time.monotonic() + timeout
+        while time.monotonic() < deadline:
+            status = self.decode_tx_driver_status(self.read32(0x40))
+            if status["rejected"]:
+                raise RuntimeError(f"FPGA rejected TX driver update (status={status['raw']})")
+            if not status["busy"] and status["ack"] != initial["ack"]:
+                if (not status["applied_valid"] or status["txdiffctrl"] != diffctrl
+                        or status["txmaincursor"] != maincursor):
+                    raise RuntimeError(f"TX driver acknowledgement/readback mismatch (status={status['raw']})")
+                return {
+                    "txdiffctrl": diffctrl,
+                    "txmaincursor": maincursor,
+                    "status": status,
+                    "applied_to_gtwizard_inputs": True,
+                    "electrical_swing_verified": False,
+                    "completion_means": "GTY TX-domain input acknowledgement; no electrical swing measurement",
+                }
+            time.sleep(0.001)
+        raise TimeoutError("Timed out waiting for TX driver acknowledgement; inspect status before retrying")
+
+    @staticmethod
     def _i2c_payload(address, register, mux, read, value=0):
         page, pointer = divmod(address, 256)
         if not 0 <= page <= 31:
@@ -284,6 +341,9 @@ def main():
     pattern.add_argument("n_high", type=int)
     phase = commands.add_parser("phase")
     phase.add_argument("code", type=int)
+    driver = commands.add_parser("tx-driver", help="set GTY TXDIFFCTRL and TXMAINCURSOR over PCIe")
+    driver.add_argument("diffctrl", type=int, help="TXDIFFCTRL value, 0..31")
+    driver.add_argument("maincursor", type=int, help="TXMAINCURSOR value: 52, 56, 60, 64, 68, 72, 76, or 80")
     read = commands.add_parser("u24-read")
     read.add_argument("address", type=lambda x: int(x, 0))
     set_ppm = commands.add_parser("u24-set-ppm")
@@ -319,11 +379,15 @@ def main():
                           "u24_status": f"0x{ctl.read32(0x04):08x}",
                           "pattern_status": f"0x{ctl.read32(0x24):08x}",
                           "phase_command_status": f"0x{ctl.read32(0x2C):08x}",
-                          "phase_status": f"0x{ctl.read32(0x30):03x}"}
+                          "phase_status": f"0x{ctl.read32(0x30):03x}",
+                          "tx_driver_id": f"0x{ctl.read32(0x38):08x}",
+                          "tx_driver_status": ctl.decode_tx_driver_status(ctl.read32(0x40))}
             elif args.command == "pattern":
                 result = ctl.set_pattern(args.n_low, args.n_high)
             elif args.command == "phase":
                 result = ctl.set_phase(args.code)
+            elif args.command == "tx-driver":
+                result = ctl.set_tx_driver(args.diffctrl, args.maincursor)
             elif args.command == "u24-read":
                 result = {"address": f"0x{args.address:03x}",
                           "value": f"0x{ctl.u24_read(args.address):02x}"}

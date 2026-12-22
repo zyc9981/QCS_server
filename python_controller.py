@@ -141,7 +141,8 @@ class App(TxCommandsMixin, RxCommandsMixin):
         self.time_tagger_reference_clock_channel = 4
         self.time_tagger_reference_clock_frequency_hz = 10e6
         self.time_tagger_reference_clock_time_constant_s = 1e-3
-        self.enable_ttx_software_reference_clock = True
+        # self.enable_ttx_software_reference_clock = True
+        self.enable_ttx_software_reference_clock = False
         self.time_tagger_reference_clock_enabled = False
         # self.time_tagger_setting_channels = [1, 2, 3, 4]
         self.time_tagger_setting_channels = [1, 2, -3, 4]

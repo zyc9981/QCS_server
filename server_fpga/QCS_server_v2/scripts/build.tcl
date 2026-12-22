@@ -56,7 +56,7 @@ set_property -dict [list CONFIG.GT_TYPE {GTY} CONFIG.GT_DIRECTION {BOTH} \
     CONFIG.TX_DATA_ENCODING {RAW} CONFIG.TX_USER_DATA_WIDTH {128} \
     CONFIG.TX_INT_DATA_WIDTH {64} CONFIG.TX_OUTCLK_SOURCE {TXOUTCLKPMA} \
     CONFIG.LOCATE_TX_USER_CLOCKING {CORE} CONFIG.FREERUN_FREQUENCY {200} \
-    CONFIG.ENABLE_OPTIONAL_PORTS {qpll1lock_out txpippmen_in txpippmovrden_in txpippmpd_in txpippmsel_in txpippmstepsize_in drpclk_in drpaddr_in drpen_in drpwe_in drpdi_in drpdo_out drprdy_out}] \
+    CONFIG.ENABLE_OPTIONAL_PORTS {qpll1lock_out txpippmen_in txpippmovrden_in txpippmpd_in txpippmsel_in txpippmstepsize_in txdiffctrl_in txmaincursor_in drpclk_in drpaddr_in drpen_in drpwe_in drpdi_in drpdo_out drprdy_out}] \
     [get_ips qcs_raw_gty_tx_diag]
 
 foreach ip [concat $xdma_ip [get_ips {server_pulse_vio node_timing_vio node_gty_diag_vio node_pi_direct_vio node_pi_control_vio node_pi_capture_vio qcs_raw_gty_tx_diag}]] {

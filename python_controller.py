@@ -835,13 +835,13 @@ class App(TxCommandsMixin, RxCommandsMixin):
         self.time_tagger_marker(f"Acquisition started: Histogram start={start_channel} stop={stop_channel}")
         return measurement
 
-    def create_time_tagger_stream(self, max_events):
-        """Create a separate in-memory event reader for QCS acquisition."""
+    def create_time_tagger_stream(self, max_events, channels=None):
+        """Create an independent event reader for the selected inputs."""
         if self.time_tagger is None or TimeTagger is None:
             raise RuntimeError("Time Tagger X is not initialized")
         return TimeTagger.TimeTagStream(
             tagger=self.time_tagger, n_max_events=int(max_events),
-            channels=list(self.time_tagger_setting_channels))
+            channels=list(self.time_tagger_setting_channels if channels is None else channels))
 
     def create_time_tagger_file_writer(self, filename, channels):
         """Start a Time Tagger X FileWriter for the selected input channels."""
@@ -870,6 +870,10 @@ class App(TxCommandsMixin, RxCommandsMixin):
         return measurement
 
     def shutdown_time_tagger(self):
+        monitor = getattr(self, "tcspc_monitor", None)
+        if monitor is not None:
+            monitor.stop()
+            self.tcspc_monitor = None
         logger = getattr(self, "time_tagger_logger", None)
         if logger is not None:
             logger.info("Time Tagger X shutdown requested")

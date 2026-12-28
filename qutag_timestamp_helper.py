@@ -1,4 +1,5 @@
 import collections
+import json
 import math
 import os
 import subprocess
@@ -26,6 +27,9 @@ from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 from optical_stream import OpticalLink, hydraharp_blocks, capture_hh_qsfp
 from qsfp_mode_ui import get_qsfp_modes
 from internet_timetag import InternetCoordinator
+from folded_histogram import FoldedHistogram
+
+TCSPC_SETTINGS = Path(__file__).resolve().with_name("tcspc_settings.json")
 
 
 TIMETAG_UI = {
@@ -205,19 +209,7 @@ def _style_legend(app, legend):
         text.set_color(colors["text"])
 
 
-def _qcs_integer_value(text, label):
-    try:
-        value = float(text)
-    except (TypeError, ValueError) as exc:
-        raise ValueError(f"{label} must be a whole number") from exc
-    if not math.isfinite(value) or not value.is_integer():
-        raise ValueError(f"{label} must be a whole number")
-    return int(value)
-
-
 def open_qutag_timestamp_window(app):
-    from QCS_algorithm import DEFAULT_QCS_CONFIG
-
     existing_window = getattr(app, "qutag_timestamp_win", None)
     if existing_window is not None and existing_window.winfo_exists():
         existing_window.lift()
@@ -331,110 +323,42 @@ def open_qutag_timestamp_window(app):
     content.grid_rowconfigure(1, weight=1, uniform="timestamp_rows")
     count_plot_frame = _frame(app, content, surface=True)
     count_plot_frame.grid(row=0, column=0, sticky="nsew", padx=(0, 6), pady=(0, 6))
-    placeholder_plot_frame = _frame(app, content, surface=True)
-    placeholder_plot_frame.grid(row=0, column=1, sticky="nsew", padx=(6, 0), pady=(0, 6))
+    tcspc_plot_frame = _frame(app, content, surface=True)
+    tcspc_plot_frame.grid(row=0, column=1, sticky="nsew", padx=(6, 0), pady=(0, 6))
     controls_panel = _frame(app, content, surface=True)
     controls_panel.grid(row=1, column=0, sticky="nsew", padx=(0, 6))
     controls_panel.grid_columnconfigure(0, weight=1)
-    qcs_panel = _frame(app, content)
-    qcs_panel.grid(row=1, column=1, sticky="nsew", padx=(6, 0))
-    qcs_panel.grid_columnconfigure(0, weight=1)
-    qcs_panel.grid_rowconfigure(0, weight=1, uniform="qcs_sections")
-    qcs_panel.grid_rowconfigure(1, weight=1, uniform="qcs_sections")
-    init_panel = _frame(app, qcs_panel, surface=True)
-    init_panel.grid(row=0, column=0, sticky="nsew", pady=(0, 4))
-    tracking_panel = _frame(app, qcs_panel, surface=True)
-    tracking_panel.grid(row=1, column=0, sticky="nsew", pady=(4, 0))
-    _label(app, init_panel, text="QCS initialization").grid(
-        row=0, column=0, columnspan=4, sticky="w", padx=12, pady=(8, 4))
-
-    def qcs_parameter(parent, label, variable_name, entry_name, saved_name, default,
-                      row_index, column_index):
-        # Stack each label above its entry in a shared four-column grid.
-        group = _frame(app, parent)
-        group.grid(row=row_index, column=column_index, sticky="ew", padx=5, pady=(6, 6))
-        group.grid_columnconfigure(0, weight=1)
-        _label(app, group, text=label).grid(row=0, column=0, sticky="w", pady=(0, 3))
-        initial_value = getattr(app, saved_name, default)
-        if variable_name in ("qcs_sweep_num_var", "qcs_init_bin_number_var", "qcs_fine_steps_var"):
-            try:
-                initial_value = str(_qcs_integer_value(initial_value, label))
-            except ValueError:
-                pass
-        var = StringVar(value=initial_value)
-        setattr(app, variable_name, var)
-        entry = _entry(app, group, textvariable=var, width=9)
-        entry.configure(bg="white", fg="black", insertbackground="black",
-                        disabledbackground="white", disabledforeground="#666666")
-        entry.grid(row=1, column=0, sticky="ew")
-        setattr(app, entry_name, entry)
-
-    for column in range(4):
-        init_panel.grid_columnconfigure(column, weight=1, uniform="qcs_init_parameters")
-
-    qcs_parameter(init_panel, "init_Ta_s", "qcs_init_interval_var",
-                  "qcs_init_interval_entry", "qcs_init_interval_text",
-                  f"{DEFAULT_QCS_CONFIG['init_interval_s']:g}", 1, 0)
-    qcs_parameter(init_panel, "Ta_s", "qcs_interval_var",
-                  "qcs_interval_entry", "qcs_interval_text",
-                  f"{DEFAULT_QCS_CONFIG['acquisition_interval_s']:g}", 1, 1)
-    qcs_parameter(init_panel, "latency_ms", "qcs_latency_ms_var",
-                  "qcs_latency_ms_entry", "qcs_latency_ms_text",
-                  f"{DEFAULT_QCS_CONFIG['latency_ms']:g}", 1, 2)
-    qcs_parameter(init_panel, "init_tau_range_ms", "qcs_offset_range_var",
-                  "qcs_offset_range_entry", "qcs_offset_range_text",
-                  f"{DEFAULT_QCS_CONFIG['init_time_offset_range_ms']:g}", 1, 3)
-
-    qcs_parameter(init_panel, "init_bin_num", "qcs_init_bin_number_var",
-                  "qcs_init_bin_number_entry", "qcs_init_bin_number_text",
-                  str(DEFAULT_QCS_CONFIG['init_bin_number']), 2, 0)
-    qcs_parameter(init_panel, "coarse_range", "qcs_sweep_range_var",
-                  "qcs_sweep_range_entry", "qcs_sweep_range_text",
-                  f"{DEFAULT_QCS_CONFIG['sweep_range_ps_per_s']:g}", 2, 1)
-    qcs_parameter(init_panel, "coarse_steps", "qcs_sweep_num_var",
-                  "qcs_sweep_num_entry", "qcs_sweep_num_text",
-                  str(DEFAULT_QCS_CONFIG['coarse_steps']), 2, 2)
-    qcs_parameter(init_panel, "fine_steps", "qcs_fine_steps_var",
-                  "qcs_fine_steps_entry", "qcs_fine_steps_text",
-                  str(DEFAULT_QCS_CONFIG['fine_steps']), 2, 3)
-
-    app.qcs_initial_clock_adjustment_var = BooleanVar(
-        value=getattr(app, 'qcs_initial_clock_adjustment_enabled', True))
-    app.qcs_initial_clock_adjustment_checkbox = _checkbutton(
-        app, init_panel, text="Send clock adjustment after global alignment",
-        variable=app.qcs_initial_clock_adjustment_var)
-    app.qcs_initial_clock_adjustment_checkbox.grid(
-        row=3, column=0, columnspan=4, sticky="w", padx=12, pady=(4, 2))
-
-    app.qcs_initialization_var = StringVar(value="Waiting for initialization")
-    init_label = _label(app, init_panel, textvariable=app.qcs_initialization_var)
-    init_label.configure(wraplength=500, justify="left")
-    init_label.grid(row=4, column=0, columnspan=4, sticky="w", padx=12, pady=4)
-
-    _label(app, tracking_panel, text="QCS live tracking").grid(
-        row=0, column=0, sticky="w", padx=12, pady=(8, 4))
-    tracking_panel.grid_columnconfigure(0, weight=1)
-    live_parameters = _frame(app, tracking_panel)
-    live_parameters.grid(row=1, column=0, sticky="w", padx=7)
-    qcs_parameter(live_parameters, "correction_gain", "qcs_correction_gain_var",
-                  "qcs_correction_gain_entry", "qcs_correction_gain_text",
-                  f"{DEFAULT_QCS_CONFIG['live_correction_gain']:g}", 0, 0)
-    app.qcs_clock_adjustment_var = BooleanVar(
-        value=getattr(app, 'qcs_live_clock_adjustment_enabled', True))
-    app.qcs_clock_adjustment_checkbox = _checkbutton(
-        app, live_parameters, text="Send live clock adjustment",
-        variable=app.qcs_clock_adjustment_var,
-        command=lambda: _toggle_qcs_clock_adjustment(app))
-    app.qcs_clock_adjustment_checkbox.grid(
-        row=0, column=1, sticky="w", padx=(12, 5), pady=6)
-    app.qcs_status_var = StringVar(value="Idle — enable Internet and wait for the remote node")
-    app.qcs_quality_var = StringVar(value="Live step: waiting for a completed interval")
-    for row, variable in enumerate(
-        (app.qcs_status_var, app.qcs_quality_var), start=2
-    ):
-        label = _label(app, tracking_panel, textvariable=variable)
-        label.configure(wraplength=500, justify="left")
-        label.grid(row=row, column=0, sticky="w", padx=12, pady=3)
+    panel = _frame(app, content, surface=True)
+    panel.grid(row=1, column=1, sticky="nsew", padx=(6, 0))
+    _label(app, panel, text="TCSPC · Time Tagger X").grid(
+        row=0, column=0, columnspan=3, sticky="w", padx=12, pady=12)
+    app.tcspc_monitor = None
+    app.tcspc_entries = {}
+    app.tcspc_vars = {}
+    saved = _load_tcspc_settings(app)
+    app.tcspc_settings = saved
+    fields = [
+        ("frequency", "Pulse repetition (Hz)", "50000000"),
+        ("ppm", "Initial offset (ppm)", "0"),
+        ("block_s", "Block (s)", "0.1"),
+        ("bins", "Histogram bins", "1024"),
+        ("channel", "Input channel", "4"),
+    ]
+    for i, (key, label, default) in enumerate(fields):
+        row, col = divmod(i, 3)
+        panel.grid_columnconfigure(col, weight=1, uniform="tcspc")
+        _label(app, panel, text=label).grid(row=1+2*row, column=col, sticky="w", padx=12)
+        var = app.tcspc_vars[key] = StringVar(value=saved.get(key, default))
+        entry = _entry(app, panel, textvariable=var, width=12)
+        entry.bind("<FocusOut>", lambda event: _save_tcspc_settings(app), add="+")
+        entry.bind("<Return>", lambda event: _save_tcspc_settings(app), add="+")
+        entry.grid(row=2+2*row, column=col, sticky="ew", padx=12, pady=(3, 10))
+        app.tcspc_entries[key] = entry
+    app.tcspc_status = StringVar(value="Idle" if app.qutag_timestamp_time_tagger_available
+                                  else "Time Tagger X unavailable")
+    status = _label(app, panel, textvariable=app.tcspc_status)
+    status.configure(wraplength=460, justify="left")
+    status.grid(row=5, column=0, columnspan=3, sticky="w", padx=12, pady=8)
 
     figure = Figure(figsize=(4.8, 2.7), dpi=100)
     axis = figure.add_subplot(111)
@@ -465,26 +389,18 @@ def open_qutag_timestamp_window(app):
     )
     app.qutag_timestamp_canvas.get_tk_widget().pack(fill="both", expand=True, padx=8, pady=8)
 
-    placeholder_figure = Figure(figsize=(4.8, 2.7), dpi=100)
-    placeholder_axis = placeholder_figure.add_subplot(111)
-    _style_plot(app, placeholder_figure, placeholder_axis)
-    placeholder_axis.set_title("Live QCS time offset")
-    placeholder_axis.set_xlabel("Elapsed time (s)")
-    placeholder_axis.set_ylabel("tau_ps (ps)")
-    (app.qutag_timestamp_tau_line,) = placeholder_axis.plot([], [], color="tab:blue", lw=1.2)
-    app.qutag_timestamp_tau_controller = None
-    app.qutag_timestamp_tau_version = -1
-    placeholder_figure.subplots_adjust(left=0.16, right=0.985, bottom=0.12, top=0.92)
-    app.qutag_timestamp_placeholder_axis = placeholder_axis
-    app.qutag_timestamp_placeholder_canvas = FigureCanvasTkAgg(
-        placeholder_figure, master=placeholder_plot_frame
-    )
-    app.qutag_timestamp_placeholder_canvas.get_tk_widget().configure(
-        bg=_ui(app)["surface"], highlightthickness=0
-    )
-    app.qutag_timestamp_placeholder_canvas.get_tk_widget().pack(
-        fill="both", expand=True, padx=8, pady=8
-    )
+    folded = Figure(figsize=(4.8, 2.7), dpi=100)
+    app.tcspc_axis = folded.add_subplot(111)
+    _style_plot(app, folded, app.tcspc_axis)
+    app.tcspc_axis.set_title("Folded photon histogram")
+    app.tcspc_axis.set_xlabel("Phase within pulse period (ns)")
+    app.tcspc_axis.set_ylabel("Counts")
+    app.tcspc_axis.set_ylim(0, 1)
+    (app.tcspc_line,) = app.tcspc_axis.plot([], [], lw=1.2, drawstyle="steps-mid")
+    folded.subplots_adjust(left=0.16, right=0.97, bottom=0.18, top=0.88)
+    app.tcspc_canvas = FigureCanvasTkAgg(folded, master=tcspc_plot_frame)
+    app.tcspc_canvas.get_tk_widget().configure(bg=_ui(app)["surface"], highlightthickness=0)
+    app.tcspc_canvas.get_tk_widget().pack(fill="both", expand=True, padx=8, pady=8)
 
     file_frame = _frame(app, controls_panel)
     file_frame.pack(fill="x", padx=10, pady=(10, 6))
@@ -724,187 +640,127 @@ def open_qutag_timestamp_window(app):
         variant="danger",
     ).pack(side="right")
 
-    app.qcs_start_button = _button(app, button_frame, text="QCS_start",
-                                   command=lambda: _start_qcs(app), variant="primary")
-    app.qcs_start_button.pack(side="left", padx=(0, 8))
-    app.qcs_stop_button = _button(app, button_frame, text="QCS_stop",
-                                  command=lambda: _stop_qcs(app))
-    app.qcs_stop_button.pack(side="left", padx=(0, 8))
-    app.qcs_stop_button.configure(state="disabled")
-    _poll_qcs(app)
+    app.tcspc_button = _button(app, button_frame, text="TCSPC",
+                               command=lambda: _toggle_tcspc(app), variant="primary")
+    app.tcspc_button.pack(side="left", padx=(0, 8))
+    if not app.qutag_timestamp_time_tagger_available:
+        app.tcspc_button.configure(state="disabled")
 
     app.qutag_timestamp_win.protocol("WM_DELETE_WINDOW", lambda: _close_timestamp_window(app))
+    # Destroying the parent window can bypass WM_DELETE_WINDOW.
+    def release_tcspc(event):
+        if event.widget is not app.qutag_timestamp_win:
+            return
+        _save_tcspc_settings(app)
+        if app.tcspc_monitor is not None:
+            app.tcspc_monitor.stop()
+            app.tcspc_monitor = None
+
+    app.qutag_timestamp_win.bind("<Destroy>", release_tcspc, add="+")
     _poll_qutag_counts(app)
 
 
-def _start_qcs(app):
-    from QCS_algorithm import RealtimeG2Controller
-    previous = getattr(app, "qcs_controller", None)
-    if previous is not None and previous.busy:
+def _tcspc_config(app, settings):
+    channel = int(settings["channel"])
+    available = app.qutag_timestamp_counter_hardware_channels
+    channel = available.get(channel, channel)
+    if channel not in available.values():
+        raise ValueError("Choose a configured input channel: " +
+                         ", ".join(map(str, available.values())))
+    return channel, FoldedHistogram(settings["frequency"], settings["ppm"],
+                                    settings["block_s"], settings["bins"])
+
+
+def _load_tcspc_settings(app):
+    try:
+        saved = json.loads(TCSPC_SETTINGS.read_text(encoding="utf-8"))
+        if not isinstance(saved, dict) or not all(isinstance(v, str) for v in saved.values()):
+            return {}
+        _tcspc_config(app, saved)
+        return saved
+    except (OSError, ValueError, KeyError, OverflowError):
+        return {}
+
+
+def _save_tcspc_settings(app):
+    settings = {key: var.get().strip() for key, var in app.tcspc_vars.items()}
+    if settings == app.tcspc_settings:
         return
     try:
-        interval = float(app.qcs_interval_var.get())
-        sweep_num = _qcs_integer_value(app.qcs_sweep_num_var.get(), "sweep_num")
-        fine_steps = _qcs_integer_value(app.qcs_fine_steps_var.get(), "fine_steps")
-        init_bin_number = _qcs_integer_value(
-            app.qcs_init_bin_number_var.get(), "init_bin_number")
-        app.qcs_sweep_num_var.set(str(sweep_num))
-        app.qcs_fine_steps_var.set(str(fine_steps))
-        app.qcs_init_bin_number_var.set(str(init_bin_number))
-        controller = RealtimeG2Controller(app, {'acquisition_interval_s': interval,
-                                                   'initial_clock_adjustment_enabled': bool(app.qcs_initial_clock_adjustment_var.get()),
-                                                   'live_clock_adjustment_enabled': bool(app.qcs_clock_adjustment_var.get()),
-                                                   'live_correction_gain': float(app.qcs_correction_gain_var.get()),
-                                                   'init_interval_s': float(app.qcs_init_interval_var.get()),
-                                                   'latency_ms': app.qcs_latency_ms_var.get().strip(),
-                                                   'global_alignment_kwargs': {
-                                                       'coarse_steps': sweep_num,
-                                                       'fine_steps': fine_steps,
-                                                       'sweep_range_ps_per_s': float(app.qcs_sweep_range_var.get()),
-                                                       'init_time_offset_range_ms': float(app.qcs_offset_range_var.get()),
-                                                       'init_bin_number': init_bin_number}})
-        app.qcs_sweep_range_text = app.qcs_sweep_range_var.get()
-        app.qcs_sweep_num_text = app.qcs_sweep_num_var.get()
-        app.qcs_fine_steps_text = app.qcs_fine_steps_var.get()
-        app.qcs_offset_range_text = app.qcs_offset_range_var.get()
-        app.qcs_init_bin_number_text = app.qcs_init_bin_number_var.get()
-        app.qcs_latency_ms_text = app.qcs_latency_ms_var.get()
-        app.qcs_init_interval_text = app.qcs_init_interval_var.get()
-        app.qcs_interval_text = app.qcs_interval_var.get()
-        app.qcs_correction_gain_text = app.qcs_correction_gain_var.get()
-        app.qcs_initial_clock_adjustment_enabled = bool(
-            app.qcs_initial_clock_adjustment_var.get())
-        controller.start()
-        app.qcs_controller = controller
-        app.qcs_status_var.set(controller.status)
-    except Exception as exc:
-        messagebox.showerror("QCS acquisition", str(exc), parent=app.qutag_timestamp_win)
-
-
-def _toggle_qcs_clock_adjustment(app):
-    """Apply the checkbox immediately to the active live-tracking session."""
-    enabled = bool(app.qcs_clock_adjustment_var.get())
-    app.qcs_live_clock_adjustment_enabled = enabled
-    controller = getattr(app, 'qcs_controller', None)
-    if controller is not None:
-        controller.set_live_clock_adjustment_enabled(enabled)
-
-
-def _stop_qcs(app):
-    controller = getattr(app, "qcs_controller", None)
-    if controller is not None:
-        controller.stop()
-        app.qcs_status_var.set(controller.status)
-
-
-def _poll_qcs(app):
-    """Run one GUI poll and always schedule the next poll while the window lives."""
-    window = getattr(app, "qutag_timestamp_win", None)
-    if window is None or not window.winfo_exists():
-        return
+        _tcspc_config(app, settings)
+    except (ValueError, OverflowError):
+        return  # Keep the previous settings while an edit is incomplete.
     try:
-        _poll_qcs_once(app)
-    except Exception as exc:
-        # Keep the Tk event loop and subsequent QCS status updates alive if
-        # one display update encounters malformed or temporarily empty data.
-        print(f"QCS GUI update failed: {exc}", flush=True)
-    window = getattr(app, "qutag_timestamp_win", None)
-    if window is not None and window.winfo_exists():
-        window.after(100, lambda: _poll_qcs(app))
+        temp = TCSPC_SETTINGS.with_suffix(".json.tmp")
+        temp.write_text(json.dumps(settings, indent=2) + "\n", encoding="utf-8")
+        temp.replace(TCSPC_SETTINGS)
+        app.tcspc_settings = settings
+    except OSError as exc:
+        print(f"Could not save TCSPC settings: {exc}", flush=True)
 
 
-def _poll_qcs_once(app):
-    window = getattr(app, "qutag_timestamp_win", None)
-    if window is None or not window.winfo_exists():
+def _toggle_tcspc(app):
+    if app.tcspc_monitor is not None:
+        _stop_tcspc(app)
         return
-    controller = getattr(app, "qcs_controller", None)
-    busy = controller is not None and controller.busy
-    if controller is not None:
-        if app.qutag_timestamp_tau_controller is not controller:
-            app.qutag_timestamp_tau_controller = controller
-            app.qutag_timestamp_tau_version = -1
-            app.qutag_timestamp_tau_line.set_data([], [])
-            app.qutag_timestamp_placeholder_axis.set_xlim(0, 1)
-            app.qutag_timestamp_placeholder_axis.set_ylim(-1, 1)
-            app.qutag_timestamp_placeholder_axis.set_autoscaley_on(True)
-            app.qutag_timestamp_placeholder_canvas.draw_idle()
-        version, tau_time_s, tau_ps = controller.tau_history_snapshot(
-            app.qutag_timestamp_tau_version)
-        if tau_time_s is not None and tau_time_s.size:
-            app.qutag_timestamp_tau_version = version
-            app.qutag_timestamp_tau_line.set_data(tau_time_s, tau_ps)
-            axis = app.qutag_timestamp_placeholder_axis
-            axis.relim()
-            axis.set_autoscaley_on(True)
-            axis.autoscale_view(scalex=False, scaley=True)
-            axis.set_xlim(0, max(float(tau_time_s[-1]), 1.0))
-            app.qutag_timestamp_placeholder_canvas.draw_idle()
-        update = controller.poll_update()
-        if update is not None:
-            app.qcs_status_var.set(update['status'])
-            initialization_status = update['initialization_status']
-            clock_command = update.get('clock_command')
-            if clock_command and clock_command['status'] in (
-                'applied', 'failed', 'timed_out', 'connection_lost'
-            ):
-                status_prefix = initialization_status.partition(' | command: ')[0]
-                command_id = clock_command.get('command_id')
-                command_label = (
-                    'unchanged (below resolution)' if clock_command.get('no_change')
-                    else clock_command['status']
-                )
-                if command_id is not None:
-                    command_label += f" #{command_id}"
-                initialization_status = f"{status_prefix} | command: {command_label}"
-            app.qcs_initialization_var.set(initialization_status)
-            live_step = update.get('live_step_result')
-            if live_step is not None:
-                rt_status = (
-                    f" | RT fit failed: {live_step['rt_fit_error']}"
-                    if live_step.get('rt_fit_error') else ''
-                )
-                app.qcs_quality_var.set(
-                    f"Interval {live_step['sequence']} | "
-                    f"u0 {live_step['u0_ps_per_s']:+.3f} ps/s | "
-                    f"time offset {live_step['tau_ps']:+.3f} ps | "
-                    f"clock {live_step['clock_status']}"
-                    f"{rt_status}"
-                )
-            if update.get('integrity_failure'):
-                app.qcs_quality_var.set('Acquisition integrity failure: ' + update['integrity_failure'])
-        if controller.alignment_result is not None and not controller.alignment_plot_shown:
-            controller.alignment_plot_shown = True
-            try:
-                from qcs_analyzer.global_freq_analysis import plot_global_freq_alignment_result
-                plot_global_freq_alignment_result(controller.alignment_result)
-            except Exception as exc:
-                app.qcs_initialization_var.set(f"Alignment complete, but plotting failed: {exc}")
-                print(f"QCS alignment plot failed: {exc}", flush=True)
-    if controller is not None and not controller.running:
-        remote = controller.remote.snapshot() if controller.remote is not None else None
-        if remote is not None and remote['active']:
-            app.qcs_status_var.set("Stopping QCS — draining the remote stream...")
-        elif remote is not None and remote['result'] is not None and remote['result']['status'] != 'complete':
-            reason = remote['result'].get('error', remote['status'])
-            app.qcs_status_var.set("QCS remote error: " + reason)
-            app.qcs_quality_var.set("Session integrity failed: " + reason)
-        elif remote is not None and remote['result'] is not None and controller.quality is not None and not controller.integrity_failure:
-            app.qcs_status_var.set("Remote acquisition session complete")
-    app.qcs_sweep_range_entry.configure(state="disabled" if busy else "normal")
-    app.qcs_sweep_num_entry.configure(state="disabled" if busy else "normal")
-    app.qcs_fine_steps_entry.configure(state="disabled" if busy else "normal")
-    app.qcs_offset_range_entry.configure(state="disabled" if busy else "normal")
-    app.qcs_init_bin_number_entry.configure(state="disabled" if busy else "normal")
-    app.qcs_latency_ms_entry.configure(state="disabled" if busy else "normal")
-    app.qcs_init_interval_entry.configure(state="disabled" if busy else "normal")
-    app.qcs_interval_entry.configure(state="disabled" if busy else "normal")
-    app.qcs_correction_gain_entry.configure(state="disabled" if busy else "normal")
-    app.qcs_initial_clock_adjustment_checkbox.configure(
-        state="disabled" if busy else "normal")
-    app.qcs_start_button.configure(state="disabled" if busy else "normal")
-    app.qcs_stop_button.configure(state="normal" if busy else "disabled")
-    app.qutag_timestamp_start_writing_button.configure(
-        state="disabled" if busy or not app.qutag_timestamp_time_tagger_available else "normal")
+    settings = {key: entry.get().strip() for key, entry in app.tcspc_entries.items()}
+    try:
+        channel, monitor = _tcspc_config(app, settings)
+        _save_tcspc_settings(app)
+        monitor.start(app.create_time_tagger_stream(monitor.capacity, channels=[channel]))
+    except Exception as exc:
+        messagebox.showerror("TCSPC", str(exc), parent=app.qutag_timestamp_win)
+        return
+    app.tcspc_monitor = monitor
+    app.tcspc_button.configure(text="Stop TCSPC")
+    for entry in app.tcspc_entries.values():
+        entry.configure(state="disabled")
+    app.tcspc_line.set_data([], [])
+    app.tcspc_axis.set_title(f"Folded photon histogram · CH {channel}")
+    app.tcspc_axis.set_xlim(0, monitor.period_ns)
+    app.tcspc_axis.set_ylim(0, 1)
+    app.tcspc_canvas.draw_idle()
+    app.tcspc_status.set(f"Waiting for timestamps on CH {channel}…")
+    _poll_tcspc(app, monitor, None)
+
+
+def _stop_tcspc(app):
+    monitor = getattr(app, "tcspc_monitor", None)
+    if monitor is None:
+        return
+    monitor.stop()
+    app.tcspc_monitor = None
+    app.tcspc_status.set("Stopped" if not monitor.error else "Stopped: " + monitor.error)
+    app.tcspc_button.configure(text="TCSPC")
+    for entry in app.tcspc_entries.values():
+        entry.configure(state="normal")
+
+
+def _poll_tcspc(app, monitor, displayed):
+    if app.tcspc_monitor is not monitor:
+        return
+    if monitor.error is not None:
+        _stop_tcspc(app)
+        return
+    complete = monitor.latest
+    latest = complete or monitor.preview
+    if latest is not None and latest is not displayed:
+        displayed = latest
+        index, counts = latest
+        label = (f"Block {index:,}" if complete else
+                 f"First block · {100 * index / monitor.block_ps:.0f}%")
+        total = int(counts.sum())
+        app.tcspc_line.set_data(monitor.centers_ns, counts)
+        app.tcspc_line.set_marker("o" if monitor.bins == 1 else "")
+        peak = max(1, int(counts.max()))
+        app.tcspc_axis.set_ylim(-0.03 * peak, 1.1 * peak)
+        app.tcspc_canvas.draw_idle()
+        events = f"{total:,} events" if total else "No events on selected channel"
+        app.tcspc_status.set(f"{label}  ·  {events}  ·  "
+                             f"{monitor.period_ns * 1000 / monitor.bins:.4g} ps/bin")
+    app.qutag_timestamp_win.after(50, _poll_tcspc, app, monitor, displayed)
+
+
 def _timestamp_internet_enabled(app):
     nodes = getattr(app, "qutag_timestamp_internet_nodes", ())
     if nodes:
@@ -2439,11 +2295,7 @@ def _clamp(value, low, high):
 
 
 def _close_timestamp_window(app):
-    controller = getattr(app, "qcs_controller", None)
-    if controller is not None and controller.busy:
-        controller.stop()
-        app.qutag_timestamp_win.after(100, lambda: _close_timestamp_window(app))
-        return
+    _stop_tcspc(app)
     _stop_lock(app)
     app.qutag_timestamp_streaming = False
 
